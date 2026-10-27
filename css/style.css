@@ -42,29 +42,37 @@ body {
 .hero__dot { margin-left: 0.08em; }
 
 /* Ordväxlaren: orden sitter på en vertikal rulle (cylinder) som rullar ovanifrån
-   och ned. Fem ord, så varje steg är 72°. Radien är ordens höjd / (2 * tan 36°). */
+   och ned. Tio sidor (orden två varv) ger 36° per steg, så rullen ser rund ut.
+   Radien är ordens höjd / (2 * tan 18°). Fönstret är högre än ordet så att
+   grannorden syns böjda över och under, och tonas ut mot kanterna. */
 .roller {
   --face-height: 1.3em;
-  --step: 72deg;
-  --radius: calc(var(--face-height) * 0.688);
+  --window: 2em;
+  --step: 36deg;
+  --radius: calc(var(--face-height) * 1.539);
   position: relative;
   display: inline-block;
   vertical-align: top;
-  height: var(--face-height);
-  margin: calc((1.12em - var(--face-height)) / 2) 0; /* behåller radavståndet */
+  height: var(--window);
+  margin: calc((1.12em - var(--window)) / 2) 0; /* behåller radavståndet */
   width: 4.6em;
   overflow: hidden;
-  perspective: 500px;
-  transition: width 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  perspective: 420px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 12%, #000 27%, #000 73%, transparent 88%);
+  mask-image: linear-gradient(to bottom, transparent 12%, #000 27%, #000 73%, transparent 88%);
+  transition: width 1s cubic-bezier(0.45, 0, 0.25, 1);
 }
 
 .roller__drum {
   position: absolute;
-  inset: 0;
+  top: calc((var(--window) - var(--face-height)) / 2);
+  left: 0;
+  right: 0;
+  height: var(--face-height);
   transform-style: preserve-3d;
   /* translateZ(-radien) lägger ordet som är längst fram i skärmens plan, så texten är skarp */
   transform: translateZ(calc(var(--radius) * -1)) rotateX(var(--angle, 0deg));
-  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform 1s cubic-bezier(0.45, 0, 0.25, 1);
 }
 
 .roller__face {
