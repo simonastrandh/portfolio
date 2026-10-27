@@ -5,13 +5,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simon Strandh – UI / UX designer</title>
   <meta name="description" content="Portfolio of Simon Strandh, UX / UI Designer in Gothenburg, Sweden.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main>
-    <h1>Simon Strandh</h1>
-    <p>UI / UX designer</p>
-  </main>
+  <header class="hero">
+    <div class="hero__text">
+      <h1 class="hero__title">
+        Design for<br>
+        <span class="hero__accent">everyone<span class="hero__dot">.</span></span>
+      </h1>
+      <div class="hero__buttons">
+        <a class="button button--primary" href="#projects">View projects</a>
+        <a class="button button--secondary" href="#about">About me</a>
+      </div>
+    </div>
+
+    <!-- ID-kort i ett band: bandet är CSS, metallbeslaget är SVG -->
+    <div class="badge" aria-hidden="false">
+      <div class="badge__strap"></div>
+
+      <img class="badge__card" src="images/ID-card.png" alt="ID card: Simon Strandh, UI / UX Designer">
+
+      <svg class="badge__clip" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true">
+        <defs>
+          <!-- Krom: ljus/mörk växling i sidled ger en blank, böjd metallyta -->
+          <linearGradient id="chrome" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0"    stop-color="#6d7075"/>
+            <stop offset="0.14" stop-color="#d9dce0"/>
+            <stop offset="0.30" stop-color="#ffffff"/>
+            <stop offset="0.46" stop-color="#9ea2a8"/>
+            <stop offset="0.62" stop-color="#5f6368"/>
+            <stop offset="0.80" stop-color="#c6c9ce"/>
+            <stop offset="1"    stop-color="#6a6d72"/>
+          </linearGradient>
+          <linearGradient id="chromeV" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0"   stop-color="#ffffff" stop-opacity=".85"/>
+            <stop offset=".35" stop-color="#ffffff" stop-opacity="0"/>
+            <stop offset=".7"  stop-color="#000000" stop-opacity="0"/>
+            <stop offset="1"   stop-color="#000000" stop-opacity=".35"/>
+          </linearGradient>
+          <linearGradient id="neck" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0"   stop-color="#54575c"/>
+            <stop offset=".25" stop-color="#e8eaed"/>
+            <stop offset=".45" stop-color="#ffffff"/>
+            <stop offset=".7"  stop-color="#8c9096"/>
+            <stop offset="1"   stop-color="#4d5055"/>
+          </linearGradient>
+          <filter id="clipShadow" x="-30%" y="-30%" width="160%" height="180%">
+            <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#000" flood-opacity=".4"/>
+          </filter>
+        </defs>
+
+        <g filter="url(#clipShadow)">
+          <!-- Hals som går genom kortets hål -->
+          <path d="M24 14 H40 V33 Q40 37 36 37 H28 Q24 37 24 33 Z" fill="url(#neck)"/>
+          <path d="M24 14 H40 V33 Q40 37 36 37 H28 Q24 37 24 33 Z" fill="url(#chromeV)" opacity=".5"/>
+          <!-- Ögla/hål i halsen -->
+          <rect x="28.5" y="25" width="7" height="6" rx="3" fill="#2d2f33"/>
+          <rect x="28.5" y="30" width="7" height="1.4" rx=".7" fill="#ffffff" opacity=".55"/>
+
+          <!-- Hylsan som håller ihop bandet -->
+          <rect x="6" y="0" width="52" height="18" rx="6" fill="url(#chrome)"/>
+          <rect x="6" y="0" width="52" height="18" rx="6" fill="url(#chromeV)"/>
+          <!-- Blänk och kantlinje -->
+          <rect x="9" y="2" width="46" height="2" rx="1" fill="#ffffff" opacity=".8"/>
+          <rect x="6.4" y="0.4" width="51.2" height="17.2" rx="5.6" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width=".8"/>
+          <rect x="9" y="14.5" width="46" height="1.4" rx=".7" fill="#000000" opacity=".25"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
   <script src="js/main.js"></script>
 </body>
 </html>
