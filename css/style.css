@@ -17,11 +17,12 @@
   --card-width: calc(262px * var(--scale));
   --card-height: calc(368px * var(--scale));
   --card-top: calc(21px * var(--scale)); /* metallhylsans höjd ovanför kortet */
-  --card-overlap: 120px;  /* så långt hänger kortet ner över nästa sektion */
+  --card-overlap: 40px;   /* så långt hänger kortet ner över nästa sektion */
+  --peek: 64px;           /* så mycket av projektsektionen som syns på första skärmen */
 }
 
 @media (max-width: 1100px) {
-  :root { --scale: 1.1; --card-overlap: 80px; }
+  :root { --scale: 1.1; --card-overlap: 30px; }
 }
 
 html { scroll-behavior: smooth; }
@@ -41,8 +42,12 @@ body {
   position: relative;
   z-index: 2; /* kortet hänger ner över nästa sektion */
   isolation: isolate;
-  /* Hög nog för bandet och kortet, minus den del som får hänga ner över nästa sektion */
-  min-height: calc(var(--strap-length) + var(--card-top) + var(--card-height) - var(--card-overlap));
+  /* Hög nog för bandet och kortet, minus den del som får hänga ner över nästa sektion, och
+     så hög att bara en smal remsa (--peek) av projektsektionen syns på första skärmen */
+  min-height: max(
+    calc(var(--strap-length) + var(--card-top) + var(--card-height) - var(--card-overlap)),
+    calc(100svh - var(--peek))
+  );
   padding: clamp(64px, 12vw, 184px) 7.3vw 64px;
   overflow-x: clip;
 }
