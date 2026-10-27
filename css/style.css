@@ -810,3 +810,179 @@ body {
   .nav__divider,
   .nav__links li { transition: none; }
 }
+
+
+/* Kontakt
+   Vit avslutning efter den ljusa projektsektionen. Allt är centrerat och lugnt, med ett svagt grönt
+   sken bakom rubriken (som i heron) så att sidan binds ihop. Innehållet tonas fram när man scrollar dit. */
+.contact {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(72px, 10vw, 152px) 24px 0;
+  background: var(--color-bg);
+  overflow-x: clip;
+  text-align: center;
+}
+
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 520px;
+  z-index: -1;
+  background: radial-gradient(ellipse 46% 60% at 50% 28%, rgba(5, 150, 105, 0.09), transparent 100%);
+  pointer-events: none;
+}
+
+.contact__inner {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.contact__eyebrow {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.contact__title {
+  margin-top: 4px;
+  font-size: clamp(32px, 4.2vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.contact__accent { color: var(--color-accent); }
+
+.contact__text {
+  max-width: 32rem;
+  margin: clamp(16px, 2vw, 24px) auto 0;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.5;
+  color: #475569;
+}
+
+.contact__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 20px;
+  margin-top: clamp(28px, 3.4vw, 44px);
+}
+
+.button__icon {
+  width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button:hover .button__icon { transform: translate(2px, -2px); }
+
+.contact__details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  margin-top: clamp(28px, 3.4vw, 40px);
+  font-size: 15px;
+  color: #475569;
+}
+
+.contact__details a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(71, 85, 105, 0.35);
+  transition: color 0.15s ease-out, text-decoration-color 0.15s ease-out;
+}
+
+.contact__details a:hover { color: var(--color-text); text-decoration-color: currentColor; }
+
+.contact__dot { color: #94a3b8; }
+
+/* Kopiera e-postadressen med ett klick */
+.contact__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg);
+  font: inherit;
+  font-size: 13px;
+  color: #475569;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out, border-color 0.15s ease-out;
+}
+
+.contact__copy:hover { background: var(--color-surface); color: var(--color-text); }
+.contact__copy svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact__copy[data-copied="true"] {
+  border-color: rgba(5, 150, 105, 0.4);
+  background: rgba(5, 150, 105, 0.08);
+  color: var(--color-accent-dark);
+}
+
+.contact a:focus-visible,
+.contact__copy:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.footer {
+  margin-top: clamp(64px, 9vw, 120px);
+  padding: 24px 0 32px;
+  border-top: 1px solid var(--color-border);
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* Tonas fram när man scrollar dit (bara när JS är igång, annars syns allt direkt) */
+.contact.is-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact.is-ready [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.contact.is-ready [data-reveal]:nth-child(2) { transition-delay: 0.08s; }
+.contact.is-ready [data-reveal]:nth-child(3) { transition-delay: 0.16s; }
+.contact.is-ready [data-reveal]:nth-child(4) { transition-delay: 0.24s; }
+.contact.is-ready [data-reveal]:nth-child(5) { transition-delay: 0.32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .contact.is-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .button__icon { transition: none; }
+}
+
+@media (max-width: 800px) {
+  .contact { padding-right: 20px; padding-left: 20px; }
+  .contact__buttons .button { font-size: 18px; }
+}
+
+/* Raden bryts på smala skärmar, och då ska punkten mellan e-post och telefon inte bli hängande */
+@media (max-width: 520px) {
+  .contact__dot { display: none; }
+  .contact__details { flex-direction: column; gap: 12px; }
+}

@@ -896,3 +896,64 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 })();
+
+// Kontakt: tonar fram innehållet när man scrollar dit, och kopierar e-postadressen med ett klick
+(function () {
+  const contact = document.querySelector(".contact");
+  if (!contact) return;
+
+  // Innehållet tonas fram en bit i taget när sektionen kommer i bild
+  const items = contact.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    contact.classList.add("is-ready");
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2, rootMargin: "0px 0px -6% 0px" });
+    items.forEach(function (item) { observer.observe(item); });
+  }
+
+  // Kopiera e-postadressen
+  const copyButton = contact.querySelector("[data-copy]");
+  if (!copyButton) return;
+  const label = copyButton.querySelector("[data-copy-label]");
+  let resetTimer = 0;
+
+  function showCopied(ok) {
+    label.textContent = ok ? "Copied" : "Press Ctrl/Cmd + C";
+    copyButton.dataset.copied = String(ok);
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(function () {
+      label.textContent = "Copy";
+      copyButton.dataset.copied = "false";
+    }, 2000);
+  }
+
+  copyButton.addEventListener("click", function () {
+    const text = copyButton.dataset.copy;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showCopied(true); }, function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  });
+
+  // Reserv för webbläsare utan clipboard-API: markera adressen så att man kan kopiera själv
+  function fallbackCopy(text) {
+    const link = contact.querySelector('.contact__details a[href^="mailto:"]');
+    let ok = false;
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(link);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      ok = document.execCommand("copy");
+    } catch (e) {}
+    showCopied(ok);
+  }
+})();
