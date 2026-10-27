@@ -704,11 +704,18 @@
     suppressClick = true;
     setTimeout(function () { suppressClick = false; }, 0);
   }
+  // Ett klick på ett kort som inte är i fokus flyttar fokus dit i stället för att öppna kortet
   scroller.addEventListener("click", function (e) {
     const link = e.target.closest && e.target.closest(".card__link");
+    const card = link && link.closest(".card");
     if (suppressClick || (link && link.getAttribute("href") === "#")) {
       e.preventDefault();
       e.stopPropagation();
+    }
+    if (card && !suppressClick && !card.hasAttribute("data-active")) {
+      e.preventDefault();
+      e.stopPropagation();
+      goTo(cards.indexOf(card));
     }
   }, true);
 

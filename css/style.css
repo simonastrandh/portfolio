@@ -512,6 +512,32 @@ body {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.2s ease-out;
 }
 
+/* Pilen och "Read more" visar att kortet går att öppna, så de syns bara på kortet i fokus.
+   De tonas fram och glider upp en aning efter att kortet kommit i fokus. */
+.card__arrow,
+.card__more {
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 0.25s ease-out,
+    translate 0.25s ease-out,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 0.2s ease-out;
+}
+
+.card[data-active] .card__arrow,
+.card[data-active] .card__more {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.45s ease-out 0.2s,
+    translate 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 0.2s ease-out;
+}
+
+.card[data-active] .card__more { transition-delay: 0.28s, 0.28s, 0s, 0s; }
+
 /* "Read more" ligger längst ned i panelen, på samma ställe på alla kort */
 .card__more {
   display: inline-flex;
@@ -571,7 +597,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card__arrow, .card__more svg, .rail-layer img, .card__inner { transition: none; }
+  .card__arrow, .card__more, .card__more svg, .rail-layer img, .card__inner { transition: none !important; }
   .card:hover .card__arrow, .card:hover .card__more svg, .card:hover .rail-layer img { transform: none; }
 }
 
