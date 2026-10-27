@@ -20,7 +20,7 @@
     "word.0": "alla",
     "hero.lead": "UX- / UI-designer i Göteborg.",
     "hero.projects": "Se projekt",
-    "talk": "Låt oss prata",
+    "talk": "Hör av dig",
     "badge.alt": "ID-kort: Simon Strandh, UX- / UI-designer",
 
     "rail.label": "Projekt",
