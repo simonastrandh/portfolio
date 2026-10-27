@@ -1,0 +1,18 @@
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Variabler */
+:root {
+  --color-bg: #ffffff;
+  --color-text: #111111;
+  --font-main: system-ui, sans-serif;
+  --space: 1rem;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+}
+
+main { padding: calc(var(--space) * 2); }
