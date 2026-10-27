@@ -846,6 +846,7 @@ body {
 }
 
 .contact__inner {
+  container: contact / inline-size;
   max-width: 52rem;
   margin: 0 auto;
 }
@@ -892,14 +893,25 @@ body {
 /* Kontaktuppgifterna ligger i två kort i samma stil som navigationsbaren: en vit rundad ruta med en
    grön ikonruta, en liten etikett och själva uppgiften. */
 .contact__list {
-  display: grid;
-  /* Alla kort är lika breda. Det finns plats för två bredvid varandra, annars läggs de under varandra
-     och är fortfarande lika breda (min(100%, ...) låter dem krympa till skärmens bredd). */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22.5rem), 22.5rem));
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
   margin-top: clamp(28px, 3.4vw, 40px);
   list-style: none;
+}
+
+/* Är det för smalt för två kort bredvid varandra lägger de sig under varandra och blir lika breda.
+   Bredvid varandra har varje kort sin naturliga bredd. Gränsen räknas från ytan korten ligger i
+   (.contact__inner), så den följer skärmen men inte typsnittet. */
+@container contact (max-width: 40rem) {
+  .contact__list {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 22.5rem;
+    margin-right: auto;
+    margin-left: auto;
+  }
 }
 
 .contact__item {
