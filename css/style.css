@@ -41,30 +41,41 @@ body {
 .hero__accent { color: var(--color-accent); }
 .hero__dot { margin-left: 0.08em; }
 
-/* Ordväxlaren: varje bokstav är en egen ruta som vänds i 3D, en efter en från vänster.
-   Själva animeringen sker i js/main.js. */
+/* Ordväxlaren (efter Componentrys FlippingWordSwap): två lager med bokstäver ligger
+   ovanpå varandra i samma ruta. Det gamla ordets bokstäver svänger ut runt sin
+   överkant och det nya ordets svänger in runt sin nederkant, en bokstav i taget.
+   Rutan klipper bokstäverna medan de vänds. Själva animeringen sker i js/main.js. */
 .flipper {
-  display: inline-block;
   position: relative;
+  display: inline-block;
+  vertical-align: top;
+  height: 1.3em;
+  margin: -0.09em 0; /* behåller radavståndet */
+  overflow: hidden;
+  perspective: 800px;
   white-space: pre;
 }
 
-.flip__slot {
-  position: relative;
-  display: inline-block;
-  perspective: 500px; /* varje bokstav har sin egen vy, så alla vänds på samma sätt */
+.flip__layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.012em;
+  line-height: 1.3em;
 }
 
 .flip__char {
   display: inline-block;
+  white-space: pre;
   backface-visibility: hidden;
+  will-change: transform, opacity;
 }
 
-.flip__char--in {
-  position: absolute;
-  top: 0;
-  left: 0;
-}
+.flip__layer--from .flip__char { transform-origin: center top; }
+.flip__layer--to .flip__char { transform-origin: center bottom; }
 
 .sr-only {
   position: absolute;
