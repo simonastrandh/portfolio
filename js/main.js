@@ -1171,3 +1171,72 @@
       });
   });
 })();
+
+// Om mig: tonar fram innehållet när man scrollar dit
+(function () {
+  const about = document.querySelector(".about");
+  if (!about || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  about.classList.add("is-ready");
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-in");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+  about.querySelectorAll("[data-reveal]").forEach(function (item) { observer.observe(item); });
+})();
+
+// Navigationsbaren markerar den sektion man är i just nu
+(function () {
+  const links = Array.from(document.querySelectorAll('.nav__links a[href^="#"]'));
+  if (!links.length || !("IntersectionObserver" in window)) return;
+
+  const byId = {};
+  links.forEach(function (link) {
+    const id = link.getAttribute("href").slice(1);
+    const section = document.getElementById(id);
+    if (section) byId[id] = { link: link, section: section };
+  });
+
+  function setActive(id) {
+    links.forEach(function (link) {
+      if (id && byId[id] && byId[id].link === link) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  // En sektion räknas som aktiv när den ligger över en smal linje en bit ner från skärmens överkant
+  const order = Object.keys(byId);
+  const visible = new Set();
+
+  function update() {
+    // Om flera räknas vinner den som kommer sist på sidan
+    let active = null;
+    order.forEach(function (id) { if (visible.has(id)) active = id; });
+    // Längst ned på sidan hinner den sista (korta) sektionen aldrig nå linjen, så då räknas den som aktiv
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+    if (atBottom) active = order[order.length - 1];
+    setActive(active);
+  }
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) visible.add(entry.target.id);
+      else visible.delete(entry.target.id);
+    });
+    update();
+  }, { rootMargin: "-35% 0px -64% 0px" });
+
+  order.forEach(function (id) { observer.observe(byId[id].section); });
+
+  let ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; update(); });
+  }, { passive: true });
+})();
