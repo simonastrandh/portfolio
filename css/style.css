@@ -382,6 +382,7 @@ body {
 }
 
 .card__inner {
+  position: relative;
   border-radius: 16px;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(15, 23, 42, 0.06);
 }
@@ -431,15 +432,17 @@ body {
 
 /* Textdelen ligger på en panel som är mörkare än sektionens bakgrund */
 .card__body {
+  display: flex;
+  flex-direction: column;
   min-height: var(--body-height, 0px);
-  padding: 16px 18px 20px;
+  padding: 16px 18px 18px;
   border-radius: 0 0 16px 16px;
   background: var(--color-panel);
 }
 
 .card__head {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
 }
@@ -489,10 +492,87 @@ body {
 }
 
 .card__date {
-  flex-shrink: 0;
+  margin-top: 2px;
   font-size: 13px;
-  color: var(--color-panel-text);
+  color: var(--color-muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* Pilen visar att kortet går att öppna (som i portfolio V2) och puttar iväg snett uppåt vid hover */
+.card__arrow {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 1px 2px 0 0;
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.2s ease-out;
+}
+
+/* "Read more" ligger längst ned i panelen, på samma ställe på alla kort */
+.card__more {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-accent-dark);
+}
+
+.card__more svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hela kortet är länken: den sträcks ut över kortet med ::after */
+.card__link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.rail__scroller[data-dragging="true"] .card__link::after { cursor: grabbing; }
+
+.card__link:focus-visible::after {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.rail-layer img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@media (hover: hover) {
+  .card:hover .card__arrow { transform: translate(4px, -4px); stroke: var(--color-accent); }
+  .card:hover .card__more svg { transform: translateX(4px); }
+  .card:hover .rail-layer img { transform: scale(1.04); }
+  .card__inner { transition: box-shadow 0.3s ease-out; }
+  .card:hover .card__inner {
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08), 0 14px 32px rgba(15, 23, 42, 0.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card__arrow, .card__more svg, .rail-layer img, .card__inner { transition: none; }
+  .card:hover .card__arrow, .card:hover .card__more svg, .card:hover .rail-layer img { transform: none; }
 }
 
 /* Djup, parallax och detaljer */

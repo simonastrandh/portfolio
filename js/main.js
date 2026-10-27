@@ -691,11 +691,26 @@
       return;
     }
     scroller.dataset.dragging = "false";
+    suppressNextClick();
     const v = releaseVelocity(e.timeStamp);
     const projected = s.pos + (v * DECELERATION) / (1 - DECELERATION);
     const points = snapPoints();
     springTo(points[nearestIndex(points, projected)], v * 1000);
   }
+
+  // Ett drag som slutar över ett kort ska inte öppna kortet. Länkar utan adress än (#) gör ingenting.
+  let suppressClick = false;
+  function suppressNextClick() {
+    suppressClick = true;
+    setTimeout(function () { suppressClick = false; }, 0);
+  }
+  scroller.addEventListener("click", function (e) {
+    const link = e.target.closest && e.target.closest(".card__link");
+    if (suppressClick || (link && link.getAttribute("href") === "#")) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
 
   scroller.addEventListener("pointerup", onRelease);
   scroller.addEventListener("pointercancel", onRelease);
