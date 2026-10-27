@@ -1,0 +1,239 @@
+// Språkbyte (engelska / svenska)
+//
+// Engelska är originalspråket och ligger direkt i index.html. Här finns bara de svenska översättningarna.
+// Element med data-i18n="nyckel" byter innehåll (HTML), och data-i18n-attr="attribut:nyckel" byter
+// attribut (alt, placeholder, aria-label). De engelska texterna läses från sidan när den laddas, så det
+// finns bara en källa för dem. Valet sparas i webbläsaren och används nästa gång man kommer tillbaka.
+//
+// main.js använder window.I18N för det som skrivs av JavaScript (felmeddelanden, ordbytet i rubriken).
+
+(function () {
+  // ---- Svenska texter för sidan (nyckel -> HTML) ----
+  const SV = {
+    "nav.label": "Huvudmeny",
+    "nav.home": "Tillbaka till toppen",
+    "nav.projects": "Projekt",
+    "nav.about": "Om mig",
+    "nav.contact": "Kontakt",
+
+    "hero.title": "Design för",
+    "word.0": "alla",
+    "hero.lead": "UX- / UI-designer i Göteborg.",
+    "hero.projects": "Se projekt",
+    "talk": "Låt oss prata",
+    "badge.alt": "ID-kort: Simon Strandh, UX- / UI-designer",
+
+    "rail.label": "Projekt",
+    "rail.eyebrow": "Utvalda arbeten",
+    "rail.title": 'Se mina <span class="rail__accent">senaste arbeten.</span>',
+    "rail.counter.project": "Projekt ",
+    "rail.counter.of": " av ",
+    "rail.prev": "Föregående projekt",
+    "rail.next": "Nästa projekt",
+    "rail.scroller": "Projekt, använd piltangenterna för att bläddra",
+
+    "tag.website": "Webbplats",
+    "tag.app": "App",
+    "tag.concept": "Koncept",
+    "tag.internship": "Praktik",
+    "card.more": "Läs mer",
+
+    "card1.alt": "Bar Alkovs webbplats på en laptopskärm",
+    "card1.date": "Maj 2026",
+    "card1.text": "En restaurangupplevelse handlar om så mycket mer än mat och dryck. Hur fångar man den känslan av plats och atmosfär på en webbplats?",
+    "card2.alt": "Två telefoner som visar Track Your Trip-notisen på låsskärmen, med buslinje, nästa hållplats och förloppsindikator",
+    "card2.date": "Apr 2026",
+    "card2.text": "Hur många hållplatser är det kvar tills du ska av bussen eller spårvagnen? Vad gör du om du inte ser fordonets destinationsskylt, eller om den inte fungerar?",
+    "card3.alt": "En Figma-designfil på en datorskärm",
+    "card3.date": "Aug – okt 2026",
+    "card3.text": "Ett designsystem ger en hel plattform ett gemensamt visuellt språk. Hur bygger man ett responsivt system i Figma som skalar från mobil till dator och håller sig konsekvent på varje sida?",
+    "card4.alt": "Ekopeaks webbplats på en laptopskärm, med rubriken Ekonomi och redovisning",
+    "card4.date": "Okt 2026",
+    "card4.text": "En tvåspråkig webbplats för en redovisningsbyrå. Hur ser man till att en ny kund, svensk- eller engelsktalande, förstår vad byrån gör och hur man når den på några sekunder?",
+
+    "about.portrait": "Porträtt av Simon Strandh",
+    "about.tag": "UX- / UI-designer · Göteborg, Sverige",
+    "about.quote": "”Min kärlek till design sträcker sig till nästan allt omkring mig, från vintagekläder till bildesign. Jag inspireras ständigt av saker som balanserar stark estetik med genuin karaktär.”",
+    "about.eyebrow": "Om mig",
+    "about.title": 'Design som <span class="about__accent">känns bra att använda.</span>',
+    "about.lead": "Jag är Simon, UX- / UI-designer i Göteborg. Jag gillar att förvandla abstrakta problem och ofärdiga idéer till något som människor faktiskt kan se, klicka på och använda.",
+    "about.fact1": "UX- / UI-designer",
+    "about.fact2": "Göteborg, Sverige",
+
+    "story1.h": "Varför UX?",
+    "story1.p1": "Mitt intresse för design har funnits så länge jag kan minnas. Jag har en särskild förkärlek för vintage och second hand, oavsett om det gäller kläder eller inredning. För mig är ett par jeans så mycket mer än bara ett klädesplagg. De bär på en historia och en särskild känsla.",
+    "story1.p2": "Det är just kombinationen av estetik och min drivkraft att skapa verkligt värde som gjorde UX-design till ett självklart val för mig.",
+    "story1.p3": "Precis som en tröja ska vara både snygg att se på och skön att ha på sig, tror jag att en digital produkt måste vara både visuellt tilltalande och enkel att använda.",
+    "story2.h": "Mina styrkor",
+    "story2.p1": "Mina största styrkor är min tekniska nyfikenhet och mina starka sociala färdigheter. Jag är en lösningsorienterad görare. När jag ställs inför en utmaning som jag inte vet hur jag ska lösa än tar jag initiativ till att lära mig de verktyg eller metoder som behövs.",
+    "story2.p2": "Jag trivs i samarbetsinriktade miljöer och ser mig själv som en jordnära teamspelare utan ego som bidrar till en positiv teamkultur.",
+    "story2.p3": "Tekniskt är jag mycket drivd och tycker verkligen om att arbeta i verktyg som Figma. Jag motiveras av att förvandla teoretiska idéer och abstrakta problem till konkreta, visuella lösningar.",
+
+    "now.title": "Just nu",
+    "now.updated": "Uppdaterad oktober 2026",
+    "now1.label": "Studerar",
+    "now1.meta": "Pågår",
+    "now1.title": "UX-designer på IT-Högskolan i Göteborg",
+    "now1.text": "Jag går fortfarande i skolan, lär mig yrket och bygger min portfolio samtidigt.",
+    "now2.label": "Praktik",
+    "now2.meta": "Aug – okt 2026",
+    "now2.text": "Bygger ett responsivt designsystem i Figma.",
+
+    "contact.title": 'Låt oss bygga något <span class="contact__accent">tillsammans.</span>',
+    "contact.text": "Har du ett projekt i åtanke, eller vill du bara säga hej? Skicka ett meddelande så återkommer jag så snart jag kan.",
+    "contact.send": "Skicka ett meddelande",
+    "contact.newtab": "(öppnas i en ny flik)",
+    "contact.email": "E-post",
+    "contact.phone": "Telefon",
+    "copy.email.label": "Kopiera e-postadress",
+    "copy.phone.label": "Kopiera telefonnummer",
+    "footer": "© 2026 Simon Strandh · UX- / UI-designer i Göteborg, Sverige",
+
+    "modal.close": "Stäng",
+    "modal.closeButton": "Stäng",
+    "form.lead": "Berätta lite om vad du har i åtanke, så återkommer jag så snart jag kan.",
+    "form.name": "Namn",
+    "form.company": 'Företag <span class="field__optional">(valfritt)</span>',
+    "form.topic": "Vad gäller det?",
+    "topic.project": "Projekt",
+    "topic.job": "Jobbmöjlighet",
+    "topic.hi": "Bara säga hej",
+    "form.message": "Meddelande",
+    "ph.name": "Anna Svensson",
+    "ph.email": "anna@exempel.se",
+    "ph.company": "Företaget AB",
+    "ph.message": "Hej Simon! Vi letar efter en designer till vår nya webbplats och skulle gärna höra hur du jobbar.",
+    "form.note": "Ditt meddelande går direkt till min inkorg. Jag använder bara dina uppgifter för att svara.",
+    "form.send": "Skicka meddelande",
+    "done.title": "Meddelandet är skickat",
+    "done.text": "Tack! Jag har fått ditt meddelande och återkommer så snart jag kan.",
+  };
+
+  // ---- Texter som skrivs av JavaScript ----
+  const UI = {
+    en: {
+      title: "Simon Strandh – UI / UX designer",
+      description: "Portfolio of Simon Strandh, UX / UI Designer in Gothenburg, Sweden.",
+      langLabel: "EN, switch language to Swedish",
+      langChanged: "Language changed to English.",
+      words: ["everyone", "empathy", "connection", "impact"],
+      errName: "Please tell me your name.",
+      errEmail: "Please enter a valid email address.",
+      errMessage: "Please write a message.",
+      sending: "Sending…",
+      send: "Send message",
+      notConnected: "The form isn't connected yet, so your message wasn't sent.",
+      failed: "Something went wrong and your message wasn't sent.",
+      network: "I couldn't reach the server, so your message wasn't sent.",
+      alsoEmail: " You can also email me directly at ",
+      sentTitle: "Message sent",
+      sentText: "Thanks, {first}! Your message is on its way to my inbox. I'll reply to {email} as soon as I can.",
+      copied: "Copied",
+      copyFailed: "Press Ctrl/Cmd + C",
+      copiedEmail: "Email address copied",
+      copiedPhone: "Phone number copied",
+    },
+    sv: {
+      title: "Simon Strandh – UX- / UI-designer",
+      description: "Portfolio för Simon Strandh, UX- / UI-designer i Göteborg.",
+      langLabel: "SV, byt språk till engelska",
+      langChanged: "Språket är ändrat till svenska.",
+      words: ["alla", "empati", "samhörighet", "genomslag"],
+      errName: "Berätta vad du heter.",
+      errEmail: "Fyll i en giltig e-postadress.",
+      errMessage: "Skriv ett meddelande.",
+      sending: "Skickar…",
+      send: "Skicka meddelande",
+      notConnected: "Formuläret är inte kopplat än, så ditt meddelande skickades inte.",
+      failed: "Något gick fel och ditt meddelande skickades inte.",
+      network: "Jag kunde inte nå servern, så ditt meddelande skickades inte.",
+      alsoEmail: " Du kan också mejla mig direkt på ",
+      sentTitle: "Meddelandet är skickat",
+      sentText: "Tack, {first}! Ditt meddelande är på väg till min inkorg. Jag svarar till {email} så snart jag kan.",
+      copied: "Kopierat",
+      copyFailed: "Tryck Ctrl/Cmd + C",
+      copiedEmail: "E-postadressen kopierades",
+      copiedPhone: "Telefonnumret kopierades",
+    },
+  };
+
+  // ---- De engelska texterna läses från sidan ----
+  const EN = {};
+  const EN_ATTR = {};
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    const key = el.dataset.i18n;
+    if (!(key in EN)) EN[key] = el.innerHTML;
+  });
+  document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
+    el.dataset.i18nAttr.split(";").forEach(function (pair) {
+      const parts = pair.split(":");
+      const attr = parts[0].trim();
+      const key = parts[1].trim();
+      if (!(key in EN_ATTR)) EN_ATTR[key] = el.getAttribute(attr);
+    });
+  });
+
+  const metaDescription = document.querySelector('meta[name="description"]');
+  const langLabel = document.getElementById("lang-label");
+  const langToggle = document.getElementById("lang-toggle");
+  const status = document.querySelector("[data-lang-status]");
+  let lang = "en";
+
+  function apply(next, announce) {
+    lang = next;
+    const dict = next === "sv" ? SV : EN;
+    const attrDict = next === "sv" ? SV : EN_ATTR;
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      const key = el.dataset.i18n;
+      el.innerHTML = key in dict ? dict[key] : EN[key];
+    });
+    document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
+      el.dataset.i18nAttr.split(";").forEach(function (pair) {
+        const parts = pair.split(":");
+        const key = parts[1].trim();
+        el.setAttribute(parts[0].trim(), key in attrDict ? attrDict[key] : EN_ATTR[key]);
+      });
+    });
+
+    document.documentElement.lang = next;
+    document.title = UI[next].title;
+    if (metaDescription) metaDescription.setAttribute("content", UI[next].description);
+    if (langLabel) langLabel.textContent = next.toUpperCase();
+    if (langToggle) langToggle.setAttribute("aria-label", UI[next].langLabel);
+    try { localStorage.setItem("lang", next); } catch (e) {}
+
+    document.dispatchEvent(new CustomEvent("i18n:change", { detail: { lang: next } }));
+
+    // Skärmläsare får veta att språket har bytts
+    if (announce && status) {
+      status.textContent = "";
+      setTimeout(function () { status.textContent = UI[next].langChanged; }, 50);
+    }
+  }
+
+  window.I18N = {
+    get lang() { return lang; },
+    // Text som skrivs av JavaScript: t("sentText", { first: "Anna" })
+    t: function (key, vars) {
+      let text = UI[lang][key];
+      if (text === undefined) text = UI.en[key];
+      if (vars && typeof text === "string") {
+        Object.keys(vars).forEach(function (name) { text = text.split("{" + name + "}").join(vars[name]); });
+      }
+      return text;
+    },
+    words: function () { return UI[lang].words.slice(); },
+  };
+
+  if (langToggle) {
+    langToggle.addEventListener("click", function () {
+      apply(lang === "en" ? "sv" : "en", true);
+    });
+  }
+
+  // Valet från förra besöket. Utan ett sparat val används engelska, originalspråket.
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if (saved === "sv") apply("sv", false);
+})();

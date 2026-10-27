@@ -787,6 +787,38 @@ body {
 
 .nav__links a:hover { color: var(--color-text); background: var(--color-surface); }
 
+/* Språkknapp (som på Ekopeaks sida): språkkoden för språket sidan har nu, tillsammans med en jordglob */
+.nav__divider--lang { margin: 0 6px 0 4px; }
+
+.nav__lang {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #475569;
+  cursor: pointer;
+  transition: color 0.15s ease-out, background-color 0.15s ease-out;
+}
+
+.nav__lang:hover { color: var(--color-text); background: var(--color-surface); }
+
+.nav__lang svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
 /* Länken till den sektion man är i just nu */
 .nav__links a[aria-current="location"] {
   color: var(--color-accent-dark);
@@ -795,14 +827,16 @@ body {
 
 /* Delarna tonas fram efter att baren börjat breddas */
 .nav__divider,
-.nav__links li {
+.nav__links li,
+.nav__lang {
   opacity: 0;
   transform: translateX(-6px);
   transition: opacity 0.2s ease-out, transform 0.2s ease-out;
 }
 
 .nav[data-state="big"] .nav__divider,
-.nav[data-state="big"] .nav__links li {
+.nav[data-state="big"] .nav__links li,
+.nav[data-state="big"] .nav__lang {
   opacity: 1;
   transform: none;
   transition: opacity 0.35s ease-out 0.12s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
@@ -810,6 +844,7 @@ body {
 
 .nav[data-state="big"] .nav__links li:nth-child(2) { transition-delay: 0.18s; }
 .nav[data-state="big"] .nav__links li:nth-child(3) { transition-delay: 0.24s; }
+.nav[data-state="big"] .nav__lang { transition-delay: 0.3s; }
 
 .nav a:focus-visible {
   outline: 2px solid var(--color-accent);
@@ -817,9 +852,14 @@ body {
 }
 
 @media (max-width: 520px) {
-  .nav { top: 12px; }
-  .nav__links a { padding: 9px 11px; font-size: 15px; }
-  .nav__divider { margin: 0 6px 0 4px; }
+  .nav { top: 12px; padding: 0 8px; }
+  .nav__bar { padding: 6px; }
+  .nav__home { width: 38px; height: 38px; }
+  .nav__links a { padding: 9px 8px; font-size: 14px; }
+  .nav__divider { margin: 0 4px 0 2px; }
+  .nav__lang { gap: 4px; padding: 9px 6px; font-size: 13px; }
+  .nav__lang svg { width: 16px; height: 16px; }
+  .nav__divider--lang { margin: 0 2px 0 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -827,7 +867,8 @@ body {
   .nav[data-state="small"],
   .nav[data-state="big"],
   .nav__divider,
-  .nav__links li { transition: none; }
+  .nav__links li,
+  .nav__lang { transition: none; }
 }
 
 

@@ -12,19 +12,25 @@
 </head>
 <body id="top">
   <!-- Navigationsbar: faller ner som en liten ruta när man scrollar och breder ut sig till den stora (js/main.js) -->
-  <nav class="nav" aria-label="Main" data-state="hidden">
+  <nav class="nav" aria-label="Main" data-state="hidden" data-i18n-attr="aria-label:nav.label">
     <div class="nav__bar">
-      <a class="nav__home" href="#top" aria-label="Back to top">
+      <a class="nav__home" href="#top" aria-label="Back to top" data-i18n-attr="aria-label:nav.home">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 3 10.6V20a1.2 1.2 0 0 0 1.2 1.2H9.5v-6.4h5v6.4h5.3A1.2 1.2 0 0 0 21 20v-9.4Z"/></svg>
       </a>
       <div class="nav__expand">
         <div class="nav__links">
           <span class="nav__divider" aria-hidden="true"></span>
           <ul>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="#about" data-i18n="nav.about">About</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
           </ul>
+          <span class="nav__divider nav__divider--lang" aria-hidden="true"></span>
+          <!-- Språkknapp (som på Ekopeaks sida): visar språket sidan har nu och byter till det andra -->
+          <button class="nav__lang" type="button" id="lang-toggle" aria-label="EN, switch language to Swedish">
+            <span id="lang-label" aria-hidden="true">EN</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.8 4 6 4 9.5s-1.4 6.7-4 9.5c-2.6-2.8-4-6-4-9.5s1.4-6.7 4-9.5z"/></svg>
+          </button>
         </div>
       </div>
     </div>
@@ -32,13 +38,13 @@
   <header class="hero">
     <div class="hero__text">
       <h1 class="hero__title">
-        Design for<br>
-        <span class="hero__accent"><span class="sr-only">everyone</span><span class="flipper" aria-hidden="true">everyone</span><span class="hero__dot">.</span></span>
+        <span data-i18n="hero.title">Design for</span><br>
+        <span class="hero__accent"><span class="sr-only" data-i18n="word.0">everyone</span><span class="flipper" aria-hidden="true">everyone</span><span class="hero__dot">.</span></span>
       </h1>
-      <p class="hero__lead">UX / UI designer in Gothenburg, Sweden.</p>
+      <p class="hero__lead" data-i18n="hero.lead">UX / UI designer in Gothenburg, Sweden.</p>
       <div class="hero__buttons">
-        <a class="button button--primary" href="#projects">View projects</a>
-        <a class="button button--secondary" href="#contact">Let's talk</a>
+        <a class="button button--primary" href="#projects" data-i18n="hero.projects">View projects</a>
+        <a class="button button--secondary" href="#contact" data-i18n="talk">Let's talk</a>
       </div>
     </div>
 
@@ -51,7 +57,7 @@
     <!-- Kortet och metallbeslaget, roteras runt beslagets överkant -->
     <div class="badge__shadow">
       <div class="badge__body">
-      <img class="badge__card" src="images/ID-card.png" width="450" height="632" alt="ID card: Simon Strandh, UI / UX Designer">
+      <img class="badge__card" src="images/ID-card.png" width="450" height="632" alt="ID card: Simon Strandh, UI / UX Designer" data-i18n-attr="alt:badge.alt">
 
       <svg class="badge__clip" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true">
         <defs>
@@ -104,46 +110,46 @@
     </div>
   </header>
 
-  <section class="rail" id="projects" aria-label="Projects" aria-roledescription="carousel">
+  <section class="rail" id="projects" aria-label="Projects" aria-roledescription="carousel" data-i18n-attr="aria-label:rail.label">
     <div class="rail__header">
       <div class="rail__heading">
-        <p class="rail__eyebrow">Selected work</p>
-        <h2 class="rail__title">Check out my <span class="rail__accent">latest work.</span></h2>
+        <p class="rail__eyebrow" data-i18n="rail.eyebrow">Selected work</p>
+        <h2 class="rail__title" data-i18n="rail.title">Check out my <span class="rail__accent">latest work.</span></h2>
       </div>
       <div class="rail__controls">
         <span class="rail__counter" aria-live="polite">
-          <span class="sr-only">Project </span><span class="rail__current">01</span><span aria-hidden="true"> / </span><span class="sr-only"> of </span><span class="rail__total">03</span>
+          <span class="sr-only" data-i18n="rail.counter.project">Project </span><span class="rail__current">01</span><span aria-hidden="true"> / </span><span class="sr-only" data-i18n="rail.counter.of"> of </span><span class="rail__total">03</span>
         </span>
-        <button class="rail__arrow" type="button" aria-label="Previous project" data-rail="prev">
+        <button class="rail__arrow" type="button" aria-label="Previous project" data-rail="prev" data-i18n-attr="aria-label:rail.prev">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
-        <button class="rail__arrow" type="button" aria-label="Next project" data-rail="next">
+        <button class="rail__arrow" type="button" aria-label="Next project" data-rail="next" data-i18n-attr="aria-label:rail.next">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
         </button>
       </div>
     </div>
 
-    <div class="rail__scroller" tabindex="0" aria-label="Projects, use arrow keys to move">
+    <div class="rail__scroller" tabindex="0" aria-label="Projects, use arrow keys to move" data-i18n-attr="aria-label:rail.scroller">
       <ul class="rail__track">
         <li class="card">
           <div class="rail-tilt card__inner">
             <div class="card__media">
               <div class="rail-layer" style="--rail-depth: 8%">
-                <img class="card__mockup" src="images/alkoven_mockup.png" width="1216" height="735" alt="The Bar Alkov website shown on a laptop screen" loading="lazy" decoding="async" draggable="false">
+                <img class="card__mockup" src="images/alkoven_mockup.png" width="1216" height="735" alt="The Bar Alkov website shown on a laptop screen" data-i18n-attr="alt:card1.alt" loading="lazy" decoding="async" draggable="false">
               </div>
-              <div class="card__tags"><span class="card__tag">Website</span></div>
+              <div class="card__tags"><span class="card__tag" data-i18n="tag.website">Website</span></div>
             </div>
             <div class="card__body">
               <div class="card__head">
                 <div class="card__heading">
                   <h3 class="card__title"><a class="card__link" href="#">Bar Alkov</a></h3>
-                  <p class="card__date">May 2026</p>
+                  <p class="card__date" data-i18n="card1.date">May 2026</p>
                 </div>
                 <svg class="card__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
               </div>
-              <p class="card__text">A dining experience is about far more than just food and drink. How do you capture that sense of place and atmosphere on a website?</p>
+              <p class="card__text" data-i18n="card1.text">A dining experience is about far more than just food and drink. How do you capture that sense of place and atmosphere on a website?</p>
               <span class="card__more" aria-hidden="true">
-                Read more
+                <span data-i18n="card.more">Read more</span>
                 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </span>
             </div>
@@ -153,21 +159,21 @@
           <div class="rail-tilt card__inner">
             <div class="card__media">
               <div class="rail-layer" style="--rail-depth: 8%">
-                <img class="card__mockup" src="images/trackyourtrip_mockup.png" width="1053" height="1400" alt="Two phones showing the Track Your Trip notification on the lock screen, with the bus line, next stop and progress bar" loading="lazy" decoding="async" draggable="false">
+                <img class="card__mockup" src="images/trackyourtrip_mockup.png" width="1053" height="1400" alt="Two phones showing the Track Your Trip notification on the lock screen, with the bus line, next stop and progress bar" data-i18n-attr="alt:card2.alt" loading="lazy" decoding="async" draggable="false">
               </div>
-              <div class="card__tags"><span class="card__tag">App</span><span class="card__tag">Concept</span></div>
+              <div class="card__tags"><span class="card__tag" data-i18n="tag.app">App</span><span class="card__tag" data-i18n="tag.concept">Concept</span></div>
             </div>
             <div class="card__body">
               <div class="card__head">
                 <div class="card__heading">
                   <h3 class="card__title"><a class="card__link" href="#">Track Your Trip</a></h3>
-                  <p class="card__date">Apr 2026</p>
+                  <p class="card__date" data-i18n="card2.date">Apr 2026</p>
                 </div>
                 <svg class="card__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
               </div>
-              <p class="card__text">How many stops are left until you get off your bus or tram? What do you do if you can't see the vehicle's destination display, or if it isn't working?</p>
+              <p class="card__text" data-i18n="card2.text">How many stops are left until you get off your bus or tram? What do you do if you can't see the vehicle's destination display, or if it isn't working?</p>
               <span class="card__more" aria-hidden="true">
-                Read more
+                <span data-i18n="card.more">Read more</span>
                 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </span>
             </div>
@@ -177,21 +183,21 @@
           <div class="rail-tilt card__inner">
             <div class="card__media">
               <div class="rail-layer" style="--rail-depth: 8%">
-                <img class="card__mockup" src="images/volvo_mockup.png" width="693" height="570" alt="A Figma design file shown on a desktop monitor" loading="lazy" decoding="async" draggable="false">
+                <img class="card__mockup" src="images/volvo_mockup.png" width="693" height="570" alt="A Figma design file shown on a desktop monitor" data-i18n-attr="alt:card3.alt" loading="lazy" decoding="async" draggable="false">
               </div>
-              <div class="card__tags"><span class="card__tag">Internship</span></div>
+              <div class="card__tags"><span class="card__tag" data-i18n="tag.internship">Internship</span></div>
             </div>
             <div class="card__body">
               <div class="card__head">
                 <div class="card__heading">
                   <h3 class="card__title"><a class="card__link" href="#">Volvo Group</a></h3>
-                  <p class="card__date">Aug – Oct 2026</p>
+                  <p class="card__date" data-i18n="card3.date">Aug – Oct 2026</p>
                 </div>
                 <svg class="card__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
               </div>
-              <p class="card__text">A design system gives a whole platform one shared visual language. How do you build a responsive system in Figma that scales from mobile to desktop and stays consistent on every page?</p>
+              <p class="card__text" data-i18n="card3.text">A design system gives a whole platform one shared visual language. How do you build a responsive system in Figma that scales from mobile to desktop and stays consistent on every page?</p>
               <span class="card__more" aria-hidden="true">
-                Read more
+                <span data-i18n="card.more">Read more</span>
                 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </span>
             </div>
@@ -201,21 +207,21 @@
           <div class="rail-tilt card__inner">
             <div class="card__media">
               <div class="rail-layer" style="--rail-depth: 8%">
-                <img class="card__mockup" src="images/Ekopeak_mockup.png" width="1216" height="735" alt="The Ekopeak website shown on a laptop screen, with the headline Ekonomi och redovisning" loading="lazy" decoding="async" draggable="false">
+                <img class="card__mockup" src="images/Ekopeak_mockup.png" width="1216" height="735" alt="The Ekopeak website shown on a laptop screen, with the headline Ekonomi och redovisning" data-i18n-attr="alt:card4.alt" loading="lazy" decoding="async" draggable="false">
               </div>
-              <div class="card__tags"><span class="card__tag">Website</span></div>
+              <div class="card__tags"><span class="card__tag" data-i18n="tag.website">Website</span></div>
             </div>
             <div class="card__body">
               <div class="card__head">
                 <div class="card__heading">
                   <h3 class="card__title"><a class="card__link" href="#">Ekopeak AB</a></h3>
-                  <p class="card__date">Oct 2026</p>
+                  <p class="card__date" data-i18n="card4.date">Oct 2026</p>
                 </div>
                 <svg class="card__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
               </div>
-              <p class="card__text">A bilingual website for an accounting firm. How do you make sure a new client, Swedish or English-speaking, understands what the firm does and how to reach it within seconds?</p>
+              <p class="card__text" data-i18n="card4.text">A bilingual website for an accounting firm. How do you make sure a new client, Swedish or English-speaking, understands what the firm does and how to reach it within seconds?</p>
               <span class="card__more" aria-hidden="true">
-                Read more
+                <span data-i18n="card.more">Read more</span>
                 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </span>
             </div>
@@ -229,25 +235,25 @@
     <div class="about__inner">
       <div class="about__media" data-reveal>
         <figure class="portrait">
-          <img src="images/portrait2.png" width="758" height="1073" alt="Portrait of Simon Strandh" loading="lazy" decoding="async">
+          <img src="images/portrait2.png" width="758" height="1073" alt="Portrait of Simon Strandh" data-i18n-attr="alt:about.portrait" loading="lazy" decoding="async">
           <figcaption class="portrait__tag">
             <strong>Simon Strandh</strong>
-            <span>UX / UI Designer · Gothenburg, Sweden</span>
+            <span data-i18n="about.tag">UX / UI Designer · Gothenburg, Sweden</span>
           </figcaption>
         </figure>
         <blockquote class="about__quote">
-          <p>“My love for design extends to pretty much everything around me, from vintage fashion to automotive design. I’m endlessly inspired by things that balance strong aesthetics with genuine character.”</p>
+          <p data-i18n="about.quote">“My love for design extends to pretty much everything around me, from vintage fashion to automotive design. I’m endlessly inspired by things that balance strong aesthetics with genuine character.”</p>
         </blockquote>
       </div>
 
       <div class="about__content">
-        <p class="about__eyebrow" data-reveal>About me</p>
-        <h2 class="about__title" id="about-title" data-reveal>Design that feels <span class="about__accent">good to use.</span></h2>
-        <p class="about__lead" data-reveal>I’m Simon, a UX / UI designer in Gothenburg. I like turning abstract problems and rough ideas into something people can actually see, click and use.</p>
+        <p class="about__eyebrow" data-reveal data-i18n="about.eyebrow">About me</p>
+        <h2 class="about__title" id="about-title" data-reveal data-i18n="about.title">Design that feels <span class="about__accent">good to use.</span></h2>
+        <p class="about__lead" data-reveal data-i18n="about.lead">I’m Simon, a UX / UI designer in Gothenburg. I like turning abstract problems and rough ideas into something people can actually see, click and use.</p>
 
         <ul class="about__facts" data-reveal>
-          <li>UX / UI Designer</li>
-          <li>Gothenburg, Sweden</li>
+          <li data-i18n="about.fact1">UX / UI Designer</li>
+          <li data-i18n="about.fact2">Gothenburg, Sweden</li>
         </ul>
 
         <div class="about__story">
@@ -256,10 +262,10 @@
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-1.6 5.6-5.6 1.6 1.6-5.6z"/></svg>
             </span>
             <div>
-              <h3>Why UX?</h3>
-              <p>My interest in design has been there for as long as I can remember. I have a particular soft spot for vintage and second-hand, whether it’s fashion or interior design. To me, a pair of jeans is so much more than just a piece of clothing. They carry a history and a specific feeling.</p>
-              <p>It’s precisely the combination of aesthetics and my drive to create real value that made UX design the obvious choice for me.</p>
-              <p>Just as a sweater should be both beautiful to look at and comfortable to wear, I believe a digital product must be both visually appealing and effortless to use.</p>
+              <h3 data-i18n="story1.h">Why UX?</h3>
+              <p data-i18n="story1.p1">My interest in design has been there for as long as I can remember. I have a particular soft spot for vintage and second-hand, whether it’s fashion or interior design. To me, a pair of jeans is so much more than just a piece of clothing. They carry a history and a specific feeling.</p>
+              <p data-i18n="story1.p2">It’s precisely the combination of aesthetics and my drive to create real value that made UX design the obvious choice for me.</p>
+              <p data-i18n="story1.p3">Just as a sweater should be both beautiful to look at and comfortable to wear, I believe a digital product must be both visually appealing and effortless to use.</p>
             </div>
           </article>
 
@@ -268,42 +274,42 @@
               <svg viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg>
             </span>
             <div>
-              <h3>My strengths</h3>
-              <p>My greatest strengths lie in my technical curiosity and strong interpersonal skills. I’m a solution-oriented doer. When faced with a challenge I don’t know how to solve yet, I take the initiative to learn whatever tools or methods are required.</p>
-              <p>I thrive in collaborative environments and consider myself a grounded, ego-free team player who fosters a positive team culture.</p>
-              <p>Technically, I’m highly driven and genuinely enjoy working in tools like Figma. I’m motivated by turning theoretical ideas and abstract problems into tangible, visual solutions.</p>
+              <h3 data-i18n="story2.h">My strengths</h3>
+              <p data-i18n="story2.p1">My greatest strengths lie in my technical curiosity and strong interpersonal skills. I’m a solution-oriented doer. When faced with a challenge I don’t know how to solve yet, I take the initiative to learn whatever tools or methods are required.</p>
+              <p data-i18n="story2.p2">I thrive in collaborative environments and consider myself a grounded, ego-free team player who fosters a positive team culture.</p>
+              <p data-i18n="story2.p3">Technically, I’m highly driven and genuinely enjoy working in tools like Figma. I’m motivated by turning theoretical ideas and abstract problems into tangible, visual solutions.</p>
             </div>
           </article>
         </div>
 
         <div class="now">
           <div class="now__head" data-reveal>
-            <h3 class="now__title"><span class="now__live" aria-hidden="true"></span>Right now</h3>
-            <p class="now__updated">Updated October 2026</p>
+            <h3 class="now__title"><span class="now__live" aria-hidden="true"></span><span data-i18n="now.title">Right now</span></h3>
+            <p class="now__updated" data-i18n="now.updated">Updated October 2026</p>
           </div>
 
           <ol class="now__list">
             <li class="now__item now__item--current" style="--i: 0" data-reveal>
               <div class="now__row">
-                <p class="now__label">Studying</p>
-                <p class="now__meta">Ongoing</p>
+                <p class="now__label" data-i18n="now1.label">Studying</p>
+                <p class="now__meta" data-i18n="now1.meta">Ongoing</p>
               </div>
-              <h4>UX Designer at IT-Högskolan, Gothenburg</h4>
-              <p>I’m still in school, learning the craft and building a portfolio while I do.</p>
+              <h4 data-i18n="now1.title">UX Designer at IT-Högskolan, Gothenburg</h4>
+              <p data-i18n="now1.text">I’m still in school, learning the craft and building a portfolio while I do.</p>
             </li>
             <li class="now__item" style="--i: 1" data-reveal>
               <div class="now__row">
-                <p class="now__label">Internship</p>
-                <p class="now__meta">Aug – Oct 2026</p>
+                <p class="now__label" data-i18n="now2.label">Internship</p>
+                <p class="now__meta" data-i18n="now2.meta">Aug – Oct 2026</p>
               </div>
               <h4>Volvo Group</h4>
-              <p>Building a responsive design system in Figma.</p>
+              <p data-i18n="now2.text">Building a responsive design system in Figma.</p>
             </li>
           </ol>
         </div>
 
         <div class="about__cta" data-reveal>
-          <a class="button button--primary" href="#contact">Let's talk</a>
+          <a class="button button--primary" href="#contact" data-i18n="talk">Let's talk</a>
         </div>
       </div>
     </div>
@@ -311,15 +317,15 @@
 
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="contact__inner">
-      <h2 class="contact__title" id="contact-title" data-reveal>Let's build something <span class="contact__accent">together.</span></h2>
-      <p class="contact__text" data-reveal>Have a project in mind, or just want to say hi? Send me a message and I'll get back to you as soon as I can.</p>
+      <h2 class="contact__title" id="contact-title" data-reveal data-i18n="contact.title">Let's build something <span class="contact__accent">together.</span></h2>
+      <p class="contact__text" data-reveal data-i18n="contact.text">Have a project in mind, or just want to say hi? Send me a message and I'll get back to you as soon as I can.</p>
 
       <div class="contact__buttons" data-reveal>
-        <a class="button button--primary" href="mailto:simon.a.strandh@gmail.com?subject=Hello%20Simon" data-open-message>Send me a message</a>
+        <a class="button button--primary" href="mailto:simon.a.strandh@gmail.com?subject=Hello%20Simon" data-open-message data-i18n="contact.send">Send me a message</a>
         <a class="button button--secondary" href="https://www.linkedin.com/in/simon-strandh-887173390/" target="_blank" rel="noopener noreferrer">
           LinkedIn
           <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-          <span class="sr-only">(opens in a new tab)</span>
+          <span class="sr-only" data-i18n="contact.newtab">(opens in a new tab)</span>
         </a>
       </div>
 
@@ -330,11 +336,11 @@
               <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 5.5L20 8"/></svg>
             </span>
             <span class="contact__text-block">
-              <span class="contact__label">Email</span>
+              <span class="contact__label" data-i18n="contact.email">Email</span>
               <span class="contact__value">simon.a.strandh@gmail.com</span>
             </span>
           </a>
-          <button class="contact__copy" type="button" data-copy="simon.a.strandh@gmail.com" data-copy-name="Email address" aria-label="Copy email address">
+          <button class="contact__copy" type="button" data-copy="simon.a.strandh@gmail.com" data-copy-kind="email" aria-label="Copy email address" data-i18n-attr="aria-label:copy.email.label">
             <svg class="contact__copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15"/></svg>
             <svg class="contact__copy-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
             <span class="sr-only" role="status" data-copy-status></span>
@@ -346,11 +352,11 @@
               <svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.8l1.5 4-1.9 1.3a11 11 0 0 0 5.2 5.2l1.3-1.9 4 1.5v2.8a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>
             </span>
             <span class="contact__text-block">
-              <span class="contact__label">Phone</span>
+              <span class="contact__label" data-i18n="contact.phone">Phone</span>
               <span class="contact__value">+46 79 348 02 11</span>
             </span>
           </a>
-          <button class="contact__copy" type="button" data-copy="+46 79 348 02 11" data-copy-name="Phone number" aria-label="Copy phone number">
+          <button class="contact__copy" type="button" data-copy="+46 79 348 02 11" data-copy-kind="phone" aria-label="Copy phone number" data-i18n-attr="aria-label:copy.phone.label">
             <svg class="contact__copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15"/></svg>
             <svg class="contact__copy-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
             <span class="sr-only" role="status" data-copy-status></span>
@@ -360,52 +366,52 @@
     </div>
 
     <footer class="footer">
-      <p>© 2026 Simon Strandh · UX / UI designer in Gothenburg, Sweden</p>
+      <p data-i18n="footer">© 2026 Simon Strandh · UX / UI designer in Gothenburg, Sweden</p>
     </footer>
   </section>
 
   <!-- Meddelandeformulär: öppnas av "Send me a message" och skickas via Web3Forms (se js/main.js). -->
   <dialog class="modal" id="message-dialog" aria-labelledby="message-title">
     <div class="modal__panel">
-      <button class="modal__close" type="button" aria-label="Close" data-modal-close>
+      <button class="modal__close" type="button" aria-label="Close" data-modal-close data-i18n-attr="aria-label:modal.close">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
 
       <div class="modal__view" data-view="form">
-        <h2 class="modal__title" id="message-title">Send me a message</h2>
-        <p class="modal__lead">Tell me a bit about what you have in mind, and I'll get back to you as soon as I can.</p>
+        <h2 class="modal__title" id="message-title" data-i18n="contact.send">Send me a message</h2>
+        <p class="modal__lead" data-i18n="form.lead">Tell me a bit about what you have in mind, and I'll get back to you as soon as I can.</p>
 
         <form class="form" novalidate>
           <div class="form__row">
             <div class="field">
-              <label for="msg-name">Name</label>
-              <input id="msg-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Anna Svensson" required autofocus aria-describedby="msg-name-error">
+              <label for="msg-name" data-i18n="form.name">Name</label>
+              <input id="msg-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Anna Svensson" data-i18n-attr="placeholder:ph.name" required autofocus aria-describedby="msg-name-error">
               <p class="field__error" id="msg-name-error" hidden></p>
             </div>
             <div class="field">
-              <label for="msg-email">Email</label>
-              <input id="msg-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="anna@example.com" required aria-describedby="msg-email-error">
+              <label for="msg-email" data-i18n="contact.email">Email</label>
+              <input id="msg-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="anna@example.com" data-i18n-attr="placeholder:ph.email" required aria-describedby="msg-email-error">
               <p class="field__error" id="msg-email-error" hidden></p>
             </div>
           </div>
 
           <div class="field">
-            <label for="msg-company">Company <span class="field__optional">(optional)</span></label>
-            <input id="msg-company" name="company" type="text" autocomplete="organization" maxlength="80" placeholder="Acme AB">
+            <label for="msg-company" data-i18n="form.company">Company <span class="field__optional">(optional)</span></label>
+            <input id="msg-company" name="company" type="text" autocomplete="organization" maxlength="80" placeholder="Acme AB" data-i18n-attr="placeholder:ph.company">
           </div>
 
           <fieldset class="topics">
-            <legend>What's it about?</legend>
+            <legend data-i18n="form.topic">What's it about?</legend>
             <div class="topics__list">
-              <label class="topic"><input type="radio" name="topic" value="Project" checked><span>Project</span></label>
-              <label class="topic"><input type="radio" name="topic" value="Job opportunity"><span>Job opportunity</span></label>
-              <label class="topic"><input type="radio" name="topic" value="Just saying hi"><span>Just saying hi</span></label>
+              <label class="topic"><input type="radio" name="topic" value="Project" checked><span data-i18n="topic.project">Project</span></label>
+              <label class="topic"><input type="radio" name="topic" value="Job opportunity"><span data-i18n="topic.job">Job opportunity</span></label>
+              <label class="topic"><input type="radio" name="topic" value="Just saying hi"><span data-i18n="topic.hi">Just saying hi</span></label>
             </div>
           </fieldset>
 
           <div class="field">
-            <label for="msg-message">Message</label>
-            <textarea id="msg-message" name="message" rows="5" maxlength="1500" placeholder="Hi Simon! We are looking for a designer for our new website and would love to hear how you work." required aria-describedby="msg-message-error"></textarea>
+            <label for="msg-message" data-i18n="form.message">Message</label>
+            <textarea id="msg-message" name="message" rows="5" maxlength="1500" placeholder="Hi Simon! We are looking for a designer for our new website and would love to hear how you work." data-i18n-attr="placeholder:ph.message" required aria-describedby="msg-message-error"></textarea>
             <p class="field__error" id="msg-message-error" hidden></p>
           </div>
 
@@ -415,9 +421,9 @@
           <p class="form__alert" role="alert" hidden data-form-error></p>
 
           <div class="form__footer">
-            <p class="form__note">Your message goes straight to my inbox. I only use your details to reply.</p>
+            <p class="form__note" data-i18n="form.note">Your message goes straight to my inbox. I only use your details to reply.</p>
             <button class="button button--primary" type="submit" data-submit>
-              <span data-submit-label>Send message</span>
+              <span data-submit-label data-i18n="form.send">Send message</span>
               <svg class="button__icon" data-submit-arrow viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               <span class="button__spinner" aria-hidden="true"></span>
             </button>
@@ -429,15 +435,19 @@
         <span class="modal__check" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
         </span>
-        <h2 class="modal__title" tabindex="-1" data-done-title>Message sent</h2>
-        <p class="modal__lead" data-done-text>Thanks! I've got your message and will get back to you as soon as I can.</p>
+        <h2 class="modal__title" tabindex="-1" data-done-title data-i18n="done.title">Message sent</h2>
+        <p class="modal__lead" data-done-text data-i18n="done.text">Thanks! I've got your message and will get back to you as soon as I can.</p>
         <div class="modal__actions">
-          <button class="button button--primary" type="button" data-modal-close>Close</button>
+          <button class="button button--primary" type="button" data-modal-close data-i18n="modal.closeButton">Close</button>
         </div>
       </div>
     </div>
   </dialog>
 
+  <!-- Meddelar skärmläsare när språket byts -->
+  <p class="sr-only" role="status" data-lang-status></p>
+
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

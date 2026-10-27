@@ -385,7 +385,7 @@
   const flipper = document.querySelector(".flipper");
   if (!flipper) return;
 
-  const WORDS = ["everyone", "empathy", "connection", "impact"];
+  let WORDS = window.I18N ? I18N.words() : ["everyone", "empathy", "connection", "impact"];
   const DURATION = 400;      // ms för varje bokstavs vändning
   const STAGGER = 44;        // ms mellan varje bokstav
   const PAUSE = 3500;        // ms mellan varje ordbyte
@@ -480,8 +480,27 @@
       flipper.style.width = toWidth + "px";
       animations.forEach((a) => a.cancel());
       busy = false;
+      if (pendingReset) showFirstWord();
     });
   }
+
+  // Byter man språk börjar rubriken om med det första ordet på det nya språket
+  let pendingReset = false;
+  function showFirstWord() {
+    pendingReset = false;
+    index = 0;
+    flipper.textContent = "";
+    layer = makeLayer(WORDS[0], "from");
+    flipper.appendChild(layer);
+    flipper.style.width = layer.offsetWidth + "px";
+  }
+
+  document.addEventListener("i18n:change", function () {
+    WORDS = I18N.words();
+    if (!layer) return; // rubriken är inte uppsatt än, den börjar med rätt ord när den görs
+    if (busy) pendingReset = true;
+    else showFirstWord();
+  });
 
   // Orden måste mätas med rätt typsnitt
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
@@ -777,6 +796,8 @@
 
   showIndex(0);
   measureText();
+  // Svenska och engelska texter är olika långa, så den längsta panelen mäts om när språket byts
+  document.addEventListener("i18n:change", function () { measureText(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureText);
   new ResizeObserver(function () {
     if (rail.clientWidth !== measuredWidth) measureText();
@@ -922,15 +943,15 @@
 
   function setUpCopyButton(copyButton) {
     const status = copyButton.querySelector("[data-copy-status]");
-    const name = copyButton.dataset.copyName || "Text";
+    const kind = copyButton.dataset.copyKind === "phone" ? "copiedPhone" : "copiedEmail";
     let resetTimer = 0;
 
     // Ikonen byts mot en bock och en bubbla visar vad som hände. Skärmläsare får samma besked via status.
     function showResult(ok) {
-      const message = ok ? "Copied" : "Press Ctrl/Cmd + C";
+      const message = ok ? I18N.t("copied") : I18N.t("copyFailed");
       copyButton.dataset.tip = message;
       copyButton.dataset.state = ok ? "copied" : "failed";
-      status.textContent = ok ? name + " copied" : message;
+      status.textContent = ok ? I18N.t(kind) : message;
       clearTimeout(resetTimer);
       resetTimer = setTimeout(function () {
         delete copyButton.dataset.state;
@@ -990,11 +1011,7 @@
   let lastOpener = null;
   let sending = false;
 
-  const messages = {
-    name: "Please tell me your name.",
-    email: "Please enter a valid email address.",
-    message: "Please write a message.",
-  };
+  const messageKeys = { name: "errName", email: "errEmail", message: "errMessage" };
 
   function showView(name) {
     formView.hidden = name !== "form";
@@ -1064,7 +1081,7 @@
       wrapper.classList.toggle("is-invalid", bad);
       field.setAttribute("aria-invalid", String(bad));
       error.hidden = !bad;
-      error.textContent = bad ? messages[name] : "";
+      error.textContent = bad ? I18N.t(messageKeys[name]) : "";
       if (bad && !firstInvalid) firstInvalid = field;
     });
     return firstInvalid;
@@ -1080,13 +1097,13 @@
     sending = on;
     submitButton.disabled = on;
     submitButton.setAttribute("aria-busy", String(on));
-    submitLabel.textContent = on ? "Sending…" : "Send message";
+    submitLabel.textContent = on ? I18N.t("sending") : I18N.t("send");
   }
 
   // Felmeddelandet visar alltid ett sätt att nå mig ändå, och det man skrivit finns kvar
   function showError(text) {
     errorBox.textContent = "";
-    errorBox.append(text + " You can also email me directly at ");
+    errorBox.append(text + I18N.t("alsoEmail"));
     const link = document.createElement("a");
     link.href = "mailto:" + FALLBACK_EMAIL;
     link.textContent = FALLBACK_EMAIL;
@@ -1096,8 +1113,8 @@
 
   function showSuccess(name, email) {
     const first = name.split(/\s+/)[0];
-    doneTitle.textContent = "Message sent";
-    doneText.textContent = "Thanks, " + first + "! Your message is on its way to my inbox. I'll reply to " + email + " as soon as I can.";
+    doneTitle.textContent = I18N.t("sentTitle");
+    doneText.textContent = I18N.t("sentText", { first: first, email: email });
     showView("done");
     form.reset();
     doneTitle.focus();
@@ -1121,7 +1138,7 @@
     }
 
     if (!WEB3FORMS_ACCESS_KEY) {
-      showError("The form isn't connected yet, so your message wasn't sent.");
+      showError(I18N.t("notConnected"));
       return;
     }
 
@@ -1159,11 +1176,11 @@
         if (result.ok && result.json && result.json.success) {
           showSuccess(name, email);
         } else {
-          showError("Something went wrong and your message wasn't sent.");
+          showError(I18N.t("failed"));
         }
       })
       .catch(function () {
-        showError("I couldn't reach the server, so your message wasn't sent.");
+        showError(I18N.t("network"));
       })
       .finally(function () {
         clearTimeout(timeout);
