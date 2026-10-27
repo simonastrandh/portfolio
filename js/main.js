@@ -331,7 +331,7 @@
   }).observe(hero);
 })();
 
-// Ordväxlaren i rubriken: rullar rullen ett steg i taget, uppifrån och ned
+// Ordväxlaren i rubriken: rullar rullen ett steg i taget, i sidled
 (function () {
   const roller = document.querySelector(".roller");
   if (!roller) return;
@@ -347,11 +347,19 @@
   let widths = [];
 
   function showWidth(index) {
-    roller.style.width = widths[index] + "px";
+    roller.style.setProperty("--word-width", widths[index] + "px");
   }
 
   function start() {
+    // Orden mäts på en rad utan att sidorna är bredare än texten
+    faces.forEach((face) => { face.style.width = "auto"; face.style.right = "auto"; });
     widths = faces.map((face) => face.offsetWidth);
+    faces.forEach((face) => { face.style.width = ""; face.style.right = ""; });
+
+    // Lite luft mellan orden på rullen, så grannorden inte skymtar fram i vila
+    const gap = parseFloat(getComputedStyle(roller).fontSize) * 1.1;
+    roller.style.setProperty("--face-width", Math.max.apply(null, widths) + gap + "px");
+
     // Första bredden sätts utan övergång så ordet inte växer in vid sidladdning
     roller.style.transition = "none";
     showWidth(0);
@@ -361,7 +369,7 @@
     setInterval(function () {
       if (document.hidden) return;
       current = (current + 1) % faces.length;
-      angle -= STEP_DEGREES; // minus = framsidan rör sig nedåt
+      angle -= STEP_DEGREES; // minus = framsidan rör sig åt vänster
       drum.style.setProperty("--angle", angle + "deg");
       showWidth(current);
     }, PAUSE);
