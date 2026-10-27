@@ -447,3 +447,240 @@
     }, PAUSE);
   });
 })();
+
+// Projekt-karusellen, efter KokonutUI:s Momentum Rail (kokonutui.com/docs/cards/carousel-cards)
+// Dra med musen: kortens fart projiceras fram till närmaste kort, och en fjäder
+// (kritiskt dämpad, så ingen studs) drar spåret dit. Längst ut ger det ett
+// gummiband. Pilar och tangenter flyttar ett kort i taget. Pekskärmar använder
+// webbläsarens egen scroll med snap.
+(function () {
+  const rail = document.querySelector(".rail");
+  if (!rail) return;
+  const scroller = rail.querySelector(".rail__scroller");
+  const track = rail.querySelector(".rail__track");
+  const prevButton = rail.querySelector('[data-rail="prev"]');
+  const nextButton = rail.querySelector('[data-rail="next"]');
+  const currentLabel = rail.querySelector(".rail__current");
+  const totalLabel = rail.querySelector(".rail__total");
+
+  const STIFFNESS = 170;
+  const DAMPING = 26;        // ungefär 2·√170: kritiskt dämpad
+  const DECELERATION = 0.997; // som UIScrollView, per ms
+  const DRAG_THRESHOLD = 4;  // px innan en tryckning räknas som drag
+
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+  const pad = (n) => String(n).padStart(2, "0");
+  const maxScroll = () => scroller.scrollWidth - scroller.clientWidth;
+
+  // Gummiband: töjningen avtar ju längre man drar förbi ändan
+  const rubber = (overshoot, size) =>
+    Math.sign(overshoot) * (1 - 1 / ((Math.abs(overshoot) * 0.55) / size + 1)) * size;
+
+  // Scrollposition där varje kort hamnar i mitten
+  function snapPoints() {
+    const max = maxScroll();
+    return Array.from(track.children, function (card) {
+      const center = track.offsetLeft + card.offsetLeft + card.offsetWidth / 2;
+      return clamp(center - scroller.clientWidth / 2, 0, max);
+    });
+  }
+
+  function nearestIndex(points, pos) {
+    let best = 0;
+    for (let i = 1; i < points.length; i++) {
+      if (Math.abs(points[i] - pos) < Math.abs(points[best] - pos)) best = i;
+    }
+    return best;
+  }
+
+  const s = {
+    mode: "idle", // idle | pressing | dragging | spring
+    pointerId: -1,
+    startX: 0,
+    startPos: 0,
+    pos: 0,
+    vel: 0,
+    target: 0,
+    samples: [],
+    raf: 0,
+    last: 0,
+    caught: false, // trycket fångade ett rörligt spår, så släpp ska landa på ett kort
+  };
+
+  // Skriver en virtuell position: delen inom spannet scrollar på riktigt,
+  // resten blir en dämpad förflyttning av spåret (gummibandet)
+  function apply(pos) {
+    const inRange = clamp(pos, 0, maxScroll());
+    scroller.scrollLeft = inRange;
+    const over = pos - inRange;
+    track.style.transform =
+      Math.abs(over) > 0.1
+        ? "translate3d(" + (-rubber(over, scroller.clientWidth)).toFixed(2) + "px,0,0)"
+        : "";
+  }
+
+  // Webbläsarens snap är av medan JS styr positionen
+  function setFree(free) {
+    scroller.dataset.free = String(free);
+  }
+
+  function step(now) {
+    const dt = Math.min((now - s.last) / 1000, 1 / 30);
+    s.last = now;
+    // Flera små steg gör fjädern stabil vid vilken bildfrekvens som helst
+    const h = dt / 4;
+    for (let i = 0; i < 4; i++) {
+      const accel = -STIFFNESS * (s.pos - s.target) - DAMPING * s.vel;
+      s.vel += accel * h;
+      s.pos += s.vel * h;
+    }
+    if (Math.abs(s.pos - s.target) < 0.5 && Math.abs(s.vel) < 8) {
+      s.pos = s.target;
+      s.vel = 0;
+      s.mode = "idle";
+      apply(s.target);
+      setFree(false);
+      return;
+    }
+    apply(s.pos);
+    s.raf = requestAnimationFrame(step);
+  }
+
+  function springTo(target, velocity) {
+    cancelAnimationFrame(s.raf);
+    if (s.mode === "idle") s.pos = scroller.scrollLeft;
+    s.target = target;
+    s.vel = velocity;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      s.mode = "idle";
+      s.pos = target;
+      apply(target);
+      setFree(false);
+      return;
+    }
+    s.mode = "spring";
+    setFree(true);
+    s.last = performance.now();
+    s.raf = requestAnimationFrame(step);
+  }
+
+  function goTo(index) {
+    const points = snapPoints();
+    const i = clamp(index, 0, points.length - 1);
+    springTo(points[i], s.mode === "spring" ? s.vel : 0);
+  }
+
+  function currentIndex() {
+    const pos = s.mode === "spring" ? s.target : scroller.scrollLeft;
+    return nearestIndex(snapPoints(), pos);
+  }
+
+  // Släpphastighet i px/ms från de senaste 100 ms. Stannar man före släpp blir det ingen knuff.
+  function releaseVelocity(now) {
+    const first = s.samples[0];
+    const last = s.samples[s.samples.length - 1] || first;
+    const dt = last.t - first.t;
+    if (dt <= 0 || now - last.t > 60) return 0;
+    return -(last.x - first.x) / dt;
+  }
+
+  // Räknare och pilar
+  const total = track.children.length;
+  totalLabel.textContent = pad(total);
+  function showIndex(index) {
+    currentLabel.textContent = pad(index + 1);
+    prevButton.setAttribute("aria-disabled", String(index === 0));
+    nextButton.setAttribute("aria-disabled", String(index === total - 1));
+  }
+
+  let scrollRaf = 0;
+  scroller.addEventListener("scroll", function () {
+    cancelAnimationFrame(scrollRaf);
+    scrollRaf = requestAnimationFrame(function () {
+      showIndex(nearestIndex(snapPoints(), scroller.scrollLeft));
+    });
+  }, { passive: true });
+
+  scroller.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    cancelAnimationFrame(s.raf);
+    s.caught = s.mode === "spring";
+    s.pos = s.caught ? s.pos : scroller.scrollLeft;
+    s.mode = "pressing";
+    s.pointerId = e.pointerId;
+    s.startX = e.clientX;
+    s.startPos = s.pos;
+    s.samples = [{ t: e.timeStamp, x: e.clientX }];
+  });
+
+  scroller.addEventListener("pointermove", function (e) {
+    if (e.pointerId !== s.pointerId) return;
+    const dx = e.clientX - s.startX;
+    if (s.mode === "pressing" && Math.abs(dx) > DRAG_THRESHOLD) {
+      s.mode = "dragging";
+      scroller.setPointerCapture(e.pointerId);
+      scroller.dataset.dragging = "true";
+      setFree(true);
+    }
+    if (s.mode !== "dragging") return;
+    s.pos = s.startPos - dx;
+    apply(s.pos);
+    s.samples.push({ t: e.timeStamp, x: e.clientX });
+    while (s.samples.length > 2 && e.timeStamp - s.samples[0].t > 100) s.samples.shift();
+  });
+
+  function onRelease(e) {
+    if (e.pointerId !== s.pointerId) return;
+    s.pointerId = -1;
+    if (s.mode !== "dragging") {
+      if (s.caught) {
+        // Ett spår som fångats i farten landar på närmaste kort i stället för att frysa
+        const points = snapPoints();
+        springTo(points[nearestIndex(points, s.pos)], 0);
+        return;
+      }
+      s.mode = "idle";
+      setFree(false);
+      return;
+    }
+    scroller.dataset.dragging = "false";
+    const v = releaseVelocity(e.timeStamp);
+    const projected = s.pos + (v * DECELERATION) / (1 - DECELERATION);
+    const points = snapPoints();
+    springTo(points[nearestIndex(points, projected)], v * 1000);
+  }
+
+  scroller.addEventListener("pointerup", onRelease);
+  scroller.addEventListener("pointercancel", onRelease);
+  scroller.addEventListener("lostpointercapture", onRelease);
+
+  // Hjul eller beröring tar över från en pågående fjäder
+  function onNativeInput() {
+    if (s.mode !== "spring") return;
+    cancelAnimationFrame(s.raf);
+    s.mode = "idle";
+    apply(clamp(s.pos, 0, maxScroll()));
+    setFree(false);
+  }
+  scroller.addEventListener("wheel", onNativeInput, { passive: true });
+  scroller.addEventListener("touchstart", onNativeInput, { passive: true });
+
+  // Piltangenter flyttar ett kort, Home och End hoppar till ändarna
+  scroller.addEventListener("keydown", function (e) {
+    if (e.target !== scroller) return;
+    const index = currentIndex();
+    let next;
+    if (e.key === "ArrowLeft") next = index - 1;
+    else if (e.key === "ArrowRight") next = index + 1;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = total - 1;
+    else return;
+    e.preventDefault();
+    goTo(next);
+  });
+
+  prevButton.addEventListener("click", function () { goTo(currentIndex() - 1); });
+  nextButton.addEventListener("click", function () { goTo(currentIndex() + 1); });
+
+  showIndex(0);
+})();

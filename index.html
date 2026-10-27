@@ -85,6 +85,85 @@
     </div>
   </header>
 
+  <section class="rail" id="projects" aria-label="Projects" aria-roledescription="carousel">
+    <div class="rail__header">
+      <div class="rail__heading">
+        <p class="rail__eyebrow">Selected work</p>
+        <h2 class="rail__title">Check out my <span class="rail__accent">latest work.</span></h2>
+      </div>
+      <div class="rail__controls">
+        <span class="rail__counter" aria-live="polite">
+          <span class="sr-only">Project </span><span class="rail__current">01</span><span aria-hidden="true"> / </span><span class="sr-only"> of </span><span class="rail__total">03</span>
+        </span>
+        <button class="rail__arrow" type="button" aria-label="Previous project" data-rail="prev">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="rail__arrow" type="button" aria-label="Next project" data-rail="next">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="rail__scroller" tabindex="0" aria-label="Projects, use arrow keys to move">
+      <ul class="rail__track">
+        <li class="card">
+          <div class="rail-tilt card__inner">
+            <div class="card__media">
+              <div class="rail-layer" style="--rail-depth: 8%">
+                <img src="images/alkov-mockup.jpg" width="1600" height="1066" alt="Bar Alkov website shown on a laptop screen, on a wooden table" loading="lazy" decoding="async" draggable="false">
+              </div>
+              <div class="card__tags"><span class="card__tag">Website</span></div>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Bar Alkov</h3>
+              <p class="card__text">A dining experience is about far more than just food and drink. How do you capture that sense of place and atmosphere on a website?</p>
+              <div class="rail-details card__details">
+                <span class="card__date">May 2026</span>
+                <span class="card__status">In development</span>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="card">
+          <div class="rail-tilt card__inner">
+            <div class="card__media">
+              <div class="rail-layer" style="--rail-depth: 8%">
+                <img src="images/track-trip-mockup.jpg" width="1563" height="704" alt="Two phone lock screens showing the Track Your Trip notification with the bus line, next stop and progress bar" loading="lazy" decoding="async" draggable="false">
+              </div>
+              <div class="card__tags"><span class="card__tag">App</span><span class="card__tag">Concept</span></div>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Track Your Trip</h3>
+              <p class="card__text">How many stops are left until you get off your bus or tram? What do you do if you can't see the vehicle's destination display, or if it isn't working?</p>
+              <div class="rail-details card__details">
+                <span class="card__date">Apr 2026</span>
+                <span class="card__status">In development</span>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="card">
+          <div class="rail-tilt card__inner">
+            <div class="card__media">
+              <div class="rail-layer" style="--rail-depth: 8%">
+                <img src="images/volvo-mockup.jpg" width="1563" height="703" alt="Design system color variables for dark and light themes in Figma, shown on a desktop monitor" loading="lazy" decoding="async" draggable="false">
+              </div>
+              <div class="card__tags"><span class="card__tag">Website</span><span class="card__tag">Internship</span></div>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Volvo Group</h3>
+              <p class="card__text">A design system creates a shared visual language across an entire platform. How do you build a responsive system in Figma that behaves consistently on every page?</p>
+              <div class="rail-details card__details">
+                <span class="card__date">Aug – Oct 2026</span>
+                <span class="card__status">In development</span>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <script src="js/main.js"></script>
 </body>
 </html>

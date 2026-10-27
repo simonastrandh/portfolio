@@ -17,6 +17,12 @@
   --card-height: 368px;  /* bildens höjd vid --card-width */
 }
 
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
 body {
   background: var(--color-bg);
   color: var(--color-text);
@@ -201,4 +207,263 @@ body {
 
   .button { font-size: 18px; }
   .hero__buttons { gap: 16px; }
+}
+
+
+/* Projekt-karusell (efter KokonutUI:s Momentum Rail)
+   Korten sitter i ett vågrätt spår som dras och fjädrar sig till närmaste kort.
+   Lutning, parallax och att detaljerna tonas fram sköts av CSS scroll-driven
+   animation: varje kort har en view-timeline där 0 % = kommer in från höger,
+   50 % = i mitten och 100 % = lämnar åt vänster. Webbläsare som saknar det får
+   platta kort med alla detaljer synliga. */
+.rail {
+  --color-muted: #64748b;
+  container-type: inline-size;
+  width: 100%;
+  padding: clamp(48px, 7vw, 112px) 0 clamp(64px, 8vw, 128px);
+}
+
+/* Kortbredden följer sektionens bredd (en container query kan bara styra barn) */
+.rail__scroller { --rail-card: 19rem; }
+@container (min-width: 28rem) { .rail__scroller { --rail-card: 21rem; } }
+@container (min-width: 48rem) { .rail__scroller { --rail-card: 24rem; } }
+
+.rail__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 7.3cqw 8px;
+}
+
+.rail__eyebrow {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.rail__title {
+  margin-top: 4px;
+  font-size: clamp(28px, 3.4vw, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.rail__accent { color: var(--color-accent); }
+
+.rail__controls {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.rail__counter {
+  margin-right: 6px;
+  font-size: 14px;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* aria-disabled i stället för disabled, så fokus stannar kvar i ändarna */
+.rail__arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, opacity 0.15s ease-out;
+}
+
+.rail__arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rail__arrow:hover { background: var(--color-surface); }
+.rail__arrow[aria-disabled="true"] { cursor: default; opacity: 0.4; }
+.rail__arrow[aria-disabled="true"]:hover { background: var(--color-bg); }
+.rail__arrow:focus-visible,
+.rail__scroller:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.rail__scroller {
+  position: relative;
+  padding: 24px 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  outline: none;
+}
+
+.rail__scroller::-webkit-scrollbar { display: none; }
+.rail__scroller[data-free="true"] { scroll-snap-type: none; }
+.rail__scroller[data-dragging="true"] { cursor: grabbing; }
+
+@media (pointer: fine) {
+  .rail__scroller { cursor: grab; user-select: none; }
+}
+
+.rail__scroller:focus-visible { outline-offset: -2px; border-radius: 12px; }
+
+.rail__track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  gap: 20px;
+  padding: 0 calc(50cqw - var(--rail-card) / 2);
+  list-style: none;
+}
+
+/* Kort */
+.card {
+  flex: none;
+  width: var(--rail-card);
+  scroll-snap-align: center;
+}
+
+.card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--color-border);
+}
+
+/* Bilden är bredare än ramen så att parallaxen inte visar kanterna */
+.rail-layer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -15%;
+  width: 130%;
+}
+
+.rail-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.card__tags {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+.card__tag {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.card__body { padding: 14px 2px 0; }
+
+.card__title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.card__text {
+  margin-top: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.card__details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.card__date { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+
+.card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--color-accent-dark);
+}
+
+.card__status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* Djup, parallax och detaljer */
+@keyframes rail-tilt {
+  0%   { transform: perspective(900px) translateZ(-180px) rotateY(-14deg); }
+  50%  { transform: perspective(900px) translateZ(0) rotateY(0deg); }
+  100% { transform: perspective(900px) translateZ(-180px) rotateY(14deg); }
+}
+
+@keyframes rail-parallax {
+  from { transform: translate3d(calc(var(--rail-depth) * -1), 0, 0); }
+  to   { transform: translate3d(var(--rail-depth), 0, 0); }
+}
+
+@keyframes rail-details {
+  0%, 32%   { opacity: 0; transform: translate3d(0, 6px, 0); }
+  45%, 55%  { opacity: 1; transform: translate3d(0, 0, 0); }
+  68%, 100% { opacity: 0; transform: translate3d(0, 6px, 0); }
+}
+
+@supports (animation-timeline: view()) {
+  .card { view-timeline: --rail inline; }
+
+  .rail-details {
+    animation: rail-details linear both;
+    animation-timeline: --rail;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rail-tilt {
+      animation: rail-tilt linear both;
+      animation-timeline: --rail;
+    }
+
+    .rail-layer {
+      animation: rail-parallax linear both;
+      animation-timeline: --rail;
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .rail__header { padding: 0 24px 8px; }
+  .rail__counter { display: none; }
 }
