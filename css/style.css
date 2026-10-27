@@ -408,22 +408,6 @@ body {
 
 .card__date { color: var(--color-muted); font-variant-numeric: tabular-nums; }
 
-.card__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  color: var(--color-accent-dark);
-}
-
-.card__status::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-accent);
-}
-
 /* Djup, parallax och detaljer */
 @keyframes rail-tilt {
   0%   { transform: perspective(900px) translateZ(-180px) rotateY(-14deg); }
