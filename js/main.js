@@ -24,9 +24,9 @@
   const GRAVITY = 2600;       // px/s²
   const STEP = 1 / 120;       // fast tidssteg i sekunder
   const ITERATIONS = 24;      // hur noga avstånden löses varje steg
-  const AIR = 0.995;        // luftmotstånd per steg (1 = inget)
+  const AIR = 0.994;        // luftmotstånd per steg (1 = inget)
   const CARD_WEIGHT = 0.04;   // kortet är ca 25 gånger tyngre än en bit band
-  const CARD_DROP_RATIO = 0.557; // avstånd från fästet till kortets tyngdpunkt, som andel av kortets höjd
+  const CARD_DROP_RATIO = 0.782; // avstånd från fästet till kortets tyngdpunkt, som andel av kortets bredd
   const PUSH = 0.3;           // andel av musens fart som kortet kan få
   const MAX_PUSH = 5;         // högsta fart från musen, px per tidssteg
   const GRIP = 0.25;          // hur snabbt kortet tar upp musens fart
@@ -49,7 +49,9 @@
     const heroBox = hero.getBoundingClientRect();
     const slotBox = slot.getBoundingClientRect();
     const strapLength = parseFloat(getComputedStyle(slot).getPropertyValue("--strap-length")) || 245;
-    cardDrop = card.offsetHeight * CARD_DROP_RATIO;
+    // Bredden styrs av CSS och är känd direkt. Höjden är 0 tills bilden laddats, och en pendel
+    // med längd 0 gör att kortets vinkel flackar.
+    cardDrop = Math.max(card.offsetWidth, 100) * CARD_DROP_RATIO;
     strapWidth = card.offsetWidth * STRAP_WIDTH_RATIO;
     const x = slotBox.left - heroBox.left + slotBox.width / 2;
     const top = slotBox.top - heroBox.top;
@@ -304,13 +306,38 @@
         const target = Math.max(-MAX_PUSH, Math.min(MAX_PUSH, mouse * PUSH));
         const current = weight.x - weight.px;
         weight.px -= (target - current) * GRIP;
+        wake();
       }
     }
     lastPointer = { x: event.clientX, y: event.clientY, time: now };
   });
 
+  // Fysiken sover när kortet hängt stilla en stund, och väcks av musen eller en ändrad fönsterstorlek.
+  // Annars skulle sidan räkna och rita 60 gånger per sekund i onödan.
+  const REST_SPEED = 0.02; // px per steg som räknas som stilla
+  const REST_FRAMES = 90;  // så många stilla bildrutor i rad innan den somnar
   let previous = null;
   let backlog = 0;
+  let calm = 0;
+  let asleep = false;
+
+  function moving() {
+    let fastest = 0;
+    const all = rope.concat(weight);
+    for (const p of all) {
+      fastest = Math.max(fastest, Math.abs(p.x - p.px), Math.abs(p.y - p.py));
+    }
+    return fastest > REST_SPEED;
+  }
+
+  function wake() {
+    calm = 0;
+    if (!asleep) return;
+    asleep = false;
+    previous = null;
+    requestAnimationFrame(frame);
+  }
+
   function frame(time) {
     if (previous !== null) {
       backlog = Math.min(backlog + (time - previous) / 1000, STEP * 8);
@@ -322,6 +349,12 @@
     previous = time;
     drawStrap();
     placeCard();
+
+    calm = moving() ? 0 : calm + 1;
+    if (calm >= REST_FRAMES) {
+      asleep = true;
+      return;
+    }
     requestAnimationFrame(frame);
   }
 
@@ -334,6 +367,7 @@
     measure();
     resizeCanvas();
     relayout();
+    wake();
   }).observe(hero);
 })();
 
