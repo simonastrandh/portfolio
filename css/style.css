@@ -606,20 +606,20 @@ body {
   stroke-linejoin: round;
 }
 
-/* Länkarna fälls ut i sidled: kolumnens bredd går från 0 till innehållets bredd */
+/* Länkarna ligger klippta bakom en ruta vars bredd animeras av js/main.js (en fjäder, så att
+   utfällningen får naturlig fart och en liten överskjutning). I det stora läget är bredden auto. */
 .nav__expand {
-  display: grid;
-  grid-template-columns: 0fr;
-  transition: grid-template-columns 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 0;
+  overflow: hidden;
 }
 
-.nav[data-state="big"] .nav__expand { grid-template-columns: 1fr; }
+.nav[data-state="big"] .nav__expand { width: auto; }
 
 .nav__links {
   display: flex;
   align-items: center;
-  min-width: 0;
-  overflow: hidden;
+  flex-shrink: 0;
+  width: max-content;
 }
 
 .nav__divider {
@@ -662,11 +662,11 @@ body {
 .nav[data-state="big"] .nav__links li {
   opacity: 1;
   transform: none;
-  transition: opacity 0.4s ease-out 0.15s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  transition: opacity 0.35s ease-out 0.12s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
 }
 
-.nav[data-state="big"] .nav__links li:nth-child(2) { transition-delay: 0.21s; }
-.nav[data-state="big"] .nav__links li:nth-child(3) { transition-delay: 0.27s; }
+.nav[data-state="big"] .nav__links li:nth-child(2) { transition-delay: 0.18s; }
+.nav[data-state="big"] .nav__links li:nth-child(3) { transition-delay: 0.24s; }
 
 .nav a:focus-visible {
   outline: 2px solid var(--color-accent);
@@ -683,7 +683,6 @@ body {
   .nav,
   .nav[data-state="small"],
   .nav[data-state="big"],
-  .nav__expand,
   .nav__divider,
   .nav__links li { transition: none; }
 }

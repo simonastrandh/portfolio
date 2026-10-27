@@ -759,17 +759,73 @@
 (function () {
   const nav = document.querySelector(".nav");
   if (!nav) return;
+  const expand = nav.querySelector(".nav__expand");
+  const links = nav.querySelector(".nav__links");
 
-  const SHOW_AFTER = 120;  // px scroll innan baren visas
-  const HIDE_BELOW = 40;   // px scroll under vilket baren döljs igen
-  const EXPAND_DELAY = 550; // ms från att den landat tills den breder ut sig
-  const COLLAPSE_DELAY = 450; // ms från att den krympt tills den åker upp
+  const SHOW_AFTER = 120;      // px scroll innan baren visas
+  const HIDE_BELOW = 40;       // px scroll under vilket baren döljs igen
+  const EXPAND_DELAY = 380;    // ms från att den börjat falla tills den breder ut sig
+  const COLLAPSE_DELAY = 420;  // ms från att den krympt tills den åker upp
+  const COLLAPSE_MS = 420;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // En dämpad fjäder (mass 1) simuleras och görs om till en CSS-kurva med linear().
+  // Den får en liten överskjutning och lugnar sig sedan, vilket känns mer naturligt än en bézierkurva.
+  const supportsLinear = window.CSS && CSS.supports("animation-timing-function", "linear(0, 1)");
+  function springCurve(stiffness, damping) {
+    const dt = 1 / 240;
+    const values = [0];
+    let x = 0;
+    let v = 0;
+    let settledFor = 0;
+    for (let t = 0; t < 3; t += dt) {
+      v += (-stiffness * (x - 1) - damping * v) * dt;
+      x += v * dt;
+      values.push(x);
+      settledFor = Math.abs(x - 1) < 0.002 && Math.abs(v) < 0.02 ? settledFor + 1 : 0;
+      if (settledFor > 12) break;
+    }
+    const duration = (values.length * dt) * 1000;
+    const points = [];
+    const steps = 48;
+    for (let i = 0; i <= steps; i++) {
+      points.push(values[Math.min(values.length - 1, Math.round((i / steps) * (values.length - 1)))].toFixed(4));
+    }
+    points[points.length - 1] = "1";
+    return { duration: duration, easing: "linear(" + points.join(", ") + ")" };
+  }
+  const SPRING = supportsLinear
+    ? springCurve(150, 19)
+    : { duration: 700, easing: "cubic-bezier(0.22, 1, 0.36, 1)" };
+
+  // Animerar länkdelens bredd från där den är nu till full bredd (öppna) eller 0 (stänga)
+  let widthAnimation = null;
+  function animateWidth(open, from) {
+    const to = open ? links.offsetWidth : 0;
+    if (widthAnimation) widthAnimation.cancel();
+    if (reduceMotion || Math.abs(from - to) < 1) return;
+    const timing = open
+      ? { duration: SPRING.duration, easing: SPRING.easing }
+      : { duration: COLLAPSE_MS, easing: "cubic-bezier(0.4, 0, 0.2, 1)" };
+    widthAnimation = expand.animate(
+      [{ width: from + "px" }, { width: to + "px" }],
+      Object.assign({ fill: "both" }, timing)
+    );
+    widthAnimation.onfinish = function () {
+      widthAnimation.cancel(); // därefter gäller CSS (auto när stor, 0 annars)
+      widthAnimation = null;
+    };
+  }
 
   let timer = 0;
   let target = "hidden";
 
   function setState(state) {
+    // Startbredden mäts före bytet, eftersom CSS direkt sätter slutbredden
+    const before = expand.getBoundingClientRect().width;
     nav.dataset.state = state;
+    if (state === "big") animateWidth(true, before);
+    else if (before > 0) animateWidth(false, before);
   }
 
   function goTo(next) {
