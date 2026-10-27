@@ -812,6 +812,9 @@
   const expand = nav.querySelector(".nav__expand");
   const links = nav.querySelector(".nav__links");
 
+  // true: baren faller in när sidan laddats och ligger kvar hela tiden. false: den visas först när man scrollat en bit.
+  const ALWAYS_VISIBLE = true;
+  const INTRO_DELAY = 700;     // ms efter laddning innan baren faller in (bara när ALWAYS_VISIBLE)
   const SHOW_AFTER = 120;      // px scroll innan baren visas
   const HIDE_BELOW = 40;       // px scroll under vilket baren döljs igen
   const EXPAND_DELAY = 380;    // ms från att den börjat falla tills den breder ut sig
@@ -904,6 +907,7 @@
 
   let ticking = false;
   function onScroll() {
+    if (ALWAYS_VISIBLE) return;
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(function () {
@@ -915,7 +919,8 @@
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  if (ALWAYS_VISIBLE) setTimeout(function () { goTo("big"); }, INTRO_DELAY);
+  else onScroll();
 })();
 
 // Kontakt: tonar fram innehållet när man scrollar dit, och kopierar e-postadressen med ett klick
