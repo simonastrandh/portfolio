@@ -347,7 +347,10 @@ body {
 
 .rail__scroller {
   position: relative;
-  padding: 24px 0;
+  /* Rutan klipper allt utanför sig. Utrymmet nedanför ger skuggan under korten plats att tona ut,
+     och den negativa marginalen drar tillbaka det så att layouten är oförändrad. */
+  padding: 24px 0 88px;
+  margin-bottom: -64px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
