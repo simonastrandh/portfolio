@@ -917,46 +917,49 @@
     items.forEach(function (item) { observer.observe(item); });
   }
 
-  // Kopiera e-postadressen
-  const copyButton = contact.querySelector("[data-copy]");
-  if (!copyButton) return;
-  const status = copyButton.querySelector("[data-copy-status]");
-  let resetTimer = 0;
+  // Kopiera e-postadressen och telefonnumret: varje knapp har sin egen bock och bubbla
+  contact.querySelectorAll("[data-copy]").forEach(setUpCopyButton);
 
-  // Ikonen byts mot en bock och en bubbla visar vad som hände. Skärmläsare får samma besked via status.
-  function showResult(ok) {
-    const message = ok ? "Copied" : "Press Ctrl/Cmd + C";
-    copyButton.dataset.tip = message;
-    copyButton.dataset.state = ok ? "copied" : "failed";
-    status.textContent = ok ? "Email address copied" : message;
-    clearTimeout(resetTimer);
-    resetTimer = setTimeout(function () {
-      delete copyButton.dataset.state;
-      status.textContent = "";
-    }, 2000);
-  }
+  function setUpCopyButton(copyButton) {
+    const status = copyButton.querySelector("[data-copy-status]");
+    const name = copyButton.dataset.copyName || "Text";
+    let resetTimer = 0;
 
-  copyButton.addEventListener("click", function () {
-    const text = copyButton.dataset.copy;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { showResult(true); }, function () { fallbackCopy(text); });
-    } else {
-      fallbackCopy(text);
+    // Ikonen byts mot en bock och en bubbla visar vad som hände. Skärmläsare får samma besked via status.
+    function showResult(ok) {
+      const message = ok ? "Copied" : "Press Ctrl/Cmd + C";
+      copyButton.dataset.tip = message;
+      copyButton.dataset.state = ok ? "copied" : "failed";
+      status.textContent = ok ? name + " copied" : message;
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () {
+        delete copyButton.dataset.state;
+        status.textContent = "";
+      }, 2000);
     }
-  });
 
-  // Reserv för webbläsare utan clipboard-API: markera adressen så att man kan kopiera själv
-  function fallbackCopy(text) {
-    const link = contact.querySelector('.contact__link[href^="mailto:"] .contact__value');
-    let ok = false;
-    try {
-      const range = document.createRange();
-      range.selectNodeContents(link);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      ok = document.execCommand("copy");
-    } catch (e) {}
-    showResult(ok);
+    // Reserv för webbläsare utan clipboard-API: markera texten så att man kan kopiera själv
+    function fallbackCopy() {
+      const value = copyButton.closest(".contact__item").querySelector(".contact__value");
+      let ok = false;
+      try {
+        const range = document.createRange();
+        range.selectNodeContents(value);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        ok = document.execCommand("copy");
+      } catch (e) {}
+      showResult(ok);
+    }
+
+    copyButton.addEventListener("click", function () {
+      const text = copyButton.dataset.copy;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { showResult(true); }, fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    });
   }
 })();
