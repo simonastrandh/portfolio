@@ -221,6 +221,7 @@ body {
   container-type: inline-size;
   width: 100%;
   padding: clamp(48px, 7vw, 112px) 0 clamp(64px, 8vw, 128px);
+  background: var(--color-surface);
 }
 
 /* Kortbredden följer sektionens bredd (en container query kan bara styra barn) */
