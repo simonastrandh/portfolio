@@ -330,3 +330,43 @@
     relayout();
   }).observe(hero);
 })();
+
+// Ordväxlaren i rubriken: rullar rullen ett steg i taget, uppifrån och ned
+(function () {
+  const roller = document.querySelector(".roller");
+  if (!roller) return;
+  const drum = roller.querySelector(".roller__drum");
+  const faces = Array.from(roller.querySelectorAll(".roller__face"));
+  const STEP_DEGREES = 360 / faces.length;
+  const PAUSE = 2600; // ms mellan varje ord
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let current = 0;
+  let angle = 0;
+  let widths = [];
+
+  function showWidth(index) {
+    roller.style.width = widths[index] + "px";
+  }
+
+  function start() {
+    widths = faces.map((face) => face.offsetWidth);
+    // Första bredden sätts utan övergång så ordet inte växer in vid sidladdning
+    roller.style.transition = "none";
+    showWidth(0);
+    roller.offsetWidth;
+    roller.style.transition = "";
+
+    setInterval(function () {
+      if (document.hidden) return;
+      current = (current + 1) % faces.length;
+      angle -= STEP_DEGREES; // minus = framsidan rör sig nedåt
+      drum.style.setProperty("--angle", angle + "deg");
+      showWidth(current);
+    }, PAUSE);
+  }
+
+  // Orden måste mätas med rätt typsnitt
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
+})();
