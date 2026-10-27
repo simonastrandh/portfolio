@@ -1242,6 +1242,13 @@ html.modal-open { overflow: hidden; }
 }
 
 .field textarea { resize: vertical; min-height: 7.5rem; line-height: 1.5; }
+
+/* Exempeltext i fälten: ljus, så att den tydligt skiljer sig från det man själv skriver */
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #94a3b8;
+  opacity: 1; /* Safari och Firefox gör annars texten ännu svagare */
+}
 .field input:hover,
 .field textarea:hover { border-color: #94a3b8; }
 

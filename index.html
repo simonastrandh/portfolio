@@ -296,19 +296,19 @@
           <div class="form__row">
             <div class="field">
               <label for="msg-name">Name</label>
-              <input id="msg-name" name="name" type="text" autocomplete="name" maxlength="80" required autofocus aria-describedby="msg-name-error">
+              <input id="msg-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Anna Svensson" required autofocus aria-describedby="msg-name-error">
               <p class="field__error" id="msg-name-error" hidden></p>
             </div>
             <div class="field">
               <label for="msg-email">Email</label>
-              <input id="msg-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="msg-email-error">
+              <input id="msg-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="anna@example.com" required aria-describedby="msg-email-error">
               <p class="field__error" id="msg-email-error" hidden></p>
             </div>
           </div>
 
           <div class="field">
             <label for="msg-company">Company <span class="field__optional">(optional)</span></label>
-            <input id="msg-company" name="company" type="text" autocomplete="organization" maxlength="80">
+            <input id="msg-company" name="company" type="text" autocomplete="organization" maxlength="80" placeholder="Acme AB">
           </div>
 
           <fieldset class="topics">
@@ -322,7 +322,7 @@
 
           <div class="field">
             <label for="msg-message">Message</label>
-            <textarea id="msg-message" name="message" rows="5" maxlength="1500" required aria-describedby="msg-message-error"></textarea>
+            <textarea id="msg-message" name="message" rows="5" maxlength="1500" placeholder="Hi Simon! We are looking for a designer for our new website and would love to hear how you work." required aria-describedby="msg-message-error"></textarea>
             <p class="field__error" id="msg-message-error" hidden></p>
           </div>
 
