@@ -964,24 +964,31 @@
   }
 })();
 
-// Meddelandeformuläret: öppnas av "Send me a message". Sidan har ingen server, så "Send message" öppnar
-// mejlprogrammet med ämne och text färdigt ifyllda. Om inget öppnas finns en knapp som kopierar
-// meddelandet. För att skicka direkt från sidan krävs en formulärtjänst, se SEND_TO nedan.
+// Meddelandeformuläret: öppnas av "Send me a message" och skickas via Web3Forms (web3forms.com), som
+// vidarebefordrar meddelandet till din e-post. Lägg in din access key i WEB3FORMS_ACCESS_KEY nedan.
+// Nyckeln är avsedd att ligga öppet i sidans kod. Tills den finns skickas ingenting.
 (function () {
+  const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+  const WEB3FORMS_ACCESS_KEY = ""; // <-- din access key från web3forms.com
+  const FALLBACK_EMAIL = "simon.a.strandh@gmail.com"; // visas om något går fel
+  const TIMEOUT_MS = 15000;
+
   const dialog = document.getElementById("message-dialog");
   const openers = document.querySelectorAll("[data-open-message]");
   // Utan stöd för <dialog> gör länkarna som förut, de öppnar en mejlruta
   if (!dialog || typeof dialog.showModal !== "function" || !openers.length) return;
 
-  const SEND_TO = "simon.a.strandh@gmail.com";
   const form = dialog.querySelector("form");
   const formView = dialog.querySelector('[data-view="form"]');
   const doneView = dialog.querySelector('[data-view="done"]');
   const doneTitle = dialog.querySelector("[data-done-title]");
-  const copyStatus = dialog.querySelector("[data-copy-message-status]");
+  const doneText = dialog.querySelector("[data-done-text]");
+  const errorBox = dialog.querySelector("[data-form-error]");
+  const submitButton = dialog.querySelector("[data-submit]");
+  const submitLabel = dialog.querySelector("[data-submit-label]");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let lastOpener = null;
-  let composed = null;
+  let sending = false;
 
   const messages = {
     name: "Please tell me your name.",
@@ -994,10 +1001,15 @@
     doneView.hidden = name !== "done";
   }
 
+  function hideError() {
+    errorBox.hidden = true;
+    errorBox.textContent = "";
+  }
+
   function open(opener) {
     lastOpener = opener || null;
     showView("form");
-    copyStatus.textContent = "";
+    hideError();
     dialog.classList.remove("is-closing");
     dialog.showModal();
     document.documentElement.classList.add("modal-open");
@@ -1029,7 +1041,9 @@
   dialog.addEventListener("click", function (e) {
     if (e.target === dialog) close();
   });
-  dialog.querySelector("[data-modal-close]").addEventListener("click", close);
+  dialog.querySelectorAll("[data-modal-close]").forEach(function (button) {
+    button.addEventListener("click", close);
+  });
 
   openers.forEach(function (opener) {
     opener.addEventListener("click", function (e) {
@@ -1062,58 +1076,98 @@
     if (wrapper && wrapper.classList.contains("is-invalid")) validate();
   });
 
-  function compose() {
-    const data = {
-      name: form.elements.name.value.trim(),
-      email: form.elements.email.value.trim(),
-      company: form.elements.company.value.trim(),
-      topic: form.elements.topic.value,
-      message: form.elements.message.value.trim(),
-    };
-    const subject = data.topic + " - message from " + data.name + (data.company ? " (" + data.company + ")" : "");
-    const lines = [data.message, "", "--", "Name: " + data.name, "Email: " + data.email];
-    if (data.company) lines.push("Company: " + data.company);
-    lines.push("Topic: " + data.topic);
-    return { subject: subject, body: lines.join("\n") };
+  function setSending(on) {
+    sending = on;
+    submitButton.disabled = on;
+    submitButton.setAttribute("aria-busy", String(on));
+    submitLabel.textContent = on ? "Sending…" : "Send message";
+  }
+
+  // Felmeddelandet visar alltid ett sätt att nå mig ändå, och det man skrivit finns kvar
+  function showError(text) {
+    errorBox.textContent = "";
+    errorBox.append(text + " You can also email me directly at ");
+    const link = document.createElement("a");
+    link.href = "mailto:" + FALLBACK_EMAIL;
+    link.textContent = FALLBACK_EMAIL;
+    errorBox.append(link, ".");
+    errorBox.hidden = false;
+  }
+
+  function showSuccess(name, email) {
+    const first = name.split(/\s+/)[0];
+    doneTitle.textContent = "Message sent";
+    doneText.textContent = "Thanks, " + first + "! Your message is on its way to my inbox. I'll reply to " + email + " as soon as I can.";
+    showView("done");
+    form.reset();
+    doneTitle.focus();
   }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (sending) return;
+    hideError();
+
     const invalid = validate();
     if (invalid) {
       invalid.focus();
       return;
     }
-    composed = compose();
 
-    // Öppnar mejlprogrammet med allt ifyllt
-    const link = document.createElement("a");
-    link.href = "mailto:" + SEND_TO + "?subject=" + encodeURIComponent(composed.subject) + "&body=" + encodeURIComponent(composed.body);
-    link.style.display = "none";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    showView("done");
-    doneTitle.focus();
-  });
-
-  dialog.querySelector("[data-back-to-form]").addEventListener("click", function () {
-    showView("form");
-    form.elements.message.focus();
-  });
-
-  // Reserv om inget mejlprogram öppnades: kopiera hela meddelandet
-  dialog.querySelector("[data-copy-message]").addEventListener("click", function () {
-    if (!composed) return;
-    const text = "To: " + SEND_TO + "\nSubject: " + composed.subject + "\n\n" + composed.body;
-    function done(ok) {
-      copyStatus.textContent = ok ? "Message copied. Paste it into an email." : "Couldn't copy automatically. Please select the text and copy it yourself.";
+    // Spamfällan: robotar kryssar i det dolda fältet. Då låtsas vi att det gick bra och skickar inget.
+    if (form.elements.botcheck.checked) {
+      showSuccess(form.elements.name.value.trim(), form.elements.email.value.trim());
+      return;
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
-    } else {
-      done(false);
+
+    if (!WEB3FORMS_ACCESS_KEY) {
+      showError("The form isn't connected yet, so your message wasn't sent.");
+      return;
     }
+
+    const name = form.elements.name.value.trim();
+    const email = form.elements.email.value.trim();
+    const company = form.elements.company.value.trim();
+    const topic = form.elements.topic.value;
+
+    const payload = {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: topic + " - message from " + name + (company ? " (" + company + ")" : ""),
+      from_name: "Portfolio contact form",
+      name: name,
+      email: email, // Web3Forms använder den som svarsadress
+      company: company || "-",
+      topic: topic,
+      message: form.elements.message.value.trim(),
+      botcheck: "",
+    };
+
+    setSending(true);
+    const controller = new AbortController();
+    const timeout = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
+
+    fetch(WEB3FORMS_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    })
+      .then(function (response) {
+        return response.json().then(function (json) { return { ok: response.ok, json: json }; });
+      })
+      .then(function (result) {
+        if (result.ok && result.json && result.json.success) {
+          showSuccess(name, email);
+        } else {
+          showError("Something went wrong and your message wasn't sent.");
+        }
+      })
+      .catch(function () {
+        showError("I couldn't reach the server, so your message wasn't sent.");
+      })
+      .finally(function () {
+        clearTimeout(timeout);
+        setSending(false);
+      });
   });
 })();
