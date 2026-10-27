@@ -906,37 +906,76 @@ body {
 
 .contact__dot { color: #94a3b8; }
 
-/* Kopiera e-postadressen med ett klick */
+/* Kopiera e-postadressen med ett klick: en liten rund-fyrkantig knapp som matchar pilknapparna i
+   karusellen. Ikonen byts mot en grön bock, och en liten bubbla visar vad som hände. */
 .contact__copy {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 9px;
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 34px;
+  height: 34px;
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--color-bg);
-  font: inherit;
-  font-size: 13px;
   color: #475569;
   cursor: pointer;
-  transition: background-color 0.15s ease-out, color 0.15s ease-out, border-color 0.15s ease-out;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out, border-color 0.2s ease-out, transform 0.15s ease-out;
 }
 
 .contact__copy:hover { background: var(--color-surface); color: var(--color-text); }
-.contact__copy svg {
-  width: 14px;
-  height: 14px;
+.contact__copy:active { transform: scale(0.94); }
+
+.contact__copy-icon,
+.contact__copy-check {
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 16px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: opacity 0.2s ease-out, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.contact__copy[data-copied="true"] {
+.contact__copy-check {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.contact__copy[data-state="copied"] {
   border-color: rgba(5, 150, 105, 0.4);
   background: rgba(5, 150, 105, 0.08);
   color: var(--color-accent-dark);
+}
+
+.contact__copy[data-state="copied"] .contact__copy-icon { opacity: 0; transform: scale(0.5); }
+.contact__copy[data-state="copied"] .contact__copy-check { opacity: 1; transform: none; }
+
+/* Bubblan ovanför knappen */
+.contact__copy::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  pointer-events: none;
+  transition: opacity 0.2s ease-out, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact__copy[data-state]::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .contact a:focus-visible,
@@ -973,7 +1012,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .contact.is-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .button__icon { transition: none; }
+  .button__icon, .contact__copy, .contact__copy-icon, .contact__copy-check, .contact__copy::after { transition: none; }
 }
 
 @media (max-width: 800px) {

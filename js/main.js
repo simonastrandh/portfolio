@@ -920,23 +920,26 @@
   // Kopiera e-postadressen
   const copyButton = contact.querySelector("[data-copy]");
   if (!copyButton) return;
-  const label = copyButton.querySelector("[data-copy-label]");
+  const status = copyButton.querySelector("[data-copy-status]");
   let resetTimer = 0;
 
-  function showCopied(ok) {
-    label.textContent = ok ? "Copied" : "Press Ctrl/Cmd + C";
-    copyButton.dataset.copied = String(ok);
+  // Ikonen byts mot en bock och en bubbla visar vad som hände. Skärmläsare får samma besked via status.
+  function showResult(ok) {
+    const message = ok ? "Copied" : "Press Ctrl/Cmd + C";
+    copyButton.dataset.tip = message;
+    copyButton.dataset.state = ok ? "copied" : "failed";
+    status.textContent = ok ? "Email address copied" : message;
     clearTimeout(resetTimer);
     resetTimer = setTimeout(function () {
-      label.textContent = "Copy";
-      copyButton.dataset.copied = "false";
+      delete copyButton.dataset.state;
+      status.textContent = "";
     }, 2000);
   }
 
   copyButton.addEventListener("click", function () {
     const text = copyButton.dataset.copy;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { showCopied(true); }, function () { fallbackCopy(text); });
+      navigator.clipboard.writeText(text).then(function () { showResult(true); }, function () { fallbackCopy(text); });
     } else {
       fallbackCopy(text);
     }
@@ -954,6 +957,6 @@
       selection.addRange(range);
       ok = document.execCommand("copy");
     } catch (e) {}
-    showCopied(ok);
+    showResult(ok);
   }
 })();
