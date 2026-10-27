@@ -26,13 +26,13 @@
   const ITERATIONS = 24;      // hur noga avstånden löses varje steg
   const AIR = 0.995;        // luftmotstånd per steg (1 = inget)
   const CARD_WEIGHT = 0.04;   // kortet är ca 25 gånger tyngre än en bit band
-  const CARD_DROP = 205;      // px från fästet till kortets tyngdpunkt
+  const CARD_DROP_RATIO = 0.557; // avstånd från fästet till kortets tyngdpunkt, som andel av kortets höjd
   const PUSH = 0.3;           // andel av musens fart som kortet kan få
   const MAX_PUSH = 5;         // högsta fart från musen, px per tidssteg
   const GRIP = 0.25;          // hur snabbt kortet tar upp musens fart
 
   // Utseende
-  const STRAP_WIDTH = 38;
+  const STRAP_WIDTH_RATIO = 38 / 262; // bandets bredd som andel av kortets bredd
   const STRAP_INTO_CLIP = 8;  // bandet fortsätter in under hylsan
 
   let dpr = 1;
@@ -41,12 +41,16 @@
   let rope = [];              // bandets punkter, rope[0] sitter fast
   let weight = null;          // kortets tyngdpunkt
   let texture = null;
+  let cardDrop = 205;         // px från fästet till kortets tyngdpunkt
+  let strapWidth = 38;        // bandets bredd i px
 
   // Läser platshållarens läge, d.v.s. var kortet ska hänga när det vilar
   function measure() {
     const heroBox = hero.getBoundingClientRect();
     const slotBox = slot.getBoundingClientRect();
     const strapLength = parseFloat(getComputedStyle(slot).getPropertyValue("--strap-length")) || 245;
+    cardDrop = card.offsetHeight * CARD_DROP_RATIO;
+    strapWidth = card.offsetWidth * STRAP_WIDTH_RATIO;
     const x = slotBox.left - heroBox.left + slotBox.width / 2;
     const top = slotBox.top - heroBox.top;
     return {
@@ -90,7 +94,7 @@
     // Kortet faller lite snett så att det svänger när bandet sträcks
     const end = rope[rope.length - 1];
     const tilt = drop ? 0.35 : 0;
-    weight = point(end.x + Math.sin(tilt) * CARD_DROP, end.y + Math.cos(tilt) * CARD_DROP, CARD_WEIGHT);
+    weight = point(end.x + Math.sin(tilt) * cardDrop, end.y + Math.cos(tilt) * cardDrop, CARD_WEIGHT);
   }
 
   // Flyttar allt när fönstret ändrar storlek, utan att starta om animationen
@@ -145,7 +149,7 @@
       for (let i = 1; i < rope.length; i++) {
         keepDistance(rope[i - 1], rope[i], SEGMENT);
       }
-      keepDistance(end, weight, CARD_DROP);
+      keepDistance(end, weight, cardDrop);
 
       // Lite styvhet: ett tygband viker sig inte i skarpa knäckar, så varannan
       // punkt får inte komma för nära varandra
@@ -158,7 +162,7 @@
       for (let i = 1; i < rope.length; i++) {
         tether(rope[i], SEGMENT * i);
       }
-      tether(weight, SEGMENT * (rope.length - 1) + CARD_DROP);
+      tether(weight, SEGMENT * (rope.length - 1) + cardDrop);
     }
   }
 
@@ -181,37 +185,37 @@
   function makeTexture() {
     const height = 48; // delbart med trådarnas (3 px) och sömmens (8 px) mönster
     const tile = document.createElement("canvas");
-    tile.width = STRAP_WIDTH * dpr;
+    tile.width = strapWidth * dpr;
     tile.height = height * dpr;
     const t = tile.getContext("2d");
     t.scale(dpr, dpr);
 
-    const shade = t.createLinearGradient(0, 0, STRAP_WIDTH, 0);
+    const shade = t.createLinearGradient(0, 0, strapWidth, 0);
     shade.addColorStop(0, "#17492f");
     shade.addColorStop(0.16, "#2b7650");
     shade.addColorStop(0.5, "#36895e");
     shade.addColorStop(0.84, "#2a7049");
     shade.addColorStop(1, "#164730");
     t.fillStyle = shade;
-    t.fillRect(0, 0, STRAP_WIDTH, height);
+    t.fillRect(0, 0, strapWidth, height);
 
     // Tvärgående och längsgående trådar
     t.fillStyle = "rgba(0, 0, 0, 0.13)";
-    for (let y = 0; y < height; y += 3) t.fillRect(0, y, STRAP_WIDTH, 1);
+    for (let y = 0; y < height; y += 3) t.fillRect(0, y, strapWidth, 1);
     t.fillStyle = "rgba(255, 255, 255, 0.07)";
-    for (let x = 0; x < STRAP_WIDTH; x += 2) t.fillRect(x, 0, 1, height);
+    for (let x = 0; x < strapWidth; x += 2) t.fillRect(x, 0, 1, height);
 
     // Fint brus så ytan inte ser plastig ut
-    for (let i = 0; i < STRAP_WIDTH * height * 0.5; i++) {
+    for (let i = 0; i < strapWidth * height * 0.5; i++) {
       t.fillStyle = Math.random() < 0.5 ? "rgba(0,0,0,0.12)" : "rgba(255,255,255,0.06)";
-      t.fillRect(Math.random() * STRAP_WIDTH, Math.random() * height, 1, 1);
+      t.fillRect(Math.random() * strapWidth, Math.random() * height, 1, 1);
     }
 
     // Sömmar längs kanterna
     t.fillStyle = "rgba(255, 255, 255, 0.45)";
     for (let y = 0; y < height; y += 8) {
       t.fillRect(4, y, 1.5, 5);
-      t.fillRect(STRAP_WIDTH - 5.5, y, 1.5, 5);
+      t.fillRect(strapWidth - 5.5, y, 1.5, 5);
     }
 
     return ctx.createPattern(tile, "repeat");
@@ -241,7 +245,7 @@
       y: last.y + Math.sin(toCard) * STRAP_INTO_CLIP,
     });
 
-    const half = STRAP_WIDTH / 2;
+    const half = strapWidth / 2;
     const normals = points.map((p, i) => {
       const a = points[Math.max(i - 1, 0)];
       const b = points[Math.min(i + 1, points.length - 1)];
@@ -253,7 +257,7 @@
     for (let i = 0; i < points.length - 1; i++) {
       const a = points[i], b = points[i + 1];
       const len = Math.hypot(b.x - a.x, b.y - a.y);
-      const offscreen = a.y < -STRAP_WIDTH && b.y < -STRAP_WIDTH;
+      const offscreen = a.y < -strapWidth && b.y < -strapWidth;
       if (!offscreen && len > 0) {
         const na = normals[i], nb = normals[i + 1];
         ctx.save();
@@ -269,7 +273,7 @@
         ctx.rotate(Math.atan2(b.y - a.y, b.x - a.x) - Math.PI / 2);
         texture.setTransform(new DOMMatrix().translate(-half, -(travelled % 48)).scale(1 / dpr));
         ctx.fillStyle = texture;
-        ctx.fillRect(-half - 3, -3, STRAP_WIDTH + 6, len + 6);
+        ctx.fillRect(-half - 3, -3, strapWidth + 6, len + 6);
         ctx.restore();
       }
       travelled += len;
@@ -321,11 +325,13 @@
     requestAnimationFrame(frame);
   }
 
+  measure(); // läser kortets storlek först, bandets bredd och pendelns längd beror på den
   resizeCanvas();
   build(!reduceMotion);
   requestAnimationFrame(frame);
 
   new ResizeObserver(function () {
+    measure();
     resizeCanvas();
     relayout();
   }).observe(hero);
@@ -338,10 +344,10 @@
   const flipper = document.querySelector(".flipper");
   if (!flipper) return;
 
-  const WORDS = ["everyone", "empathy", "connection", "simplicity", "impact"];
+  const WORDS = ["everyone", "empathy", "connection", "impact"];
   const DURATION = 400;      // ms för varje bokstavs vändning
   const STAGGER = 44;        // ms mellan varje bokstav
-  const PAUSE = 2400;        // ms mellan varje ordbyte
+  const PAUSE = 3500;        // ms mellan varje ordbyte
   const ANGLE = 82;          // hur långt bokstäverna vänds (grader)
   const OVERLAP = 0.62;      // det nya ordet börjar vändas när 62 % av den gamla vändningen gått
   const EASE_IN = "cubic-bezier(0.32, 0, 0.67, 0)";   // GSAP power2.in
