@@ -963,3 +963,157 @@
     });
   }
 })();
+
+// Meddelandeformuläret: öppnas av "Send me a message". Sidan har ingen server, så "Send message" öppnar
+// mejlprogrammet med ämne och text färdigt ifyllda. Om inget öppnas finns en knapp som kopierar
+// meddelandet. För att skicka direkt från sidan krävs en formulärtjänst, se SEND_TO nedan.
+(function () {
+  const dialog = document.getElementById("message-dialog");
+  const openers = document.querySelectorAll("[data-open-message]");
+  // Utan stöd för <dialog> gör länkarna som förut, de öppnar en mejlruta
+  if (!dialog || typeof dialog.showModal !== "function" || !openers.length) return;
+
+  const SEND_TO = "simon.a.strandh@gmail.com";
+  const form = dialog.querySelector("form");
+  const formView = dialog.querySelector('[data-view="form"]');
+  const doneView = dialog.querySelector('[data-view="done"]');
+  const doneTitle = dialog.querySelector("[data-done-title]");
+  const copyStatus = dialog.querySelector("[data-copy-message-status]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let lastOpener = null;
+  let composed = null;
+
+  const messages = {
+    name: "Please tell me your name.",
+    email: "Please enter a valid email address.",
+    message: "Please write a message.",
+  };
+
+  function showView(name) {
+    formView.hidden = name !== "form";
+    doneView.hidden = name !== "done";
+  }
+
+  function open(opener) {
+    lastOpener = opener || null;
+    showView("form");
+    copyStatus.textContent = "";
+    dialog.classList.remove("is-closing");
+    dialog.showModal();
+    document.documentElement.classList.add("modal-open");
+  }
+
+  function close() {
+    if (!dialog.open || dialog.classList.contains("is-closing")) return;
+    const finish = function () {
+      dialog.classList.remove("is-closing");
+      dialog.close();
+    };
+    if (reduceMotion) return finish();
+    dialog.classList.add("is-closing");
+    setTimeout(finish, 190);
+  }
+
+  dialog.addEventListener("close", function () {
+    document.documentElement.classList.remove("modal-open");
+    if (lastOpener && lastOpener.focus) lastOpener.focus({ preventScroll: true });
+  });
+
+  // Esc stänger med samma mjuka animation
+  dialog.addEventListener("cancel", function (e) {
+    e.preventDefault();
+    close();
+  });
+
+  // Klick utanför rutan stänger
+  dialog.addEventListener("click", function (e) {
+    if (e.target === dialog) close();
+  });
+  dialog.querySelector("[data-modal-close]").addEventListener("click", close);
+
+  openers.forEach(function (opener) {
+    opener.addEventListener("click", function (e) {
+      e.preventDefault();
+      open(opener);
+    });
+  });
+
+  // Validering med egna meddelanden under fälten
+  function validate() {
+    let firstInvalid = null;
+    ["name", "email", "message"].forEach(function (name) {
+      const field = form.elements[name];
+      const wrapper = field.closest(".field");
+      const error = wrapper.querySelector(".field__error");
+      const value = field.value.trim();
+      const bad = !value || (name === "email" && !field.checkValidity());
+      wrapper.classList.toggle("is-invalid", bad);
+      field.setAttribute("aria-invalid", String(bad));
+      error.hidden = !bad;
+      error.textContent = bad ? messages[name] : "";
+      if (bad && !firstInvalid) firstInvalid = field;
+    });
+    return firstInvalid;
+  }
+
+  // Rättar fältet medan man skriver, när det redan markerats som fel
+  form.addEventListener("input", function (e) {
+    const wrapper = e.target.closest(".field");
+    if (wrapper && wrapper.classList.contains("is-invalid")) validate();
+  });
+
+  function compose() {
+    const data = {
+      name: form.elements.name.value.trim(),
+      email: form.elements.email.value.trim(),
+      company: form.elements.company.value.trim(),
+      topic: form.elements.topic.value,
+      message: form.elements.message.value.trim(),
+    };
+    const subject = data.topic + " - message from " + data.name + (data.company ? " (" + data.company + ")" : "");
+    const lines = [data.message, "", "--", "Name: " + data.name, "Email: " + data.email];
+    if (data.company) lines.push("Company: " + data.company);
+    lines.push("Topic: " + data.topic);
+    return { subject: subject, body: lines.join("\n") };
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const invalid = validate();
+    if (invalid) {
+      invalid.focus();
+      return;
+    }
+    composed = compose();
+
+    // Öppnar mejlprogrammet med allt ifyllt
+    const link = document.createElement("a");
+    link.href = "mailto:" + SEND_TO + "?subject=" + encodeURIComponent(composed.subject) + "&body=" + encodeURIComponent(composed.body);
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    showView("done");
+    doneTitle.focus();
+  });
+
+  dialog.querySelector("[data-back-to-form]").addEventListener("click", function () {
+    showView("form");
+    form.elements.message.focus();
+  });
+
+  // Reserv om inget mejlprogram öppnades: kopiera hela meddelandet
+  dialog.querySelector("[data-copy-message]").addEventListener("click", function () {
+    if (!composed) return;
+    const text = "To: " + SEND_TO + "\nSubject: " + composed.subject + "\n\n" + composed.body;
+    function done(ok) {
+      copyStatus.textContent = ok ? "Message copied. Paste it into an email." : "Couldn't copy automatically. Please select the text and copy it yourself.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      done(false);
+    }
+  });
+})();

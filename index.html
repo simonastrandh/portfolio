@@ -38,7 +38,7 @@
       <p class="hero__lead">UX / UI designer in Gothenburg, Sweden.</p>
       <div class="hero__buttons">
         <a class="button button--primary" href="#projects">View projects</a>
-        <a class="button button--secondary" href="mailto:simon.a.strandh@gmail.com">Let's talk</a>
+        <a class="button button--secondary" href="#contact">Let's talk</a>
       </div>
     </div>
 
@@ -231,7 +231,7 @@
       <p class="contact__text" data-reveal>Have a project in mind, or just want to say hi? Send me a message and I'll get back to you as soon as I can.</p>
 
       <div class="contact__buttons" data-reveal>
-        <a class="button button--primary" href="mailto:simon.a.strandh@gmail.com?subject=Hello%20Simon">Send me a message</a>
+        <a class="button button--primary" href="mailto:simon.a.strandh@gmail.com?subject=Hello%20Simon" data-open-message>Send me a message</a>
         <a class="button button--secondary" href="https://www.linkedin.com/in/simon-strandh-887173390/" target="_blank" rel="noopener noreferrer">
           LinkedIn
           <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
@@ -279,6 +279,77 @@
       <p>© 2026 Simon Strandh · UX / UI designer in Gothenburg, Sweden</p>
     </footer>
   </section>
+
+  <!-- Meddelandeformulär: öppnas av "Send me a message". Sidan har ingen server, så "Send" öppnar
+       mejlprogrammet med allt ifyllt (se js/main.js). -->
+  <dialog class="modal" id="message-dialog" aria-labelledby="message-title">
+    <div class="modal__panel">
+      <button class="modal__close" type="button" aria-label="Close" data-modal-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <div class="modal__view" data-view="form">
+        <h2 class="modal__title" id="message-title">Send me a message</h2>
+        <p class="modal__lead">Tell me a bit about what you have in mind, and I'll get back to you as soon as I can.</p>
+
+        <form class="form" novalidate>
+          <div class="form__row">
+            <div class="field">
+              <label for="msg-name">Name</label>
+              <input id="msg-name" name="name" type="text" autocomplete="name" maxlength="80" required autofocus aria-describedby="msg-name-error">
+              <p class="field__error" id="msg-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="msg-email">Email</label>
+              <input id="msg-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="msg-email-error">
+              <p class="field__error" id="msg-email-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="msg-company">Company <span class="field__optional">(optional)</span></label>
+            <input id="msg-company" name="company" type="text" autocomplete="organization" maxlength="80">
+          </div>
+
+          <fieldset class="topics">
+            <legend>What's it about?</legend>
+            <div class="topics__list">
+              <label class="topic"><input type="radio" name="topic" value="Project" checked><span>Project</span></label>
+              <label class="topic"><input type="radio" name="topic" value="Job opportunity"><span>Job opportunity</span></label>
+              <label class="topic"><input type="radio" name="topic" value="Just saying hi"><span>Just saying hi</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="msg-message">Message</label>
+            <textarea id="msg-message" name="message" rows="5" maxlength="1500" required aria-describedby="msg-message-error"></textarea>
+            <p class="field__error" id="msg-message-error" hidden></p>
+          </div>
+
+          <div class="form__footer">
+            <p class="form__note">Opens your email app with the message ready to send.</p>
+            <button class="button button--primary" type="submit">
+              Send message
+              <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal__view modal__done" data-view="done" hidden>
+        <span class="modal__check" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </span>
+        <h2 class="modal__title" tabindex="-1" data-done-title>Your message is ready</h2>
+        <p class="modal__lead">Your email app should open with everything filled in. Just press send. If nothing opened, copy the message and send it to <a href="mailto:simon.a.strandh@gmail.com">simon.a.strandh@gmail.com</a>.</p>
+        <div class="modal__actions">
+          <button class="button button--primary" type="button" data-copy-message>Copy message</button>
+          <button class="button button--secondary" type="button" data-back-to-form>Edit message</button>
+        </div>
+        <p class="modal__status" role="status" data-copy-message-status></p>
+      </div>
+    </div>
+  </dialog>
 
   <script src="js/main.js"></script>
 </body>
