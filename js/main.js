@@ -627,7 +627,14 @@
   // Räknare och pilar
   const total = track.children.length;
   totalLabel.textContent = pad(total);
+  const cards = Array.from(track.children);
+
+  // Kortet i fokus visar hela texten, de andra förkortas (styrs av data-active i CSS)
   function showIndex(index) {
+    cards.forEach(function (card, i) {
+      if (i === index) card.setAttribute("data-active", "");
+      else card.removeAttribute("data-active");
+    });
     currentLabel.textContent = pad(index + 1);
     prevButton.setAttribute("aria-disabled", String(index === 0));
     nextButton.setAttribute("aria-disabled", String(index === total - 1));
@@ -722,5 +729,24 @@
   prevButton.addEventListener("click", function () { goTo(currentIndex() - 1); });
   nextButton.addEventListener("click", function () { goTo(currentIndex() + 1); });
 
+  // Reserverar höjd för den längsta textpanelen, så att sektionen inte ändrar höjd när fokus flyttas
+  let measuredWidth = 0;
+  function measureText() {
+    measuredWidth = rail.clientWidth;
+    rail.setAttribute("data-measuring", "");
+    rail.style.removeProperty("--body-height");
+    let tallest = 0;
+    cards.forEach(function (card) {
+      tallest = Math.max(tallest, card.querySelector(".card__body").offsetHeight);
+    });
+    rail.removeAttribute("data-measuring");
+    rail.style.setProperty("--body-height", tallest + "px");
+  }
+
   showIndex(0);
+  measureText();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureText);
+  new ResizeObserver(function () {
+    if (rail.clientWidth !== measuredWidth) measureText();
+  }).observe(rail);
 })();
