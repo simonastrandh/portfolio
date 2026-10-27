@@ -23,10 +23,15 @@
       </div>
     </div>
 
-    <!-- ID-kort i ett band: bandet är CSS, metallbeslaget är SVG -->
-    <div class="badge" aria-hidden="false">
-      <div class="badge__strap"></div>
+    <!-- Platshållare som reserverar ytan där kortet hänger när det vilar -->
+    <div class="badge"></div>
 
+    <!-- Bandet ritas på canvas och styrs av fysiken i js/main.js -->
+    <canvas class="lanyard" aria-hidden="true"></canvas>
+
+    <!-- Kortet och metallbeslaget, roteras runt beslagets överkant -->
+    <div class="badge__shadow">
+      <div class="badge__body">
       <img class="badge__card" src="images/ID-card.png" alt="ID card: Simon Strandh, UI / UX Designer">
 
       <svg class="badge__clip" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true">
@@ -76,6 +81,7 @@
           <rect x="9" y="14.5" width="46" height="1.4" rx=".7" fill="#000000" opacity=".25"/>
         </g>
       </svg>
+      </div>
     </div>
   </header>
 

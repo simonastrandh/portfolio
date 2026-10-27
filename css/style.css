@@ -12,7 +12,9 @@
   --font-main: "Plus Jakarta Sans", system-ui, sans-serif;
 
   --strap-width: 38px;
-  --card-width: 272px;
+  --strap-length: 245px; /* från skärmens överkant till metallhylsan */
+  --card-width: 262px;
+  --card-height: 368px;  /* bildens höjd vid --card-width */
 }
 
 body {
@@ -72,66 +74,70 @@ body {
 }
 .button--secondary:hover { background: var(--color-border); }
 
-/* ID-kort med band */
+/* ID-kort med band
+   Själva rörelsen räknas ut i js/main.js. CSS:en bestämmer bara var
+   kortet hänger när det vilar (platshållaren .badge) och hur det ser ut. */
 .badge {
   position: absolute;
   top: 0;
   left: 66%;
   width: var(--card-width);
+  height: calc(var(--strap-length) + 21px + var(--card-height));
   transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  pointer-events: none;
 }
 
-/* Bandet: vävd textil i grönt med sömmar längs kanterna */
-.badge__strap {
-  position: relative;
-  width: var(--strap-width);
-  height: 252px;
-  background:
-    /* tvärgående trådar */
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.13) 0 1px, transparent 1px 3px),
-    /* längsgående trådar */
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 2px),
-    /* fin brus-struktur */
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
-    /* rundad form: mörkare kanter, ljusare mitt */
-    linear-gradient(90deg, #17492f 0%, #2b7650 16%, #36895e 50%, #2a7049 84%, #164730 100%);
-  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.18), -2px 0 6px rgba(0, 0, 0, 0.12);
+.lanyard {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(2px 4px 4px rgba(15, 23, 42, 0.22));
 }
 
-/* Sömmar */
-.badge__strap::before,
-.badge__strap::after {
-  content: "";
+/* Skuggan ligger på ett omslag som inte roteras, så den faller alltid nedåt */
+.badge__shadow {
   position: absolute;
   top: 0;
-  bottom: 0;
-  width: 1.5px;
-  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0 5px, transparent 5px 8px);
+  left: 0;
+  filter:
+    drop-shadow(0 3px 4px rgba(15, 23, 42, 0.18))
+    drop-shadow(0 18px 22px rgba(15, 23, 42, 0.22));
 }
-.badge__strap::before { left: 4px; }
-.badge__strap::after  { right: 4px; }
+
+/* Origo (0, 0) är mitten av metallhylsans överkant, där bandet sitter fast */
+.badge__body {
+  position: absolute;
+  top: 0;
+  left: calc(var(--card-width) / -2);
+  width: var(--card-width);
+  transform-origin: 50% 0;
+  will-change: transform;
+}
 
 .badge__card {
   display: block;
   width: var(--card-width);
   height: auto;
-  margin-top: 11px;
-  transform: translateX(3.5px);
+  margin-top: 21px;
+  transform: translateX(1.5px);
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-/* Metallbeslaget ligger ovanpå bandets nederkant och kortets hål */
+/* Metallbeslaget ligger ovanpå kortets hål */
 .badge__clip {
   position: absolute;
-  top: 245px;
+  top: 0;
   left: 50%;
   transform: translateX(-50%);
 }
 
 /* Mobil: kortet överst, texten under */
 @media (max-width: 800px) {
+  :root { --strap-length: 90px; }
+
   .hero {
     display: flex;
     flex-direction: column;
@@ -142,13 +148,11 @@ body {
     position: relative;
     left: auto;
     align-self: center;
+    flex-shrink: 0;
     transform: none;
     order: -1;
     margin-bottom: 40px;
   }
-
-  .badge__strap { height: 90px; }
-  .badge__clip { top: 83px; }
 
   .button { font-size: 18px; }
   .hero__buttons { gap: 16px; }
