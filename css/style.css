@@ -395,7 +395,8 @@ body {
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 16px 16px 0 0;
-  background: var(--color-border);
+  /* Gemensam bakgrund för alla projekt (images/card-bg.svg). Mockuparna ligger ovanpå som transparenta bilder. */
+  background: #e7edf4 url("../images/card-bg.svg") center / cover no-repeat;
 }
 
 /* Bilden är bredare än ramen så att parallaxen inte visar kanterna */
