@@ -661,22 +661,24 @@ body {
 .nav {
   position: fixed;
   top: 16px;
-  left: 50%;
+  right: 0;
+  left: 0;
   z-index: 50;
-  width: max-content; /* annars får baren bara plats i halva skärmen (left: 50%) */
-  max-width: calc(100vw - 24px);
-  contain: layout style; /* breddanimeringen ska inte räkna om layouten för resten av sidan */
-  will-change: transform; /* eget lager */
-  transform: translate(-50%, calc(-100% - 32px));
+  display: flex;
+  justify-content: center; /* centrerar baren i flexboxen, så att den växer jämnt åt båda sidor utan procent-förflyttning */
+  padding: 0 12px;
+  pointer-events: none; /* bara själva baren ska fånga klick */
+  transform: translateY(calc(-100% - 32px));
   transition:
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0s linear 0.55s;
   visibility: hidden;
+  will-change: transform;
 }
 
 .nav[data-state="small"],
 .nav[data-state="big"] {
-  transform: translate(-50%, 0);
+  transform: translateY(0);
   transition:
     transform 0.7s cubic-bezier(0.34, 1.45, 0.64, 1), /* lite studs när den landar */
     visibility 0s;
@@ -686,6 +688,9 @@ body {
 .nav__bar {
   display: flex;
   align-items: center;
+  flex: none;
+  max-width: 100%;
+  pointer-events: auto;
   padding: 8px;
   border: 1px solid var(--color-border);
   border-radius: 18px;
