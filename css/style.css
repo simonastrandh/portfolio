@@ -41,54 +41,29 @@ body {
 .hero__accent { color: var(--color-accent); }
 .hero__dot { margin-left: 0.08em; }
 
-/* Ordväxlaren: orden sitter på en lodrät rulle (cylinder) som rullar i sidled,
-   från höger till vänster. Tio sidor (orden två varv) ger 36° per steg. Varje
-   sida är lika bred som det bredaste ordet (sätts av js/main.js), och radien är
-   sidans bredd / (2 * tan 18°). Fönstret är lite bredare än ordet så att
-   grannorden syns böjda i kanterna, och tonas ut mot dem. */
-.roller {
-  --pad: 0.6em;
-  --word-width: 4.6em;  /* bredden på ordet som visas, sätts av js/main.js */
-  --face-width: 5em;    /* bredden på det bredaste ordet, sätts av js/main.js */
-  --radius: calc(var(--face-width) * 1.539);
-  --step: 36deg;
+/* Ordväxlaren: varje bokstav är en egen ruta som vänds i 3D, en efter en från vänster.
+   Själva animeringen sker i js/main.js. */
+.flipper {
+  display: inline-block;
+  position: relative;
+  white-space: pre;
+}
+
+.flip__slot {
   position: relative;
   display: inline-block;
-  vertical-align: top;
-  height: 1.3em;
-  margin: -0.09em calc(var(--pad) * -1); /* fönstrets utrymme på sidorna tar ingen plats */
-  width: calc(var(--word-width) + var(--pad) * 2);
-  overflow: hidden;
-  perspective: 700px;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 calc(var(--pad) * 0.8), #000 calc(100% - var(--pad) * 0.8), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 calc(var(--pad) * 0.8), #000 calc(100% - var(--pad) * 0.8), transparent 100%);
-  transition: width 1s cubic-bezier(0.45, 0, 0.25, 1);
+  perspective: 500px; /* varje bokstav har sin egen vy, så alla vänds på samma sätt */
 }
 
-.roller__drum {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: var(--face-width);
-  height: 100%;
-  margin-left: calc(var(--face-width) / -2);
-  transform-style: preserve-3d;
-  /* translateZ(-radien) lägger ordet som är längst fram i skärmens plan, så texten är skarp */
-  transform: translateZ(calc(var(--radius) * -1)) rotateY(var(--angle, 0deg));
-  transition: transform 1s cubic-bezier(0.45, 0, 0.25, 1);
+.flip__char {
+  display: inline-block;
+  backface-visibility: hidden;
 }
 
-.roller__face {
+.flip__char--in {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  line-height: 1.3em;
-  text-align: center;
-  white-space: nowrap;
-  backface-visibility: hidden;
-  transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--radius));
 }
 
 .sr-only {

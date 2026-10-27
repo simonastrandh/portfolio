@@ -331,50 +331,119 @@
   }).observe(hero);
 })();
 
-// Ordväxlaren i rubriken: rullar rullen ett steg i taget, i sidled
+// Ordväxlaren i rubriken: bokstäverna vänds en efter en från vänster, och
+// varje bokstav byts mot motsvarande bokstav i nästa ord
 (function () {
-  const roller = document.querySelector(".roller");
-  if (!roller) return;
-  const drum = roller.querySelector(".roller__drum");
-  const faces = Array.from(roller.querySelectorAll(".roller__face"));
-  const STEP_DEGREES = 360 / faces.length;
-  const PAUSE = 2600; // ms mellan varje ord
+  const flipper = document.querySelector(".flipper");
+  if (!flipper) return;
+
+  const WORDS = ["everyone", "empathy", "connection", "simplicity", "impact"];
+  const DURATION = 400; // ms för varje bokstavs vändning
+  const STAGGER = 44;   // ms mellan varje bokstav
+  const PAUSE = 2400;   // ms mellan varje ordbyte
+  const EASING = "cubic-bezier(0.4, 0, 0.2, 1)";
+  const ZERO_WIDTH_SPACE = "\u200b"; // håller kvar radens höjd och baslinje i tomma rutor
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  let current = 0;
-  let angle = 0;
-  let widths = [];
+  // Osynlig mätare för hur bred en bokstav är
+  const meter = document.createElement("span");
+  meter.className = "flip__char";
+  meter.style.cssText = "position:absolute;visibility:hidden;white-space:pre";
+  flipper.appendChild(meter);
 
-  function showWidth(index) {
-    roller.style.setProperty("--word-width", widths[index] + "px");
+  function charWidth(char) {
+    meter.textContent = char || "";
+    return char ? meter.getBoundingClientRect().width : 0;
   }
 
-  function start() {
-    // Orden mäts på en rad utan att sidorna är bredare än texten
-    faces.forEach((face) => { face.style.width = "auto"; face.style.right = "auto"; });
-    widths = faces.map((face) => face.offsetWidth);
-    faces.forEach((face) => { face.style.width = ""; face.style.right = ""; });
+  function makeSlot(char) {
+    const slot = document.createElement("span");
+    slot.className = "flip__slot";
+    const current = document.createElement("span");
+    current.className = "flip__char";
+    current.textContent = char || ZERO_WIDTH_SPACE;
+    slot.appendChild(current);
+    return slot;
+  }
 
-    // Lite luft mellan orden på rullen, så grannorden inte skymtar fram i vila
-    const gap = parseFloat(getComputedStyle(roller).fontSize) * 1.1;
-    roller.style.setProperty("--face-width", Math.max.apply(null, widths) + gap + "px");
+  function show(word) {
+    flipper.textContent = "";
+    flipper.appendChild(meter);
+    for (const char of word) flipper.appendChild(makeSlot(char));
+  }
 
-    // Första bredden sätts utan övergång så ordet inte växer in vid sidladdning
-    roller.style.transition = "none";
-    showWidth(0);
-    roller.offsetWidth;
-    roller.style.transition = "";
+  let index = 0;
+  let busy = false;
 
-    setInterval(function () {
-      if (document.hidden) return;
-      current = (current + 1) % faces.length;
-      angle -= STEP_DEGREES; // minus = framsidan rör sig åt vänster
-      drum.style.setProperty("--angle", angle + "deg");
-      showWidth(current);
-    }, PAUSE);
+  function swap() {
+    if (busy) return;
+    busy = true;
+    const from = WORDS[index];
+    const to = WORDS[(index + 1) % WORDS.length];
+    index = (index + 1) % WORDS.length;
+
+    const count = Math.max(from.length, to.length);
+    const slots = Array.from(flipper.querySelectorAll(".flip__slot"));
+    const animations = [];
+    const timing = (i) => ({ duration: DURATION, delay: i * STAGGER, easing: EASING, fill: "both" });
+
+    for (let i = 0; i < count; i++) {
+      // Nästa ord kan vara längre: skapa en tom ruta som växer fram
+      const slot = slots[i] || flipper.appendChild(makeSlot(""));
+      slots[i] = slot;
+
+      const outgoing = slot.querySelector(".flip__char");
+      const incoming = document.createElement("span");
+      incoming.className = "flip__char flip__char--in";
+      incoming.textContent = to[i] || "";
+      slot.appendChild(incoming);
+
+      const fromWidth = i < from.length ? slot.getBoundingClientRect().width : 0;
+      const toWidth = charWidth(to[i]);
+
+      // Första halvan: gamla bokstaven vänds bort. Andra halvan: nya vänds in.
+      animations.push(
+        outgoing.animate(
+          [
+            { transform: "rotateX(0deg)", opacity: 1, offset: 0 },
+            { transform: "rotateX(-90deg)", opacity: 0, offset: 0.5 },
+            { transform: "rotateX(-90deg)", opacity: 0, offset: 1 },
+          ],
+          timing(i)
+        ),
+        incoming.animate(
+          [
+            { transform: "rotateX(90deg)", opacity: 0, offset: 0 },
+            { transform: "rotateX(90deg)", opacity: 0, offset: 0.5 },
+            { transform: "rotateX(0deg)", opacity: 1, offset: 1 },
+          ],
+          timing(i)
+        ),
+        slot.animate([{ width: fromWidth + "px" }, { width: toWidth + "px" }], timing(i))
+      );
+    }
+
+    Promise.all(animations.map((a) => a.finished)).then(function () {
+      // Städar: den nya bokstaven blir ruttens vanliga innehåll
+      slots.forEach(function (slot, i) {
+        if (i >= to.length) {
+          slot.remove();
+          return;
+        }
+        slot.querySelector(".flip__char").textContent = to[i];
+        slot.querySelector(".flip__char--in").remove();
+      });
+      animations.forEach((a) => a.cancel());
+      busy = false;
+    });
   }
 
   // Orden måste mätas med rätt typsnitt
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+    show(WORDS[0]);
+    setInterval(function () {
+      if (!document.hidden) swap();
+    }, PAUSE);
+  });
 })();
