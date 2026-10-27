@@ -9,7 +9,7 @@
   --color-accent-dark: #047857;
   --color-surface: #f1f5f9;
   --color-border: #e2e8f0;
-  --color-panel: #e7edf4;       /* textdelen på projektkorten: lite mörkare än --color-surface, men ljus nog för god kontrast mot texten */
+  --color-panel: #ffffff;       /* textdelen på projektkorten: ljusare än sektionens bakgrund, för bäst kontrast mot texten */
   --color-panel-text: #334155;
   --font-main: "Plus Jakarta Sans", system-ui, sans-serif;
 
@@ -450,27 +450,43 @@ body {
   letter-spacing: -0.01em;
 }
 
-/* Bara kortet i fokus visar hela texten, de andra förkortas till två rader.
-   Panelens höjd för den längsta texten reserveras (--body-height, sätts av js/main.js),
-   så att sektionen inte ändrar höjd när fokus flyttas. Reserveras den på själva texten
-   slutar webbläsaren förkorta den, därför ligger den på panelen. */
+/* Bara kortet i fokus visar hela texten. De andra visar två rader som tonas ut mot
+   nederkanten, och när ett kort kommer i fokus fälls resten ut mjukt (höjden animeras).
+   --text-full är textens fulla höjd och mäts av js/main.js. Panelens höjd för den
+   längsta texten reserveras (--body-height), så att sektionen inte ändrar höjd. */
 .card__text {
+  position: relative;
+  max-height: 3em; /* två rader */
   margin-top: 8px;
+  overflow: hidden;
   font-size: 14px;
   line-height: 1.5;
   color: var(--color-panel-text);
+  transition: max-height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.card:not([data-active]) .card__text {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.card__text::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1.3em;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--color-panel));
+  pointer-events: none;
+  transition: opacity 0.4s ease-out;
 }
 
-/* Används vid mätning av den längsta texten */
-.rail[data-measuring] .card__text { display: block; -webkit-line-clamp: unset; }
+.card[data-active] .card__text { max-height: var(--text-full, 20em); }
+.card[data-active] .card__text::after { opacity: 0; }
+
+/* Används vid mätning av texternas fulla höjd */
+.rail[data-measuring] .card__text { max-height: none; transition: none; }
 .rail[data-measuring] .card__body { min-height: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card__text, .card__text::after { transition: none; }
+}
 
 .card__date {
   flex-shrink: 0;
@@ -481,9 +497,9 @@ body {
 
 /* Djup, parallax och detaljer */
 @keyframes rail-tilt {
-  0%   { transform: perspective(900px) translateZ(-180px) rotateY(-14deg); }
-  50%  { transform: perspective(900px) translateZ(0) rotateY(0deg); }
-  100% { transform: perspective(900px) translateZ(-180px) rotateY(14deg); }
+  0%   { transform: perspective(900px) translateZ(-120px) rotateY(-14deg) scale(0.9); }
+  50%  { transform: perspective(900px) translateZ(0) rotateY(0deg) scale(1); }
+  100% { transform: perspective(900px) translateZ(-120px) rotateY(14deg) scale(0.9); }
 }
 
 @keyframes rail-parallax {
@@ -516,6 +532,11 @@ body {
       animation-timeline: --rail;
     }
   }
+}
+
+@supports not (animation-timeline: view()) {
+  .rail-tilt { transform: scale(0.82); transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  .card[data-active] .rail-tilt { transform: scale(1); }
 }
 
 @media (max-width: 800px) {

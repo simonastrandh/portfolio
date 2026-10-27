@@ -729,7 +729,8 @@
   prevButton.addEventListener("click", function () { goTo(currentIndex() - 1); });
   nextButton.addEventListener("click", function () { goTo(currentIndex() + 1); });
 
-  // Reserverar höjd för den längsta textpanelen, så att sektionen inte ändrar höjd när fokus flyttas
+  // Mäter varje korts fulla texthöjd (så att den kan fällas ut mjukt) och reserverar höjd för
+  // den längsta textpanelen, så att sektionen inte ändrar höjd när fokus flyttas
   let measuredWidth = 0;
   function measureText() {
     measuredWidth = rail.clientWidth;
@@ -737,6 +738,8 @@
     rail.style.removeProperty("--body-height");
     let tallest = 0;
     cards.forEach(function (card) {
+      const text = card.querySelector(".card__text");
+      card.style.setProperty("--text-full", text.offsetHeight + "px");
       tallest = Math.max(tallest, card.querySelector(".card__body").offsetHeight);
     });
     rail.removeAttribute("data-measuring");
