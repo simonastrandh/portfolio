@@ -947,7 +947,7 @@
 
   // Reserv för webbläsare utan clipboard-API: markera adressen så att man kan kopiera själv
   function fallbackCopy(text) {
-    const link = contact.querySelector('.contact__details a[href^="mailto:"]');
+    const link = contact.querySelector('.contact__link[href^="mailto:"] .contact__value');
     let ok = false;
     try {
       const range = document.createRange();

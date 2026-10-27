@@ -878,27 +878,91 @@ body {
 
 .button:hover .button__icon { transform: translate(2px, -2px); }
 
-.contact__details {
+/* Kontaktuppgifterna ligger i två kort i samma stil som navigationsbaren: en vit rundad ruta med en
+   grön ikonruta, en liten etikett och själva uppgiften. */
+.contact__list {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: center;
-  gap: 6px 10px;
+  gap: 14px;
   margin-top: clamp(28px, 3.4vw, 40px);
-  font-size: 15px;
-  color: #475569;
+  list-style: none;
 }
 
-.contact__details a {
+.contact__item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 18px rgba(15, 23, 42, 0.06);
+  text-align: left;
+  transition: border-color 0.2s ease-out, box-shadow 0.25s ease-out, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .contact__item:hover {
+    border-color: rgba(5, 150, 105, 0.35);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 28px rgba(15, 23, 42, 0.1);
+    transform: translateY(-2px);
+  }
+}
+
+.contact__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 10px;
+  border-radius: 12px;
   color: inherit;
-  text-underline-offset: 3px;
-  text-decoration-color: rgba(71, 85, 105, 0.35);
-  transition: color 0.15s ease-out, text-decoration-color 0.15s ease-out;
+  text-decoration: none;
 }
 
-.contact__details a:hover { color: var(--color-text); text-decoration-color: currentColor; }
+.contact__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(5, 150, 105, 0.1);
+  color: var(--color-accent);
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+}
 
-.contact__dot { color: #94a3b8; }
+.contact__icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact__item:hover .contact__icon { background: var(--color-accent); color: #fff; }
+
+.contact__text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.contact__label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #64748b;
+}
+
+.contact__value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
 
 /* Kopiera e-postadressen med ett klick: en liten rund-fyrkantig knapp som matchar pilknapparna i
    karusellen. Ikonen byts mot en grön bock, och en liten bubbla visar vad som hände. */
@@ -907,8 +971,8 @@ body {
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border: 1px solid var(--color-border);
   border-radius: 10px;
   background: var(--color-bg);
@@ -1005,7 +1069,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .contact.is-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .button__icon, .contact__copy, .contact__copy-icon, .contact__copy-check, .contact__copy::after { transition: none; }
+  .button__icon, .contact__item, .contact__icon, .contact__copy, .contact__copy-icon, .contact__copy-check, .contact__copy::after { transition: none; }
 }
 
 @media (max-width: 800px) {
@@ -1013,8 +1077,11 @@ body {
   .contact__buttons .button { font-size: 18px; }
 }
 
-/* Raden bryts på smala skärmar, och då ska punkten mellan e-post och telefon inte bli hängande */
-@media (max-width: 520px) {
-  .contact__dot { display: none; }
-  .contact__details { flex-direction: column; gap: 12px; }
+/* På smala skärmar ligger korten under varandra och är lika breda */
+@media (max-width: 560px) {
+  .contact__list { flex-direction: column; align-items: stretch; max-width: 22rem; margin-right: auto; margin-left: auto; }
+  .contact__item { justify-content: space-between; }
+  .contact__link { min-width: 0; }
+  .contact__value { font-size: 14px; white-space: nowrap; }
+  .contact__link { gap: 10px; padding-right: 6px; }
 }
