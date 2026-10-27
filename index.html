@@ -10,7 +10,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body id="top">
+  <!-- Navigationsbar: faller ner som en liten ruta när man scrollar och breder ut sig till den stora (js/main.js) -->
+  <nav class="nav" aria-label="Main" data-state="hidden">
+    <div class="nav__bar">
+      <a class="nav__home" href="#top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 3 10.6V20a1.2 1.2 0 0 0 1.2 1.2H9.5v-6.4h5v6.4h5.3A1.2 1.2 0 0 0 21 20v-9.4Z"/></svg>
+      </a>
+      <div class="nav__expand">
+        <div class="nav__links">
+          <span class="nav__divider" aria-hidden="true"></span>
+          <ul>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="mailto:simon.a.strandh@gmail.com">Contact</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
   <header class="hero">
     <div class="hero__text">
       <h1 class="hero__title">

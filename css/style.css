@@ -543,3 +543,147 @@ body {
   .rail__header { padding: 0 24px 8px; }
   .rail__counter { display: none; }
 }
+
+
+/* Navigationsbar
+   Börjar som en liten ruta med bara hem-ikonen, faller ner ovanifrån när man scrollar
+   och breder sedan ut sig till den stora varianten med länkar. Tillstånden
+   (hidden, small, big) sätts av js/main.js. */
+.nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 50;
+  width: max-content; /* annars får baren bara plats i halva skärmen (left: 50%) */
+  max-width: calc(100vw - 24px);
+  transform: translate(-50%, calc(-100% - 32px));
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.55s;
+  visibility: hidden;
+}
+
+.nav[data-state="small"],
+.nav[data-state="big"] {
+  transform: translate(-50%, 0);
+  transition:
+    transform 0.7s cubic-bezier(0.34, 1.45, 0.64, 1), /* lite studs när den landar */
+    visibility 0s;
+  visibility: visible;
+}
+
+.nav__bar {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.nav__home {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: var(--color-accent);
+  transition: background-color 0.15s ease-out, transform 0.15s ease-out;
+}
+
+.nav__home:hover { background: var(--color-surface); }
+.nav__home:active { transform: scale(0.94); }
+
+.nav__home svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+/* Länkarna fälls ut i sidled: kolumnens bredd går från 0 till innehållets bredd */
+.nav__expand {
+  display: grid;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav[data-state="big"] .nav__expand { grid-template-columns: 1fr; }
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.nav__divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 30px;
+  margin: 0 10px 0 8px;
+  background: var(--color-border);
+}
+
+.nav__links ul {
+  display: flex;
+  gap: 2px;
+  list-style: none;
+}
+
+.nav__links a {
+  display: block;
+  padding: 9px 16px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 500;
+  color: #475569;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease-out, background-color 0.15s ease-out;
+}
+
+.nav__links a:hover { color: var(--color-text); background: var(--color-surface); }
+
+/* Delarna tonas fram efter att baren börjat breddas */
+.nav__divider,
+.nav__links li {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.nav[data-state="big"] .nav__divider,
+.nav[data-state="big"] .nav__links li {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.4s ease-out 0.15s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.nav[data-state="big"] .nav__links li:nth-child(2) { transition-delay: 0.21s; }
+.nav[data-state="big"] .nav__links li:nth-child(3) { transition-delay: 0.27s; }
+
+.nav a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .nav { top: 12px; }
+  .nav__links a { padding: 9px 11px; font-size: 15px; }
+  .nav__divider { margin: 0 6px 0 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .nav[data-state="small"],
+  .nav[data-state="big"],
+  .nav__expand,
+  .nav__divider,
+  .nav__links li { transition: none; }
+}

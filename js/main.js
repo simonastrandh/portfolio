@@ -753,3 +753,61 @@
     if (rail.clientWidth !== measuredWidth) measureText();
   }).observe(rail);
 })();
+
+// Navigationsbaren: faller ner som en liten ruta när man scrollat en bit, breder ut sig till den
+// stora, och går tillbaka (krymper, åker upp) när man är högst upp igen
+(function () {
+  const nav = document.querySelector(".nav");
+  if (!nav) return;
+
+  const SHOW_AFTER = 120;  // px scroll innan baren visas
+  const HIDE_BELOW = 40;   // px scroll under vilket baren döljs igen
+  const EXPAND_DELAY = 550; // ms från att den landat tills den breder ut sig
+  const COLLAPSE_DELAY = 450; // ms från att den krympt tills den åker upp
+
+  let timer = 0;
+  let target = "hidden";
+
+  function setState(state) {
+    nav.dataset.state = state;
+  }
+
+  function goTo(next) {
+    if (next === target) return;
+    target = next;
+    clearTimeout(timer);
+
+    const current = nav.dataset.state;
+    if (next === "big") {
+      if (current === "hidden") {
+        setState("small");
+        timer = setTimeout(function () { setState("big"); }, EXPAND_DELAY);
+      } else {
+        setState("big");
+      }
+    } else {
+      // Tillbaka högst upp: först krymper den, sedan åker den upp
+      if (current === "big") {
+        setState("small");
+        timer = setTimeout(function () { setState("hidden"); }, COLLAPSE_DELAY);
+      } else {
+        setState("hidden");
+      }
+    }
+  }
+
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      const y = window.scrollY;
+      if (y > SHOW_AFTER) goTo("big");
+      else if (y < HIDE_BELOW) goTo("hidden");
+    });
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
