@@ -665,6 +665,8 @@ body {
   z-index: 50;
   width: max-content; /* annars får baren bara plats i halva skärmen (left: 50%) */
   max-width: calc(100vw - 24px);
+  contain: layout style; /* breddanimeringen ska inte räkna om layouten för resten av sidan */
+  will-change: transform; /* eget lager */
   transform: translate(-50%, calc(-100% - 32px));
   transition:
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
@@ -687,9 +689,8 @@ body {
   padding: 8px;
   border: 1px solid var(--color-border);
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.96);
+  background: #fff; /* ingen backdrop-filter: den blir dyr när baren ändrar storlek ovanpå hero */
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.1);
-  backdrop-filter: blur(10px);
 }
 
 .nav__home {

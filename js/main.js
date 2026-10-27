@@ -23,7 +23,7 @@
   const ANCHOR_ABOVE = 600;   // bandet sitter fast så här långt ovanför sidan
   const GRAVITY = 2600;       // px/s²
   const STEP = 1 / 120;       // fast tidssteg i sekunder
-  const ITERATIONS = 24;      // hur noga avstånden löses varje steg
+  const ITERATIONS = 16;      // hur noga avstånden löses varje steg
   const AIR = 0.994;        // luftmotstånd per steg (1 = inget)
   const CARD_WEIGHT = 0.04;   // kortet är ca 25 gånger tyngre än en bit band
   const CARD_DROP_RATIO = 0.782; // avstånd från fästet till kortets tyngdpunkt, som andel av kortets bredd
@@ -338,6 +338,13 @@
     requestAnimationFrame(frame);
   }
 
+  // Heron räknas inte alls medan den är utanför bild, så scroll och navigationsbaren får hela tiden
+  let heroVisible = true;
+  new IntersectionObserver(function (entries) {
+    heroVisible = entries[0].isIntersecting;
+    if (heroVisible) wake();
+  }).observe(hero);
+
   function frame(time) {
     if (previous !== null) {
       backlog = Math.min(backlog + (time - previous) / 1000, STEP * 8);
@@ -351,7 +358,7 @@
     placeCard();
 
     calm = moving() ? 0 : calm + 1;
-    if (calm >= REST_FRAMES) {
+    if (calm >= REST_FRAMES || !heroVisible) {
       asleep = true;
       return;
     }
