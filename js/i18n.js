@@ -40,7 +40,7 @@
 
     "card1.alt": "Bar Alkovs webbplats på en laptopskärm",
     "card1.date": "Maj 2026",
-    "card1.text": "En restaurangupplevelse handlar om så mycket mer än mat och dryck. Hur fångar man den känslan av plats och atmosfär på en webbplats?",
+    "card1.text": "En restaurangupplevelse handlar om så mycket mer än bara mat och dryck. Hur kan man fånga en känsla och en atmosfär på en webbplats?",
     "card2.alt": "Två telefoner som visar Track Your Trip-notisen på låsskärmen, med buslinje, nästa hållplats och förloppsindikator",
     "card2.date": "Apr 2026",
     "card2.text": "Hur många hållplatser är det kvar tills du ska av bussen eller spårvagnen? Vad gör du om du inte ser fordonets destinationsskylt, eller om den inte fungerar?",
