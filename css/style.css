@@ -1467,6 +1467,7 @@ html.modal-open { overflow: hidden; }
 .portrait img {
   display: block;
   width: 100%;
+  height: auto; /* annars styr bildens height-attribut höjden i stället för proportionen nedan */
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 50% 30%;
