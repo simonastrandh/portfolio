@@ -138,7 +138,7 @@
       description: "Portfolio för Simon Strandh, UX- / UI-designer i Göteborg.",
       langLabel: "SV, byt språk till engelska",
       langChanged: "Språket är ändrat till svenska.",
-      words: ["alla", "empati", "samhörighet", "genomslag"],
+      words: ["alla", "människor", "vardagen", "dig"],
       errName: "Berätta vad du heter.",
       errEmail: "Fyll i en giltig e-postadress.",
       errMessage: "Skriv ett meddelande.",
