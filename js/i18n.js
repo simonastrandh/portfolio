@@ -12,6 +12,7 @@
   const SV = {
     "nav.label": "Huvudmeny",
     "nav.home": "Tillbaka till toppen",
+    "nav.homepage": "Startsida",
     "nav.projects": "Projekt",
     "nav.about": "Om mig",
     "nav.contact": "Kontakt",
@@ -107,6 +108,35 @@
     "form.send": "Skicka meddelande",
     "done.title": "Meddelandet är skickat",
     "done.text": "Tack! Jag har fått ditt meddelande och återkommer så snart jag kan.",
+
+    // Projektsidor
+    "alkov.pagetitle": "Bar Alkov – Simon Strandh",
+    "alkov.metadesc": "Bar Alkov: en webbplats för en bar och restaurang. Ett projekt av Simon Strandh, UX- / UI-designer i Göteborg.",
+    "project.back": "Alla projekt",
+    "project.factsLabel": "Projektfakta",
+    "fact.role": "Roll",
+    "fact.time": "Tidsperiod",
+    "fact.tools": "Verktyg",
+    "fact.team": "Team",
+    "hint.role": "Lägg till din roll",
+    "hint.tools": "Lägg till verktygen du använde",
+    "hint.team": "Själv eller i grupp?",
+    "case.challenge": "Utmaningen",
+    "case.process": "Processen",
+    "case.result": "Resultatet",
+    "case.learned": "Det här lärde jag mig",
+    "hint.challenge": "Skriv 2–3 meningar om bakgrunden: vem är Bar Alkov, vem är webbplatsen till för och vilket problem ville du lösa?",
+    "step1.title": "Förstå",
+    "step2.title": "Utforska",
+    "step3.title": "Designa",
+    "step1.hint": "Vad tog du reda på om stället och gästerna? Intervjuer, besök, referenser, en moodboard?",
+    "step2.hint": "Skisser, wireframes och idéer. Vad provade du, och vad slängde du?",
+    "step3.hint": "De viktigaste besluten: färger, typsnitt, bilder, struktur. Varför ser det ut och känns det som det gör?",
+    "figure.add": "Lägg till bild",
+    "hint.result": "Visa den färdiga webbplatsen. Vad gör den för gästerna, och för baren?",
+    "hint.learned": "Några ärliga meningar med dina egna ord: vad fungerade, vad skulle du göra annorlunda och vad tar du med dig?",
+    "next.title": "Vill du se mer?",
+    "next.projects": "Fler projekt",
   };
 
   // ---- Texter som skrivs av JavaScript ----
@@ -197,8 +227,9 @@
     });
 
     document.documentElement.lang = next;
-    document.title = UI[next].title;
-    if (metaDescription) metaDescription.setAttribute("content", UI[next].description);
+    // Startsidan använder UI-texterna. Projektsidor har egna (data-i18n på <title> och <meta>) och styr dem själva.
+    if (!document.querySelector("title[data-i18n]")) document.title = UI[next].title;
+    if (metaDescription && !metaDescription.hasAttribute("data-i18n-attr")) metaDescription.setAttribute("content", UI[next].description);
     if (langLabel) langLabel.textContent = next.toUpperCase();
     if (langToggle) langToggle.setAttribute("aria-label", UI[next].langLabel);
     try { localStorage.setItem("lang", next); } catch (e) {}

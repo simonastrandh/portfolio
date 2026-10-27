@@ -1781,3 +1781,249 @@ html.modal-open { overflow: hidden; }
   .about.is-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
   .now__live::after { animation: none; opacity: 0; }
 }
+
+
+/* Projektsidor (projects/*.html)
+   En mall som alla projekt delar: toppen med den stora mockupen, en faktarad, och sedan utmaning, process,
+   resultat och lärdomar. Ljusa kursiva "tips" visar var din egen text ska stå. */
+@view-transition { navigation: auto; }
+
+/* Mockupen glider från kortet till projektsidan, resten av sidan tonas snabbt */
+::view-transition-group(*) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.25s; }
+
+.project { padding: 0 24px; }
+
+.project__hero,
+.project__facts,
+.case,
+.project__next-inner {
+  max-width: 64rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.project__hero {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(104px, 12vw, 136px);
+}
+
+.project__hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 -24px auto;
+  height: 560px;
+  z-index: -1;
+  background: radial-gradient(ellipse 50% 60% at 30% 25%, rgba(5, 150, 105, 0.09), transparent 100%);
+  pointer-events: none;
+}
+
+.project__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 28px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+
+.project__back:hover { background: var(--color-surface); color: var(--color-text); }
+.project__back svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.project__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.project__tags .card__tag { border: 1px solid var(--color-border); box-shadow: none; }
+
+.project__title {
+  margin-top: 14px;
+  font-size: clamp(44px, 7vw, 88px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.project__date {
+  margin-top: 10px;
+  font-size: 17px;
+  color: #64748b;
+}
+
+.project__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  max-height: 34rem;
+  width: 100%;
+  margin-top: clamp(28px, 4vw, 48px);
+  overflow: hidden;
+  border-radius: 28px;
+  background: #e7edf4 url("../images/card-bg.svg") center / cover no-repeat;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06), 0 20px 50px rgba(15, 23, 42, 0.1);
+}
+
+.project__mockup {
+  display: block;
+  width: auto;
+  height: 78%;
+  max-width: 72%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 22px rgba(15, 23, 42, 0.24)) drop-shadow(0 4px 6px rgba(15, 23, 42, 0.16));
+}
+
+/* Faktarad */
+.project__facts { margin-top: 20px; }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fact {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px rgba(15, 23, 42, 0.05);
+}
+
+.fact dt { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: #64748b; }
+.fact dd { font-size: 16px; font-weight: 700; line-height: 1.35; }
+
+/* Tips som visar var din text ska stå: ljusa och kursiva, lätta att skilja från riktig text */
+.hint { color: #94a3b8; font-style: italic; font-weight: 400; }
+.fact dd.hint { font-weight: 500; font-size: 15px; }
+
+/* Avsnitt */
+.case {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 24px clamp(32px, 5vw, 72px);
+  margin-top: clamp(64px, 8vw, 112px);
+}
+
+.case__heading {
+  align-self: start;
+  position: sticky;
+  top: 110px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.case__lead {
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.case__lead + .case__text { margin-top: 20px; }
+.case__text { font-size: 17px; line-height: 1.6; color: #475569; }
+.case__text.hint { color: #94a3b8; }
+
+.steps { display: grid; gap: clamp(40px, 5vw, 64px); list-style: none; }
+
+.step__head { display: flex; align-items: center; gap: 12px; }
+
+.step__num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(5, 150, 105, 0.12);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--color-accent-dark);
+}
+
+.step h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.step p { margin-top: 10px; font-size: 17px; line-height: 1.6; color: #475569; }
+.step p.hint { color: #94a3b8; }
+
+/* Bilder. Byt ut .figure--empty mot <figure class="figure"><img ...></figure> när du har en bild. */
+.figure { margin: 18px 0 0; }
+.figure img { display: block; width: 100%; height: auto; border-radius: 20px; }
+.figure figcaption { margin-top: 10px; font-size: 14px; color: #64748b; }
+
+.figure--empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border: 2px dashed #cbd5e1;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.figure--wide { aspect-ratio: 16 / 9; }
+
+/* Avslutning */
+.project__next {
+  margin: clamp(80px, 10vw, 144px) -24px 0;
+  padding: clamp(56px, 7vw, 96px) 24px;
+  background: var(--color-about);
+  text-align: center;
+}
+
+.project__next h2 {
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.project__next-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 20px;
+  margin-top: 28px;
+}
+
+.footer--page { margin-top: 0; padding: 24px; text-align: center; background: #fff; }
+
+/* Tonas fram när man scrollar dit (bara när JS är igång) */
+.project.is-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project.is-ready [data-reveal].is-in { opacity: 1; transform: none; }
+
+@media (max-width: 800px) {
+  .project { padding: 0 20px; }
+  .project__next { margin-right: -20px; margin-left: -20px; padding-right: 20px; padding-left: 20px; }
+  .project__hero::before { inset: 0 -20px auto; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case { grid-template-columns: 1fr; }
+  .case__heading { position: static; }
+  .project__media { aspect-ratio: 4 / 3; border-radius: 22px; }
+  .project__mockup { height: auto; max-height: 74%; max-width: 82%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project.is-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
+  ::view-transition-group(*), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.01s; }
+}

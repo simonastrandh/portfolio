@@ -1262,3 +1262,21 @@
     requestAnimationFrame(function () { ticking = false; update(); });
   }, { passive: true });
 })();
+
+// Projektsidor: tonar fram innehållet när man scrollar dit
+(function () {
+  const project = document.querySelector(".project");
+  if (!project || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  project.classList.add("is-ready");
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-in");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  project.querySelectorAll("[data-reveal]").forEach(function (item) { observer.observe(item); });
+})();

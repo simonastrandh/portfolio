@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="alkov.pagetitle">Bar Alkov – Simon Strandh</title>
+  <meta name="description" content="Bar Alkov: a website for a bar and restaurant. A project by Simon Strandh, UX / UI Designer in Gothenburg, Sweden." data-i18n-attr="content:alkov.metadesc">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body id="top" class="page-project">
+  <!-- Navigationsbar: samma som på startsidan, men länkarna går tillbaka dit -->
+  <nav class="nav" aria-label="Main" data-state="hidden" data-i18n-attr="aria-label:nav.label">
+    <div class="nav__bar">
+      <a class="nav__home" href="../index.html" aria-label="Home" data-i18n-attr="aria-label:nav.homepage">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 3 10.6V20a1.2 1.2 0 0 0 1.2 1.2H9.5v-6.4h5v6.4h5.3A1.2 1.2 0 0 0 21 20v-9.4Z"/></svg>
+      </a>
+      <div class="nav__expand">
+        <div class="nav__links">
+          <span class="nav__divider" aria-hidden="true"></span>
+          <ul>
+            <li><a href="../index.html#projects" aria-current="location" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="../index.html#about" data-i18n="nav.about">About</a></li>
+            <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+          <span class="nav__divider nav__divider--lang" aria-hidden="true"></span>
+          <button class="nav__lang" type="button" id="lang-toggle" aria-label="EN, switch language to Swedish">
+            <span id="lang-label" aria-hidden="true">EN</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.8 4 6 4 9.5s-1.4 6.7-4 9.5c-2.6-2.8-4-6-4-9.5s1.4-6.7 4-9.5z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="project">
+    <!-- ===== Toppen ===== -->
+    <header class="project__hero">
+      <a class="project__back" href="../index.html#projects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <span data-i18n="project.back">All projects</span>
+      </a>
+
+      <div class="project__tags" data-reveal>
+        <span class="card__tag" data-i18n="tag.website">Website</span>
+      </div>
+      <h1 class="project__title" data-reveal>Bar Alkov</h1>
+      <p class="project__date" data-reveal data-i18n="card1.date">May 2026</p>
+
+      <!-- Samma bild och bakgrund som på kortet. view-transition-name gör att den glider upp från kortet. -->
+      <div class="project__media" style="view-transition-name: project-alkov">
+        <img class="project__mockup" src="../images/alkoven_mockup.png" width="1216" height="735" alt="The Bar Alkov website shown on a laptop screen" data-i18n-attr="alt:card1.alt">
+      </div>
+    </header>
+
+    <!-- ===== Faktarad ===== -->
+    <section class="project__facts" aria-label="Project facts" data-i18n-attr="aria-label:project.factsLabel">
+      <dl class="facts">
+        <div class="fact" data-reveal><dt data-i18n="fact.role">Role</dt><dd class="hint" data-i18n="hint.role">Add your role</dd></div>
+        <div class="fact" data-reveal><dt data-i18n="fact.time">Timeframe</dt><dd data-i18n="card1.date">May 2026</dd></div>
+        <div class="fact" data-reveal><dt data-i18n="fact.tools">Tools</dt><dd class="hint" data-i18n="hint.tools">Add the tools you used</dd></div>
+        <div class="fact" data-reveal><dt data-i18n="fact.team">Team</dt><dd class="hint" data-i18n="hint.team">Solo or group?</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== Utmaningen ===== -->
+    <section class="case" aria-labelledby="case-challenge">
+      <h2 class="case__heading" id="case-challenge" data-reveal data-i18n="case.challenge">The challenge</h2>
+      <div class="case__body">
+        <p class="case__lead" data-reveal data-i18n="card1.text">A dining experience is about far more than just food and drink. How do you capture that sense of place and atmosphere on a website?</p>
+        <p class="case__text hint" data-reveal data-i18n="hint.challenge">Write 2–3 sentences about the background: who is Bar Alkov, who is the website for, and what was the problem you wanted to solve?</p>
+      </div>
+    </section>
+
+    <!-- ===== Processen ===== -->
+    <section class="case" aria-labelledby="case-process">
+      <h2 class="case__heading" id="case-process" data-reveal data-i18n="case.process">The process</h2>
+      <div class="case__body">
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">1</span>
+              <h3 data-i18n="step1.title">Understand</h3>
+            </div>
+            <p class="hint" data-i18n="step1.hint">What did you find out about the place and its guests? Interviews, visits, references, a mood board?</p>
+            <figure class="figure figure--empty"><span data-i18n="figure.add">Add image</span></figure>
+          </li>
+          <li class="step" data-reveal>
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">2</span>
+              <h3 data-i18n="step2.title">Explore</h3>
+            </div>
+            <p class="hint" data-i18n="step2.hint">Sketches, wireframes and ideas. What did you try, and what did you throw away?</p>
+            <figure class="figure figure--empty"><span data-i18n="figure.add">Add image</span></figure>
+          </li>
+          <li class="step" data-reveal>
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">3</span>
+              <h3 data-i18n="step3.title">Design</h3>
+            </div>
+            <p class="hint" data-i18n="step3.hint">The key decisions: colours, type, images, structure. Why does it look and feel the way it does?</p>
+            <figure class="figure figure--empty"><span data-i18n="figure.add">Add image</span></figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Resultatet ===== -->
+    <section class="case" aria-labelledby="case-result">
+      <h2 class="case__heading" id="case-result" data-reveal data-i18n="case.result">The result</h2>
+      <div class="case__body">
+        <p class="case__text hint" data-reveal data-i18n="hint.result">Show the finished website. What does it do for the guests, and for the bar?</p>
+        <figure class="figure figure--empty figure--wide" data-reveal><span data-i18n="figure.add">Add image</span></figure>
+      </div>
+    </section>
+
+    <!-- ===== Lärdomar ===== -->
+    <section class="case" aria-labelledby="case-learned">
+      <h2 class="case__heading" id="case-learned" data-reveal data-i18n="case.learned">What I learned</h2>
+      <div class="case__body">
+        <p class="case__text hint" data-reveal data-i18n="hint.learned">A few honest sentences in your own words: what worked, what you would do differently, and what you take with you.</p>
+      </div>
+    </section>
+
+    <!-- ===== Vidare ===== -->
+    <section class="project__next" aria-labelledby="next-title">
+      <div class="project__next-inner" data-reveal>
+        <h2 id="next-title" data-i18n="next.title">Want to see more?</h2>
+        <div class="project__next-buttons">
+          <a class="button button--primary" href="../index.html#projects" data-i18n="next.projects">More projects</a>
+          <a class="button button--secondary" href="../index.html#contact" data-i18n="talk">Let's talk</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer--page">
+    <p data-i18n="footer">© 2026 Simon Strandh · UX / UI designer in Gothenburg, Sweden</p>
+  </footer>
+
+  <p class="sr-only" role="status" data-lang-status></p>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
