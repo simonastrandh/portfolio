@@ -95,10 +95,10 @@
     <!-- ===== Faktarad ===== -->
     <section class="project__facts" aria-label="Project facts" data-i18n-attr="aria-label:project.factsLabel">
       <dl class="facts">
-        <div class="fact" data-reveal><dt data-i18n="fact.role">Role</dt><dd class="hint" data-i18n="hint.role">Add your role</dd></div>
+        <div class="fact" data-reveal><dt data-i18n="fact.role">Role</dt><dd data-i18n="tyt.role">UX Designer</dd></div>
         <div class="fact" data-reveal><dt data-i18n="fact.time">Timeframe</dt><dd data-i18n="card2.date">Apr 2026</dd></div>
-        <div class="fact" data-reveal><dt data-i18n="fact.tools">Tools</dt><dd class="hint" data-i18n="hint.tools">Add the tools you used</dd></div>
-        <div class="fact" data-reveal><dt data-i18n="fact.team">Team</dt><dd class="hint" data-i18n="hint.team">Solo or group?</dd></div>
+        <div class="fact" data-reveal><dt data-i18n="fact.tools">Tools</dt><dd data-i18n="tyt.tools">Figma</dd></div>
+        <div class="fact" data-reveal><dt data-i18n="fact.team">Team</dt><dd data-i18n="alkov.team">Solo</dd></div>
       </dl>
     </section>
 
@@ -107,7 +107,7 @@
       <h2 class="case__heading" id="case-challenge" data-reveal data-i18n="case.challenge">The challenge</h2>
       <div class="case__body">
         <p class="case__lead" data-reveal data-i18n="card2.text">How many stops are left until you get off your bus or tram? What do you do if you can't see the vehicle's destination display, or if it isn't working?</p>
-        <p class="case__text hint" data-reveal data-i18n="tyt.hint.challenge">Write 2–3 sentences about the background: who is the app for, and what was the problem you wanted to solve?</p>
+        <p class="case__text" data-reveal data-i18n="tyt.challenge">Track Your Trip is a concept that exists only as a design in Figma. I did not build it. The idea is a live trip that follows you on the lock screen, so you can always see the next stop and how many stops are left.</p>
       </div>
     </section>
 
@@ -121,7 +121,13 @@
               <span class="step__num" aria-hidden="true">1</span>
               <h3 data-i18n="step1.title">Understand</h3>
             </div>
-            <p class="hint" data-i18n="tyt.step1.hint">What did you find out about the travellers and their journeys? Interviews, observations, references?</p>
+            <p data-i18n="tyt.understand1">This was a problem I had noticed myself, and one that friends and people around me complained about too.</p>
+            <p data-i18n="tyt.understand2">The problem was that Västtrafik's current app has no effective way to follow an ongoing trip in real time:</p>
+            <ul class="step__list">
+              <li data-i18n="tyt.understand.l1">You can find the trip in the app, but as soon as you close it you have to search for it again.</li>
+              <li data-i18n="tyt.understand.l2">On a tram or bus you can see the next stop on the vehicle's destination sign, but not how many stops are left on your own trip.</li>
+              <li data-i18n="tyt.understand.l3">The signs are sometimes broken or impossible to see for some other reason.</li>
+            </ul>
             <figure class="figure figure--empty"><span data-i18n="figure.add">Add image</span></figure>
           </li>
           <li class="step" data-reveal>
@@ -138,7 +144,32 @@
               <h3 data-i18n="step3.title">Design</h3>
             </div>
             <p class="hint" data-i18n="step3.hint">The key decisions: colours, type, images, structure. Why does it look and feel the way it does?</p>
-            <figure class="figure figure--empty"><span data-i18n="figure.add">Add image</span></figure>
+            <figure class="figure modes" role="group" aria-label="The app colours in light and dark mode" data-i18n-attr="aria-label:tyt.modesLabel">
+              <div class="modes__col">
+                <img src="../images/tyt/light.jpg" width="390" height="844" alt="The trip notification on the lock screen in light mode" data-i18n-attr="alt:tyt.lightAlt" loading="lazy" decoding="async">
+                <h4 data-i18n="tyt.light">Light mode</h4>
+                <ul class="modes__palette">
+                  <li style="--c:#ffffff;--t:#0f172a"><span>#ffffff</span></li>
+                  <li style="--c:#101010"><span>#101010</span></li>
+                  <li style="--c:#3c4650"><span>#3c4650</span></li>
+                  <li style="--c:#0062eb"><span>#0062eb</span></li>
+                  <li style="--c:#ffff51;--t:#0f172a"><span>#ffff51</span></li>
+                </ul>
+              </div>
+              <div class="modes__col">
+                <img src="../images/tyt/dark.jpg" width="390" height="844" alt="The trip notification on the lock screen in dark mode" data-i18n-attr="alt:tyt.darkAlt" loading="lazy" decoding="async">
+                <h4 data-i18n="tyt.dark">Dark mode</h4>
+                <ul class="modes__palette">
+                  <li style="--c:#1f242a"><span>#1f242a</span></li>
+                  <li style="--c:#ffffff;--t:#0f172a"><span>#ffffff</span></li>
+                  <li style="--c:#7b8086"><span>#7b8086</span></li>
+                  <li style="--c:#3c4650"><span>#3c4650</span></li>
+                  <li style="--c:#ffff51;--t:#0f172a"><span>#ffff51</span></li>
+                  <li style="--c:#0062eb"><span>#0062eb</span></li>
+                </ul>
+              </div>
+              <figcaption data-i18n="tyt.modesCaption">The app colours in light and dark mode.</figcaption>
+            </figure>
           </li>
         </ol>
       </div>
