@@ -1911,11 +1911,44 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
   letter-spacing: -0.03em;
 }
 
-.project__date {
+.project__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
   margin-top: 10px;
+}
+
+.project__date {
   font-size: 17px;
   color: #64748b;
 }
+
+/* Tyst länk till sajten: samma storlek och färg som datumet, accentfärg först vid hover */
+.project__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 17px;
+  color: #64748b;
+  text-decoration: none;
+  padding-left: 14px;
+  border-left: 1px solid #cbd5e1;
+  transition: color 0.2s ease;
+}
+.project__link svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+.project__link:hover,
+.project__link:focus-visible { color: var(--color-accent-dark); }
+.project__link:hover svg { transform: translate(2px, -2px); }
 
 .project__media {
   position: relative;
