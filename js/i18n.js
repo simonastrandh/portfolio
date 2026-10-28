@@ -119,6 +119,8 @@
     "fact.tools": "Verktyg",
     "fact.team": "Team",
     "alkov.role": "UX/UI-designer & Art Director",
+    "alkov.tools": "Figma, Claude",
+    "alkov.team": "Själv",
     "hint.role": "Lägg till din roll",
     "hint.tools": "Lägg till verktygen du använde",
     "hint.team": "Själv eller i grupp?",
