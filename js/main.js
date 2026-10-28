@@ -753,13 +753,8 @@
     const padding = small ? 20 : 24;
     const width = Math.min(1024, viewport - padding * 2);
     const height = small ? width * 0.75 : Math.min(width * 9 / 16, 544);
-    const top =
-      clamp(104, viewport * 0.12, 136) + // överkant
-      60 +                               // tillbaka-länken
-      26 +                               // taggarna
-      14 + Math.round(clamp(44, viewport * 0.07, 88) * 1.05) + // rubriken
-      10 + 22 +                          // datumet
-      clamp(28, viewport * 0.04, 48);    // luften över bilden
+    // Bilden ligger direkt under "← All projects"-länken (35 px hög) med 20 px luft
+    const top = clamp(104, viewport * 0.12, 136) + 35 + 20;
     return { left: (viewport - width) / 2, top: top, width: width, height: height };
   }
 

@@ -61,7 +61,7 @@ body {
   inset: 0;
   z-index: -1;
   background: radial-gradient(
-    ellipse 34% 62% at 66% 52%,
+    ellipse 34% 48% at 66% 50%,
     rgba(5, 150, 105, 0.11),
     rgba(5, 150, 105, 0.04) 55%,
     transparent 100%
@@ -890,7 +890,7 @@ body {
   inset: 0 0 auto;
   height: 520px;
   z-index: -1;
-  background: radial-gradient(ellipse 46% 60% at 50% 28%, rgba(5, 150, 105, 0.09), transparent 100%);
+  background: radial-gradient(ellipse 46% 46% at 50% 46%, rgba(5, 150, 105, 0.09), transparent 100%);
   pointer-events: none;
 }
 
@@ -1832,9 +1832,35 @@ html.modal-open { overflow: hidden; }
 .page-project .project__next { background: #fff; }
 .page-project .footer--page { background: #fff; }
 html.is-arriving .project__media { visibility: hidden; }
+.project__media .card__tags { transition: opacity 0.35s ease-out; }
+html.is-arriving .project__media .card__tags { opacity: 0; }
 html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på plats */
 
-.project { padding: 0 24px; }
+.project {
+  --glow: 0.1; /* styrka på det gröna skenet överst (kan sänkas eller höjas) */
+  position: relative;
+  isolation: isolate;
+  padding: 0 24px;
+}
+
+/* Skenet ligger över hela sidans bredd och tonar ut helt före kanterna, så det aldrig syns en skarp kant.
+   Ellipsen börjar i övre kanten (där sidan slutar av sig själv) och når noll vid rutans nederkant. */
+.project::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 640px;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 70% 100% at 25% 0%,
+    rgba(5, 150, 105, var(--glow)),
+    rgba(5, 150, 105, calc(var(--glow) * 0.4)) 45%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
 
 .project__hero,
 .project__facts,
@@ -1851,21 +1877,12 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
   padding-top: clamp(104px, 12vw, 136px);
 }
 
-.project__hero::before {
-  content: "";
-  position: absolute;
-  inset: 0 -24px auto;
-  height: 560px;
-  z-index: -1;
-  background: radial-gradient(ellipse 50% 60% at 30% 25%, rgba(5, 150, 105, 0.09), transparent 100%);
-  pointer-events: none;
-}
 
 .project__back {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
   padding: 8px 14px 8px 8px;
   border-radius: 12px;
   font-size: 15px;
@@ -1886,11 +1903,9 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
   stroke-linejoin: round;
 }
 
-.project__tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.project__tags .card__tag { border: 1px solid var(--color-border); box-shadow: none; }
 
 .project__title {
-  margin-top: 14px;
+  margin-top: clamp(24px, 3vw, 36px);
   font-size: clamp(44px, 7vw, 88px);
   font-weight: 800;
   line-height: 1.05;
@@ -1910,7 +1925,6 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
   aspect-ratio: 16 / 9;
   max-height: 34rem;
   width: 100%;
-  margin-top: clamp(28px, 4vw, 48px);
   overflow: hidden;
   border-radius: 28px;
   background: #e7edf4 url("../images/card-bg.svg") center / cover no-repeat;
@@ -1926,7 +1940,7 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
 }
 
 /* Faktarad */
-.project__facts { margin-top: 20px; }
+.project__facts { margin-top: clamp(28px, 4vw, 48px); }
 
 .facts {
   display: grid;
@@ -2055,7 +2069,6 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
 @media (max-width: 800px) {
   .project { padding: 0 20px; }
   .project__next { margin-right: -20px; margin-left: -20px; padding-right: 20px; padding-left: 20px; }
-  .project__hero::before { inset: 0 -20px auto; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case { grid-template-columns: 1fr; }
   .case__heading { position: static; }
