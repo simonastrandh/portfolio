@@ -2069,6 +2069,11 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
 .figure img { display: block; width: 100%; height: auto; border-radius: 20px; }
 .figure figcaption { margin-top: 10px; font-size: 14px; color: #64748b; }
 
+/* Punktlista i processtegen */
+.step__list { list-style: disc; margin: 10px 0 0; padding-left: 1.25em; display: grid; gap: 6px; font-size: 17px; line-height: 1.6; color: #475569; }
+.step__list li::marker { color: var(--color-accent); }
+.figure--booking { max-width: 36rem; }
+
 /* Bilder inifrån restaurangen: tre stående bilder bredvid varandra, även på mobil */
 .photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 30rem; }
 .photos img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; }

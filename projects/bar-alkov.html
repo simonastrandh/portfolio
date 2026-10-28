@@ -155,8 +155,19 @@
               <span class="step__num" aria-hidden="true">2</span>
               <h3 data-i18n="step2.title">Explore</h3>
             </div>
-            <p class="hint" data-i18n="step2.hint">Sketches, wireframes and ideas. What did you try, and what did you throw away?</p>
-            <figure class="figure figure--empty"><span data-i18n="figure.add">Add image</span></figure>
+            <p data-i18n="alkov.explore1">I talked to the owners about what matters most to their guests and added my own input. Two things stood out. Opening hours on Google are not always right and not everyone trusts them, so they had to be visible on the site. Many visitors also come just to see the menu. That is why the hero has two buttons that go straight to the menu or the opening hours.</p>
+            <p data-i18n="alkov.explore2">I had already made a version in Framer, which became their first site. It looked good at first, but I found problems:</p>
+            <ul class="step__list">
+              <li data-i18n="alkov.explore.l1">The beige was too light and felt a little cheap.</li>
+              <li data-i18n="alkov.explore.l2">The typewriter font did not work. Its uneven, mechanical letters are tiring to read in longer text and felt more like a gimmick than a warm bistro.</li>
+              <li data-i18n="alkov.explore.l3">I was locked into Framer, could not export any code, and the restaurant had to keep paying for the site to exist.</li>
+              <li data-i18n="alkov.explore.l4">Booking meant sending an email. Those emails got lost among other mail and followed no structure.</li>
+            </ul>
+            <p data-i18n="alkov.explore3">So I rebuilt the site from scratch in code with Claude: new colours, new typefaces and more playful animations, like the wine bottle. Booking is now a form where guests choose party size, date and time. It is sent to the restaurant's email automatically, always in the same format, so bookings stand out in the inbox. The restaurant does not need to pay for a separate booking service.</p>
+            <figure class="figure figure--booking">
+              <img src="../images/alkov/booking-form.png" width="995" height="1031" alt="The new booking form on the Bar Alkov website, step 1 of 3: party size and date" data-i18n-attr="alt:alkov.bookingAlt" loading="lazy" decoding="async">
+              <figcaption data-i18n="alkov.bookingCaption">The new booking form in three steps: party size and date, time, details.</figcaption>
+            </figure>
           </li>
           <li class="step" data-reveal>
             <div class="step__head">
