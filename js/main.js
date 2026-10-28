@@ -752,9 +752,10 @@
     const small = viewport <= 800;
     const padding = small ? 20 : 24;
     const width = Math.min(1024, viewport - padding * 2);
-    const height = small ? width * 0.75 : Math.min(width * 9 / 16, 544);
-    // Bilden ligger direkt under "← All projects"-länken (35 px hög) med 20 px luft
-    const top = clamp(104, viewport * 0.12, 136) + 35 + 20;
+    // Samma regler som .project__media: 16:9 men inte högre än ca 54 % av skärmen (4:3 på smala skärmar)
+    const height = small ? width * 0.75 : Math.max(260, Math.min(width * 9 / 16, 544, window.innerHeight * 0.54));
+    // Bilden ligger under "← All projects"-länken (35 px hög) med 16 px luft, som i sin tur ligger under baren
+    const top = (viewport <= 520 ? 78 : 90) + 35 + 16;
     return { left: (viewport - width) / 2, top: top, width: width, height: height };
   }
 

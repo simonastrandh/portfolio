@@ -1874,7 +1874,7 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
 .project__hero {
   position: relative;
   isolation: isolate;
-  padding-top: clamp(104px, 12vw, 136px);
+  padding-top: 90px; /* strax under navigationsbaren (som slutar 74 px från toppen) */
 }
 
 
@@ -1882,7 +1882,7 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   padding: 8px 14px 8px 8px;
   border-radius: 12px;
   font-size: 15px;
@@ -1923,7 +1923,8 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
   display: grid;
   place-items: center;
   aspect-ratio: 16 / 9;
-  max-height: 34rem;
+  /* Inte högre än ca hälften av skärmen, så att titeln och datumet under syns utan att scrolla */
+  max-height: max(260px, min(34rem, 54vh));
   width: 100%;
   overflow: hidden;
   border-radius: 28px;
@@ -2065,6 +2066,10 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
 }
 
 .project.is-ready [data-reveal].is-in { opacity: 1; transform: none; }
+
+@media (max-width: 520px) {
+  .project__hero { padding-top: 78px; } /* baren är lägre på smala skärmar */
+}
 
 @media (max-width: 800px) {
   .project { padding: 0 20px; }
