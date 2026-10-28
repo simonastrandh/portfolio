@@ -123,7 +123,7 @@
     "alkov.understand1": "Jag har varit med från start och hjälpte ägarna att måla om och renovera baren. Bar Alkov drivs av två 22-åriga vänner som startar sin första restaurang. De har jobbat på restaurang och på en vingård hela sina yrkesliv, och de tycker helt enkelt att olika viner är roligt.",
     "alkov.understand2": "Det som får stället att sticka ut är servicen. De ser verkligen varenda gäst, och många av gästerna har blivit stammisar. Efter ett tag har stället, tillsammans med musiken i lokalen, fått en tydlig vibe.",
     "alkov.understand3": "Jag utgick från en identitet som redan fanns. En grafisk designer hade gjort loggan, färgerna och de handmålade illustrationerna åt ägarna, så mitt jobb var att göra den världen till en hemsida.",
-    "alkov.photo1": "Gäster som pratar och dricker på Bar Alkov",
+    "alkov.photo1": "Gäster som äter tillsammans vid ett bord på Bar Alkov",
     "alkov.photo2": "En tallrik havskräfta på en stålbänk",
     "alkov.photo3": "En kock som anrättar små rätter i köket",
     "alkov.photoCaption": "Ögonblick inifrån Bar Alkov.",
