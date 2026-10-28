@@ -1943,14 +1943,15 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
   filter: drop-shadow(0 24px 22px rgba(15, 23, 42, 0.24)) drop-shadow(0 4px 6px rgba(15, 23, 42, 0.16));
 }
 .project__mockup { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
-/* Skärmytan i laptopbilden (px i 1216 x 735); videon ligger ovanpå den svarta skärmen och är beskuren utan webbläsarlist */
+/* Skärmytan i laptopbilden (112,4 till 1104,657 av 1216 x 735). Videon har samma proportioner, så den fyller ytan */
 .project__screen {
   position: absolute;
-  left: 9.2%;
-  top: 0.9%;
-  width: 81.6%;
-  height: 88.4%;
-  object-fit: contain;
+  left: 9.21%;
+  top: 0.54%;
+  width: 81.58%;
+  height: 88.84%;
+  object-fit: cover;
+  border-radius: 0.9% 0.9% 0 0 / 1.4% 1.4% 0 0;
   background: #18181b;
 }
 
