@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="tyt.pagetitle">Track Your Trip – Simon Strandh</title>
+  <meta name="description" content="Track Your Trip: an app concept that shows how many stops are left on your bus or tram. A project by Simon Strandh, UX / UI Designer in Gothenburg, Sweden." data-i18n-attr="content:tyt.metadesc">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    // Har baren redan visats i den här besökssessionen ska den ligga kvar på nästa sida, inte falla in igen
+    try { if (sessionStorage.getItem("navShown") === "1") document.documentElement.classList.add("nav-persist"); } catch (e) {}
+  </script>
+  <script>
+    // Kommer man från ett projektkort (som zoomat upp till helskärm) ska sidan börja täckt av samma bild
+    (function () {
+      try {
+        var raw = sessionStorage.getItem("projectZoom");
+        if (!raw) return;
+        sessionStorage.removeItem("projectZoom"); // gäller bara en gång, så att omladdning och bakåt inte spelar upp det igen
+        var data = JSON.parse(raw);
+        if (!data || Date.now() - data.t > 8000) return;
+        window.__projectZoom = data;
+        document.documentElement.classList.add("is-arriving");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body id="top" class="page-project">
+  <script>
+    if (window.__projectZoom) {
+      var cover = document.createElement("div");
+      cover.className = "zoom zoom--arriving";
+      var rect = window.__projectZoom.rect;
+      if (rect) {
+        // Börjar exakt där övergången från startsidan slutade
+        cover.style.cssText =
+          "left:" + rect.left + "px;top:" + rect.top + "px;width:" + rect.width + "px;height:" + rect.height +
+          "px;border-radius:28px;box-shadow:0 2px 4px rgba(15,23,42,.06),0 20px 50px rgba(15,23,42,.1);";
+      }
+      cover.setAttribute("aria-hidden", "true");
+      var coverImage = document.createElement("img");
+      coverImage.src = window.__projectZoom.src;
+      coverImage.alt = "";
+      cover.appendChild(coverImage);
+      document.body.appendChild(cover);
+    }
+  </script>
+  <!-- Navigationsbar: samma som på startsidan, men länkarna går tillbaka dit -->
+  <nav class="nav" aria-label="Main" data-state="hidden" data-i18n-attr="aria-label:nav.label">
+    <div class="nav__bar">
+      <a class="nav__home" href="../index.html" aria-label="Home" data-i18n-attr="aria-label:nav.homepage">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 3 10.6V20a1.2 1.2 0 0 0 1.2 1.2H9.5v-6.4h5v6.4h5.3A1.2 1.2 0 0 0 21 20v-9.4Z"/></svg>
+      </a>
+      <div class="nav__expand">
+        <div class="nav__links">
+          <span class="nav__divider" aria-hidden="true"></span>
+          <ul>
+            <li><a href="../index.html#projects" aria-current="location" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="../index.html#about" data-i18n="nav.about">About</a></li>
+            <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+          <span class="nav__divider nav__divider--lang" aria-hidden="true"></span>
+          <button class="nav__lang" type="button" id="lang-toggle" aria-label="EN, switch language to Swedish">
+            <span id="lang-label" aria-hidden="true">EN</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.8 4 6 4 9.5s-1.4 6.7-4 9.5c-2.6-2.8-4-6-4-9.5s1.4-6.7 4-9.5z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="project">
+    <!-- ===== Toppen ===== -->
+    <header class="project__hero">
+      <a class="project__back" href="../index.html#projects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <span data-i18n="project.back">All projects</span>
+      </a>
+
+      <!-- Samma bild och bakgrund som på kortet. Kommer man från kortet ligger en kopia redan här och justeras på plats (js/main.js). -->
+      <div class="project__media">
+        <div class="card__tags"><span class="card__tag" data-i18n="tag.app">App</span><span class="card__tag" data-i18n="tag.concept">Concept</span></div>
+        <img class="project__mockup project__mockup--free" src="../images/trackyourtrip_mockup.png" width="1053" height="1400" alt="Two phones showing the Track Your Trip notification on the lock screen, with the bus line, next stop and progress bar" data-i18n-attr="alt:card2.alt">
+      </div>
+
+      <h1 class="project__title" data-reveal>Track Your Trip</h1>
+      <div class="project__meta">
+        <p class="project__date" data-reveal data-i18n="card2.date">Apr 2026</p>
+      </div>
+    </header>
+
+    <!-- ===== Faktarad ===== -->
+    <section class="project__facts" aria-label="Project facts" data-i18n-attr="aria-label:project.factsLabel">
+      <dl class="facts">
+        <div class="fact" data-reveal><dt data-i18n="fact.role">Role</dt><dd class="hint" data-i18n="hint.role">Add your role</dd></div>
+        <div class="fact" data-reveal><dt data-i18n="fact.time">Timeframe</dt><dd data-i18n="card2.date">Apr 2026</dd></div>
+        <div class="fact" data-reveal><dt data-i18n="fact.tools">Tools</dt><dd class="hint" data-i18n="hint.tools">Add the tools you used</dd></div>
+        <div class="fact" data-reveal><dt data-i18n="fact.team">Team</dt><dd class="hint" data-i18n="hint.team">Solo or group?</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== Utmaningen ===== -->
+    <section class="case" aria-labelledby="case-challenge">
+      <h2 class="case__heading" id="case-challenge" data-reveal data-i18n="case.challenge">The challenge</h2>
+      <div class="case__body">
+        <p class="case__lead" data-reveal data-i18n="card2.text">How many stops are left until you get off your bus or tram? What do you do if you can't see the vehicle's destination display, or if it isn't working?</p>
+        <p class="case__text hint" data-reveal data-i18n="tyt.hint.challenge">Write 2–3 sentences about the background: who is the app for, and what was the problem you wanted to solve?</p>
+      </div>
+    </section>
+
+    <!-- ===== Processen ===== -->
+    <section class="case" aria-labelledby="case-process">
+      <h2 class="case__heading" id="case-process" data-reveal data-i18n="case.process">The process</h2>
+      <div class="case__body">
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">1</span>
+              <h3 data-i18n="step1.title">Understand</h3>
+            </div>
+            <p class="hint" data-i18n="tyt.step1.hint">What did you find out about the travellers and their journeys? Interviews, observations, references?</p>
+            <figure class="figure figure--empty"><span data-i18n="figure.add">Add image</span></figure>
+          </li>
+          <li class="step" data-reveal>
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">2</span>
+              <h3 data-i18n="step2.title">Explore</h3>
+            </div>
+            <p class="hint" data-i18n="step2.hint">Sketches, wireframes and ideas. What did you try, and what did you throw away?</p>
+            <figure class="figure figure--empty"><span data-i18n="figure.add">Add image</span></figure>
+          </li>
+          <li class="step" data-reveal>
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">3</span>
+              <h3 data-i18n="step3.title">Design</h3>
+            </div>
+            <p class="hint" data-i18n="step3.hint">The key decisions: colours, type, images, structure. Why does it look and feel the way it does?</p>
+            <figure class="figure figure--empty"><span data-i18n="figure.add">Add image</span></figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Resultatet ===== -->
+    <section class="case" aria-labelledby="case-result">
+      <h2 class="case__heading" id="case-result" data-reveal data-i18n="case.result">The result</h2>
+      <div class="case__body">
+        <p class="case__text hint" data-reveal data-i18n="tyt.hint.result">Show the finished design. What does it do for the traveller?</p>
+        <figure class="figure figure--empty figure--wide" data-reveal><span data-i18n="figure.add">Add image</span></figure>
+      </div>
+    </section>
+
+    <!-- ===== Lärdomar ===== -->
+    <section class="case" aria-labelledby="case-learned">
+      <h2 class="case__heading" id="case-learned" data-reveal data-i18n="case.learned">What I learned</h2>
+      <div class="case__body">
+        <p class="case__text hint" data-reveal data-i18n="hint.learned">A few honest sentences in your own words: what worked, what you would do differently, and what you take with you.</p>
+      </div>
+    </section>
+
+    <!-- ===== Vidare ===== -->
+    <section class="project__next" aria-labelledby="next-title">
+      <div class="project__next-inner" data-reveal>
+        <h2 id="next-title" data-i18n="next.title">Want to see more?</h2>
+        <div class="project__next-buttons">
+          <a class="button button--primary" href="../index.html#projects" data-i18n="next.projects">More projects</a>
+          <a class="button button--secondary" href="../index.html#contact" data-i18n="talk">Let's talk</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer--page">
+    <p data-i18n="footer">© 2026 Simon Strandh · UX / UI designer in Gothenburg, Sweden</p>
+  </footer>
+
+  <p class="sr-only" role="status" data-lang-status></p>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
