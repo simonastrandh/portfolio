@@ -13,6 +13,13 @@
   --color-panel-text: #334155;
   --font-main: "Plus Jakarta Sans", system-ui, sans-serif;
 
+  /* Sidomarginalen som alla sidor och sektioner delar, så att innehållet alltid börjar och slutar på samma ställe.
+     --gutter är minsta marginalen (7,3 % av bredden, 20 till 112 px, som i designen). På stora skärmar får innehållet
+     högst --page-max i bredd och centreras, och då växer marginalen i stället. Använd --pad-x som padding i sidled. */
+  --gutter: clamp(20px, 7.3vw, 112px);
+  --page-max: 1312px;
+  --pad-x: max(var(--gutter), calc((100vw - var(--page-max)) / 2));
+
   /* ID-kortet: måtten utgår från bildens ursprungliga storlek (262 x 368 px) gånger --scale */
   --scale: 1.3;
   --strap-length: 230px;  /* från skärmens överkant till metallhylsan */
@@ -50,7 +57,7 @@ body {
     calc(var(--strap-length) + var(--card-top) + var(--card-height) - var(--card-overlap)),
     calc(100svh - var(--peek))
   );
-  padding: clamp(64px, 12vw, 184px) 7.3vw 64px;
+  padding: clamp(64px, 12vw, 184px) var(--pad-x) 64px;
   overflow-x: clip;
 }
 
@@ -250,7 +257,7 @@ body {
     min-height: 0;
     display: flex;
     flex-direction: column;
-    padding: 0 24px 48px;
+    padding: 0 var(--pad-x) 48px;
   }
 
   .badge {
@@ -292,7 +299,7 @@ body {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  padding: 0 7.3cqw 8px;
+  padding: 0 var(--pad-x) 8px;
 }
 
 .rail__eyebrow {
@@ -671,7 +678,6 @@ body {
 }
 
 @media (max-width: 800px) {
-  .rail__header { padding: 0 24px 8px; }
   .rail__counter { display: none; }
 }
 
@@ -878,7 +884,7 @@ body {
 .contact {
   position: relative;
   isolation: isolate;
-  padding: clamp(72px, 10vw, 152px) 24px 0;
+  padding: clamp(72px, 10vw, 152px) var(--pad-x) 0;
   background: var(--color-bg);
   overflow-x: clip;
   text-align: center;
@@ -1149,7 +1155,6 @@ body {
 }
 
 @media (max-width: 800px) {
-  .contact { padding-right: 20px; padding-left: 20px; }
   .contact__buttons .button { font-size: 18px; }
 }
 
@@ -1481,7 +1486,7 @@ html.modal-open { overflow: hidden; }
 .about {
   --color-about: #f5faf7;
   position: relative;
-  padding: clamp(72px, 10vw, 152px) 24px;
+  padding: clamp(72px, 10vw, 152px) var(--pad-x);
   background: var(--color-about);
 }
 
@@ -1489,8 +1494,6 @@ html.modal-open { overflow: hidden; }
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(40px, 6vw, 96px);
-  max-width: 72rem;
-  margin: 0 auto;
 }
 
 .about__media {
@@ -1766,9 +1769,8 @@ html.modal-open { overflow: hidden; }
 .about.is-ready .now__item[data-reveal] { transition-delay: calc(var(--i, 0) * 0.1s); }
 
 @media (max-width: 900px) {
-  .about { padding-right: 20px; padding-left: 20px; }
   .about__inner { grid-template-columns: 1fr; }
-  .about__media { position: static; max-width: 22rem; margin: 0 auto; }
+  .about__media { position: static; max-width: 22rem; margin: 0; } /* vänsterställd, som resten av innehållet */
   .portrait__tag { right: -8px; }
   .about__quote { margin-top: 32px; }
 }
@@ -1840,7 +1842,7 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
   --glow: 0.1; /* styrka på det gröna skenet överst (kan sänkas eller höjas) */
   position: relative;
   isolation: isolate;
-  padding: 0 24px;
+  padding: 0 var(--pad-x);
 }
 
 /* Skenet ligger över hela sidans bredd och tonar ut helt före kanterna, så det aldrig syns en skarp kant.
@@ -1862,11 +1864,8 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
   pointer-events: none;
 }
 
-.project__hero,
-.project__facts,
-.case,
 .project__next-inner {
-  max-width: 64rem;
+  max-width: 64rem; /* texten i avslutningen är centrerad och ska inte bli för bred */
   margin-right: auto;
   margin-left: auto;
 }
@@ -2035,8 +2034,8 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
 
 /* Avslutning */
 .project__next {
-  margin: clamp(80px, 10vw, 144px) -24px 0;
-  padding: clamp(56px, 7vw, 96px) 24px;
+  margin: clamp(80px, 10vw, 144px) calc(var(--pad-x) * -1) 0;
+  padding: clamp(56px, 7vw, 96px) var(--pad-x);
   background: var(--color-about);
   text-align: center;
 }
@@ -2072,8 +2071,6 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
 }
 
 @media (max-width: 800px) {
-  .project { padding: 0 20px; }
-  .project__next { margin-right: -20px; margin-left: -20px; padding-right: 20px; padding-left: 20px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case { grid-template-columns: 1fr; }
   .case__heading { position: static; }

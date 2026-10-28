@@ -750,13 +750,15 @@
 
     const clamp = function (min, value, max) { return Math.min(max, Math.max(min, value)); };
     const small = viewport <= 800;
-    const padding = small ? 20 : 24;
-    const width = Math.min(1024, viewport - padding * 2);
+    // Samma sidomarginal som CSS: --pad-x = max(clamp(20px, 7,3vw, 112px), (100vw - 1312px) / 2)
+    const padding = Math.max(clamp(20, window.innerWidth * 0.073, 112), (window.innerWidth - 1312) / 2);
+    const width = viewport - padding * 2;
     // Samma regler som .project__media: 16:9 men inte högre än ca 54 % av skärmen (4:3 på smala skärmar)
-    const height = small ? width * 0.75 : Math.max(260, Math.min(width * 9 / 16, 544, window.innerHeight * 0.54));
+    const cap = Math.max(260, Math.min(544, window.innerHeight * 0.54));
+      const height = Math.min(small ? width * 0.75 : width * 9 / 16, cap);
     // Bilden ligger under "← All projects"-länken (35 px hög) med 16 px luft, som i sin tur ligger under baren
     const top = (viewport <= 520 ? 78 : 90) + 35 + 16;
-    return { left: (viewport - width) / 2, top: top, width: width, height: height };
+    return { left: padding, top: top, width: width, height: height };
   }
 
   function zoomIntoProject(card, url) {
