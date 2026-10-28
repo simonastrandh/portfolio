@@ -1502,3 +1502,24 @@
     setTimeout(observeHero, 3000); // reserv
   }
 })();
+
+// Videor som spelas först när de syns och stoppas när de försvinner. Vid "minskad rörelse" spelas de inte automatiskt.
+(function () {
+  const videos = document.querySelectorAll("video[data-lazy-play]");
+  if (!videos.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    videos.forEach(function (video) { video.controls = true; video.preload = "metadata"; });
+    return;
+  }
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        const playing = entry.target.play();
+        if (playing && playing.catch) playing.catch(function () {});
+      } else {
+        entry.target.pause();
+      }
+    });
+  }, { threshold: 0.35 });
+  videos.forEach(function (video) { observer.observe(video); });
+})();

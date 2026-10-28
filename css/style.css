@@ -2069,6 +2069,9 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
 .figure img { display: block; width: 100%; height: auto; border-radius: 20px; }
 .figure figcaption { margin-top: 10px; font-size: 14px; color: #64748b; }
 
+/* Inspelning av sajten under Resultat */
+.figure--video video { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 908; border-radius: 20px; background: #1d1c1e; box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06), 0 20px 50px rgba(15, 23, 42, 0.12); }
+
 /* Punktlista i processtegen */
 .step__list { list-style: disc; margin: 10px 0 0; padding-left: 1.25em; display: grid; gap: 6px; font-size: 17px; line-height: 1.6; color: #475569; }
 .step__list li::marker { color: var(--color-accent); }
@@ -2207,3 +2210,5 @@ html.nav-persist .nav__expand { width: auto; }
 html.nav-persist .nav__divider,
 html.nav-persist .nav__links li,
 html.nav-persist .nav__lang { opacity: 1; transform: none; }
+
+.case__text + .case__text { margin-top: 14px; }
