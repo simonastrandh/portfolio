@@ -730,6 +730,79 @@
     suppressClick = true;
     setTimeout(function () { suppressClick = false; }, 0);
   }
+  // Kortet i fokus öppnas med en zoom: en kopia av kortets bild och bakgrund växer tills den täcker hela skärmen,
+  // och först då byts sida. Projektsidan börjar täckt av samma bild och låter den krympa på plats (se längre ner).
+  let zooming = false;
+  const ZOOM_MS = 750;
+
+  function zoomIntoProject(card, url) {
+    const media = card.querySelector(".card__media");
+    const image = card.querySelector(".card__mockup");
+    if (!media || !image || !media.animate) {
+      window.location.href = url;
+      return;
+    }
+    zooming = true;
+
+    const r = media.getBoundingClientRect();
+    const zoom = document.createElement("div");
+    zoom.className = "zoom";
+    zoom.setAttribute("aria-hidden", "true");
+    zoom.style.cssText =
+      "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;border-radius:16px 16px 0 0;";
+
+    const zoomImage = document.createElement("img");
+    zoomImage.src = image.currentSrc || image.src;
+    zoomImage.alt = "";
+    zoom.appendChild(zoomImage);
+
+    // Hovrar man kortet är bilden lite förstorad. Kopian börjar på samma storlek så att inget hoppar.
+    const hoverTransform = getComputedStyle(image).transform;
+    if (hoverTransform && hoverTransform !== "none") {
+      zoomImage.animate([{ transform: hoverTransform }, { transform: "none" }], { duration: 350, easing: "ease-out", fill: "forwards" });
+    }
+
+    // Taggarna på bilden följer med in och tonas bort tidigt
+    const tags = card.querySelector(".card__tags");
+    if (tags) {
+      const clone = tags.cloneNode(true);
+      clone.className = "zoom__tags";
+      zoom.appendChild(clone);
+      clone.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "forwards" });
+    }
+
+    document.body.appendChild(zoom);
+
+    const viewportWidth = document.documentElement.clientWidth;
+    const animation = zoom.animate(
+      [
+        { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", borderRadius: "16px 16px 0 0" },
+        { left: "0px", top: "0px", width: viewportWidth + "px", height: window.innerHeight + "px", borderRadius: "0px" },
+      ],
+      { duration: ZOOM_MS, easing: "cubic-bezier(0.7, 0, 0.2, 1)", fill: "forwards" }
+    );
+
+    let gone = false;
+    function go() {
+      if (gone) return;
+      gone = true;
+      try {
+        sessionStorage.setItem("projectZoom", JSON.stringify({ src: zoomImage.src, t: Date.now() }));
+      } catch (e) {}
+      window.location.href = url;
+    }
+    animation.finished.then(go, go);
+    setTimeout(go, ZOOM_MS + 800); // reserv om animationen av någon anledning aldrig blir klar
+  }
+
+  // Kommer man tillbaka (bakåt-knappen) ska ingen helskärmsbild ligga kvar
+  window.addEventListener("pageshow", function () {
+    zooming = false;
+    document.querySelectorAll(".zoom").forEach(function (zoom) {
+      zoom.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: "forwards" }).finished.then(function () { zoom.remove(); });
+    });
+  });
+
   // Ett klick på ett kort som inte är i fokus flyttar fokus dit i stället för att öppna kortet
   scroller.addEventListener("click", function (e) {
     const link = e.target.closest && e.target.closest(".card__link");
@@ -742,6 +815,16 @@
       e.preventDefault();
       e.stopPropagation();
       goTo(cards.indexOf(card));
+    } else if (card && link && !suppressClick && link.getAttribute("href") !== "#") {
+      // Kortet i fokus öppnas. Nya flikar och liknande (Ctrl/Cmd-klick) får fungera som vanligt.
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (zooming) {
+        e.preventDefault();
+        return;
+      }
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      e.preventDefault();
+      zoomIntoProject(card, link.href);
     }
   }, true);
 
@@ -1263,6 +1346,51 @@
   }, { passive: true });
 })();
 
+// Projektsidor: kommer man från ett kort börjar sidan täckt av kortets bild (html.is-arriving, se sidans <head>),
+// som här krymper mjukt ner till sin plats i toppen. Texten i toppen tonas in när den börjar krympa.
+(function () {
+  const cover = document.querySelector(".zoom--arriving");
+  const media = document.querySelector(".project__media");
+  const root = document.documentElement;
+  if (!cover) return;
+  if (!media || !cover.animate) {
+    root.classList.remove("is-arriving");
+    cover.remove();
+    return;
+  }
+
+  let done = false;
+  function finish() {
+    if (done) return;
+    done = true;
+    root.classList.remove("is-arriving");
+    cover.remove();
+  }
+
+  function start() {
+    // Platsen mäts först när typsnitt och layout har satt sig
+    const r = media.getBoundingClientRect();
+    const hidden = "0 0 0 0 rgba(15, 23, 42, 0), 0 0 0 0 rgba(15, 23, 42, 0)";
+    const shadow = "0 2px 4px 0 rgba(15, 23, 42, 0.06), 0 20px 50px 0 rgba(15, 23, 42, 0.1)";
+    document.dispatchEvent(new Event("project:arrive"));
+    const animation = cover.animate(
+      [
+        { left: "0px", top: "0px", width: document.documentElement.clientWidth + "px", height: window.innerHeight + "px", borderRadius: "0px", boxShadow: hidden },
+        { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", borderRadius: "28px", boxShadow: shadow },
+      ],
+      { duration: 900, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+    );
+    // Den riktiga bilden tar över precis när kopian är framme, så att ingenting blinkar
+    animation.finished.then(finish, finish);
+  }
+
+  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  fontsReady.then(function () {
+    requestAnimationFrame(function () { setTimeout(start, 150); });
+  });
+  setTimeout(finish, 5000); // reserv
+})();
+
 // Projektsidor: tonar fram innehållet när man scrollar dit
 (function () {
   const project = document.querySelector(".project");
@@ -1278,5 +1406,22 @@
       }
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-  project.querySelectorAll("[data-reveal]").forEach(function (item) { observer.observe(item); });
+
+  const arriving = document.documentElement.classList.contains("is-arriving");
+  const heroItems = project.querySelectorAll(".project__hero [data-reveal]");
+  project.querySelectorAll("[data-reveal]").forEach(function (item) {
+    // Toppen väntar på att bilden ska börja krympa när man kommer från ett kort
+    if (arriving && item.closest(".project__hero")) return;
+    observer.observe(item);
+  });
+  if (arriving) {
+    let started = false;
+    const observeHero = function () {
+      if (started) return;
+      started = true;
+      heroItems.forEach(function (item) { observer.observe(item); });
+    };
+    document.addEventListener("project:arrive", observeHero, { once: true });
+    setTimeout(observeHero, 3000); // reserv
+  }
 })();

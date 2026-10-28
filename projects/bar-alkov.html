@@ -9,8 +9,34 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <script>
+    // Kommer man från ett projektkort (som zoomat upp till helskärm) ska sidan börja täckt av samma bild
+    (function () {
+      try {
+        var raw = sessionStorage.getItem("projectZoom");
+        if (!raw) return;
+        sessionStorage.removeItem("projectZoom"); // gäller bara en gång, så att omladdning och bakåt inte spelar upp det igen
+        var data = JSON.parse(raw);
+        if (!data || Date.now() - data.t > 8000) return;
+        window.__projectZoom = data;
+        document.documentElement.classList.add("is-arriving");
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body id="top" class="page-project">
+  <script>
+    if (window.__projectZoom) {
+      var cover = document.createElement("div");
+      cover.className = "zoom zoom--arriving";
+      cover.setAttribute("aria-hidden", "true");
+      var coverImage = document.createElement("img");
+      coverImage.src = window.__projectZoom.src;
+      coverImage.alt = "";
+      cover.appendChild(coverImage);
+      document.body.appendChild(cover);
+    }
+  </script>
   <!-- Navigationsbar: samma som på startsidan, men länkarna går tillbaka dit -->
   <nav class="nav" aria-label="Main" data-state="hidden" data-i18n-attr="aria-label:nav.label">
     <div class="nav__bar">
@@ -49,8 +75,8 @@
       <h1 class="project__title" data-reveal>Bar Alkov</h1>
       <p class="project__date" data-reveal data-i18n="card1.date">May 2026</p>
 
-      <!-- Samma bild och bakgrund som på kortet. view-transition-name gör att den glider upp från kortet. -->
-      <div class="project__media" style="view-transition-name: project-alkov">
+      <!-- Samma bild och bakgrund som på kortet. Kommer man från kortet krymper den hit från en helskärmsbild (se js/main.js). -->
+      <div class="project__media">
         <img class="project__mockup" src="../images/alkoven_mockup.png" width="1216" height="735" alt="The Bar Alkov website shown on a laptop screen" data-i18n-attr="alt:card1.alt">
       </div>
     </header>
