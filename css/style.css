@@ -2069,6 +2069,11 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
 .figure img { display: block; width: 100%; height: auto; border-radius: 20px; }
 .figure figcaption { margin-top: 10px; font-size: 14px; color: #64748b; }
 
+/* Bilder inifrån restaurangen: tre stående bilder bredvid varandra, även på mobil */
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.photos img { aspect-ratio: 2 / 3; object-fit: cover; border-radius: 16px; }
+.photos figcaption { grid-column: 1 / -1; margin-top: 2px; }
+
 /* Alkovs identitet: logga, färger och illustrationer från deras grafiska designer */
 .brand {
   display: grid;
