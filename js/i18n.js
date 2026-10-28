@@ -165,7 +165,7 @@
     "tyt.modesCaption": "Konceptets färger i ljust och mörkt läge.",
     "tyt.bg": "Bakgrund",
     "tyt.text": "Text",
-    "tyt.secondary": "Sekundär",
+    "tyt.secondary": "Sekundär text",
     "tyt.lines": "Linjer",
     "tyt.understand3": "Att se var bussen är live är redan en funktion i appen. Backenden finns alltså redan, vilket gör det enkelt att lägga till funktionen.",
     "tyt.understand4": "Jag följde Västtrafiks befintliga designspråk och färger, så att konceptet känns som en naturlig del av appen. Det här är färgerna jag använde:",
