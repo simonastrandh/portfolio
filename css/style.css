@@ -1946,12 +1946,12 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
 /* Skärmytan i laptopbilden (112,4 till 1104,657 av 1216 x 735). Videon har samma proportioner, så den fyller ytan */
 .project__screen {
   position: absolute;
-  left: 9.21%;
-  top: 0.54%;
-  width: 81.58%;
-  height: 88.84%;
+  left: 9.3%;
+  top: 0.7%;
+  width: 81.4%;
+  height: 88.6%;
   object-fit: cover;
-  border-radius: 0.9% 0.9% 0 0 / 1.4% 1.4% 0 0;
+  border-radius: 2.7% 2.7% 0 0 / 4.2% 4.2% 0 0; /* skärmens övre hörn är rundade (ca 28 px i bilden) */
   background: #18181b;
 }
 
