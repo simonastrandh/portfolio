@@ -1830,7 +1830,7 @@ html.modal-open { overflow: hidden; }
 }
 
 /* Projektsidans bakgrund (se reference/project.png) */
-.page-project { background: #eef2f9; }
+.page-project { background: #fff; } /* bara toppen (hero) är blågrå, resten är vitt */
 .page-project .project__next { background: #fff; }
 .page-project .footer--page { background: #fff; }
 html.is-arriving .project__media { visibility: hidden; }
@@ -1841,27 +1841,7 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
 .project {
   --glow: 0.1; /* styrka på det gröna skenet överst (kan sänkas eller höjas) */
   position: relative;
-  isolation: isolate;
   padding: 0 var(--pad-x);
-}
-
-/* Skenet ligger över hela sidans bredd och tonar ut helt före kanterna, så det aldrig syns en skarp kant.
-   Ellipsen börjar i övre kanten (där sidan slutar av sig själv) och når noll vid rutans nederkant. */
-.project::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 640px;
-  z-index: -1;
-  background: radial-gradient(
-    ellipse 70% 100% at 25% 0%,
-    rgba(5, 150, 105, var(--glow)),
-    rgba(5, 150, 105, calc(var(--glow) * 0.4)) 45%,
-    transparent 100%
-  );
-  pointer-events: none;
 }
 
 .project__next-inner {
@@ -1874,6 +1854,28 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
   position: relative;
   isolation: isolate;
   padding-top: 90px; /* strax under navigationsbaren (som slutar 74 px från toppen) */
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+/* Den blågrå ytan överst: går ut till skärmens kanter och slutar efter titeln.
+   Det gröna skenet ligger i samma yta och tonar ut helt före kanterna, så det aldrig syns en skarp kant. */
+.project__hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: calc(var(--pad-x) * -1);
+  bottom: 0;
+  left: calc(var(--pad-x) * -1);
+  background:
+    radial-gradient(
+      ellipse 70% 100% at 25% 0%,
+      rgba(5, 150, 105, var(--glow)),
+      rgba(5, 150, 105, calc(var(--glow) * 0.4)) 45%,
+      transparent 100%
+    ),
+    #eef2f9;
+  pointer-events: none;
 }
 
 
