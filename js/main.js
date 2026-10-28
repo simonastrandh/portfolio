@@ -730,10 +730,38 @@
     suppressClick = true;
     setTimeout(function () { suppressClick = false; }, 0);
   }
-  // Kortet i fokus öppnas med en zoom: en kopia av kortets bild och bakgrund växer tills den täcker hela skärmen,
-  // och först då byts sida. Projektsidan börjar täckt av samma bild och låter den krympa på plats (se längre ner).
+  // Kortet i fokus öppnas så här (som i reference/project_animate.png): resten av sidan bleknar mot projektsidans
+  // bakgrundsfärg (navigationsbaren ligger kvar skarp), och kortets bild lyfter ut ur karusellen och glider till den
+  // plats den har överst på projektsidan. Först då byts sida, och projektsidan börjar med bilden på plats.
   let zooming = false;
-  const ZOOM_MS = 750;
+  const ZOOM_MS = 850;
+  const HERO_RADIUS = "28px";
+  const HERO_SHADOW = "0 2px 4px 0 rgba(15, 23, 42, 0.06), 0 20px 50px 0 rgba(15, 23, 42, 0.1)";
+  const NO_SHADOW = "0 0 0 0 rgba(15, 23, 42, 0), 0 0 0 0 rgba(15, 23, 42, 0)";
+
+  // Var bilden hamnar på projektsidan. Har projektsidan visats förut är platsen sparad och exakt. Annars räknas den ut
+  // med samma mått som i CSS (.project__hero och .project__media), och projektsidan justerar de sista pixlarna själv.
+  function projectHeroRect(url) {
+    const viewport = document.documentElement.clientWidth;
+    try {
+      const saved = JSON.parse(localStorage.getItem("heroRect:" + new URL(url, location.href).pathname + ":" + viewport));
+      if (saved && saved.width > 0) return saved;
+    } catch (e) {}
+
+    const clamp = function (min, value, max) { return Math.min(max, Math.max(min, value)); };
+    const small = viewport <= 800;
+    const padding = small ? 20 : 24;
+    const width = Math.min(1024, viewport - padding * 2);
+    const height = small ? width * 0.75 : Math.min(width * 9 / 16, 544);
+    const top =
+      clamp(104, viewport * 0.12, 136) + // överkant
+      60 +                               // tillbaka-länken
+      26 +                               // taggarna
+      14 + Math.round(clamp(44, viewport * 0.07, 88) * 1.05) + // rubriken
+      10 + 22 +                          // datumet
+      clamp(28, viewport * 0.04, 48);    // luften över bilden
+    return { left: (viewport - width) / 2, top: top, width: width, height: height };
+  }
 
   function zoomIntoProject(card, url) {
     const media = card.querySelector(".card__media");
@@ -745,6 +773,16 @@
     zooming = true;
 
     const r = media.getBoundingClientRect();
+    const target = projectHeroRect(url);
+
+    // Skärmen bleknar mot projektsidans bakgrund. Baren ligger över (z-index 300) och blir kvar.
+    const scrim = document.createElement("div");
+    scrim.className = "leave-scrim";
+    scrim.setAttribute("aria-hidden", "true");
+    document.body.appendChild(scrim);
+    scrim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ZOOM_MS, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" });
+
+    // Kopian av bilden, som lyfter ut över det blekta
     const zoom = document.createElement("div");
     zoom.className = "zoom";
     zoom.setAttribute("aria-hidden", "true");
@@ -772,14 +810,14 @@
     }
 
     document.body.appendChild(zoom);
+    media.style.visibility = "hidden"; // originalet lämnar kortet, annars syns bilden dubbelt
 
-    const viewportWidth = document.documentElement.clientWidth;
     const animation = zoom.animate(
       [
-        { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", borderRadius: "16px 16px 0 0" },
-        { left: "0px", top: "0px", width: viewportWidth + "px", height: window.innerHeight + "px", borderRadius: "0px" },
+        { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", borderRadius: "16px 16px 0 0", boxShadow: NO_SHADOW },
+        { left: target.left + "px", top: target.top + "px", width: target.width + "px", height: target.height + "px", borderRadius: HERO_RADIUS, boxShadow: HERO_SHADOW },
       ],
-      { duration: ZOOM_MS, easing: "cubic-bezier(0.7, 0, 0.2, 1)", fill: "forwards" }
+      { duration: ZOOM_MS, easing: "cubic-bezier(0.65, 0, 0.25, 1)", fill: "forwards" }
     );
 
     let gone = false;
@@ -787,7 +825,10 @@
       if (gone) return;
       gone = true;
       try {
-        sessionStorage.setItem("projectZoom", JSON.stringify({ src: zoomImage.src, t: Date.now() }));
+        sessionStorage.setItem(
+          "projectZoom",
+          JSON.stringify({ src: zoomImage.src, t: Date.now(), rect: { left: target.left, top: target.top, width: target.width, height: target.height } })
+        );
       } catch (e) {}
       window.location.href = url;
     }
@@ -795,12 +836,13 @@
     setTimeout(go, ZOOM_MS + 800); // reserv om animationen av någon anledning aldrig blir klar
   }
 
-  // Kommer man tillbaka (bakåt-knappen) ska ingen helskärmsbild ligga kvar
+  // Kommer man tillbaka (bakåt-knappen) ska inget blekt eller flyttat ligga kvar
   window.addEventListener("pageshow", function () {
     zooming = false;
-    document.querySelectorAll(".zoom").forEach(function (zoom) {
-      zoom.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: "forwards" }).finished.then(function () { zoom.remove(); });
+    document.querySelectorAll(".zoom, .leave-scrim").forEach(function (layer) {
+      layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: "forwards" }).finished.then(function () { layer.remove(); });
     });
+    document.querySelectorAll(".card__media").forEach(function (media) { media.style.visibility = ""; });
   });
 
   // Ett klick på ett kort som inte är i fokus flyttar fokus dit i stället för att öppna kortet
@@ -1363,16 +1405,31 @@
   }, { passive: true });
 })();
 
-// Projektsidor: kommer man från ett kort börjar sidan täckt av kortets bild (html.is-arriving, se sidans <head>),
-// som här krymper mjukt ner till sin plats i toppen. Texten i toppen tonas in när den börjar krympa.
+// Projektsidor: kommer man från ett kort ligger kopian av kortets bild redan där den slutade på startsidan
+// (html.is-arriving, se sidans <head>). Här justeras den de sista pixlarna mot den riktiga platsen, och texten i
+// toppen tonas in. Platsen sparas, så att nästa övergång från startsidan blir exakt.
 (function () {
-  const cover = document.querySelector(".zoom--arriving");
   const media = document.querySelector(".project__media");
   const root = document.documentElement;
-  if (!cover) return;
-  if (!media || !cover.animate) {
+
+  function saveRect() {
+    if (!media) return;
+    const r = media.getBoundingClientRect();
+    try {
+      localStorage.setItem(
+        "heroRect:" + location.pathname + ":" + root.clientWidth,
+        JSON.stringify({ left: r.left, top: r.top, width: r.width, height: r.height })
+      );
+    } catch (e) {}
+  }
+
+  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  const cover = document.querySelector(".zoom--arriving");
+
+  if (!cover || !media || !cover.animate) {
+    if (cover) cover.remove();
     root.classList.remove("is-arriving");
-    cover.remove();
+    fontsReady.then(function () { requestAnimationFrame(saveRect); });
     return;
   }
 
@@ -1386,24 +1443,29 @@
 
   function start() {
     // Platsen mäts först när typsnitt och layout har satt sig
-    const r = media.getBoundingClientRect();
-    const hidden = "0 0 0 0 rgba(15, 23, 42, 0), 0 0 0 0 rgba(15, 23, 42, 0)";
-    const shadow = "0 2px 4px 0 rgba(15, 23, 42, 0.06), 0 20px 50px 0 rgba(15, 23, 42, 0.1)";
-    document.dispatchEvent(new Event("project:arrive"));
+    const to = media.getBoundingClientRect();
+    const from = cover.getBoundingClientRect();
+    saveRect();
+    document.dispatchEvent(new Event("project:arrive")); // texten i toppen tonas in
+
+    const off = Math.max(Math.abs(to.left - from.left), Math.abs(to.top - from.top), Math.abs(to.width - from.width), Math.abs(to.height - from.height));
+    if (off < 1.5) {
+      setTimeout(finish, 60);
+      return;
+    }
+    // Det som skiljer är bara de sista pixlarna, så det blir en mjuk liten justering
     const animation = cover.animate(
       [
-        { left: "0px", top: "0px", width: document.documentElement.clientWidth + "px", height: window.innerHeight + "px", borderRadius: "0px", boxShadow: hidden },
-        { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", borderRadius: "28px", boxShadow: shadow },
+        { left: from.left + "px", top: from.top + "px", width: from.width + "px", height: from.height + "px" },
+        { left: to.left + "px", top: to.top + "px", width: to.width + "px", height: to.height + "px" },
       ],
-      { duration: 900, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+      { duration: 450, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
     );
-    // Den riktiga bilden tar över precis när kopian är framme, så att ingenting blinkar
     animation.finished.then(finish, finish);
   }
 
-  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   fontsReady.then(function () {
-    requestAnimationFrame(function () { setTimeout(start, 150); });
+    requestAnimationFrame(function () { setTimeout(start, 80); });
   });
   setTimeout(finish, 5000); // reserv
 })();

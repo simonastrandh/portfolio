@@ -33,6 +33,13 @@
     if (window.__projectZoom) {
       var cover = document.createElement("div");
       cover.className = "zoom zoom--arriving";
+      var rect = window.__projectZoom.rect;
+      if (rect) {
+        // Börjar exakt där övergången från startsidan slutade
+        cover.style.cssText =
+          "left:" + rect.left + "px;top:" + rect.top + "px;width:" + rect.width + "px;height:" + rect.height +
+          "px;border-radius:28px;box-shadow:0 2px 4px rgba(15,23,42,.06),0 20px 50px rgba(15,23,42,.1);";
+      }
       cover.setAttribute("aria-hidden", "true");
       var coverImage = document.createElement("img");
       coverImage.src = window.__projectZoom.src;

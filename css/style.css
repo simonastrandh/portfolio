@@ -1814,8 +1814,23 @@ html.modal-open { overflow: hidden; }
 
 .zoom__tags { top: 12px; left: 12px; display: flex; gap: 6px; }
 
-/* Ankomst på projektsidan: täcker hela skärmen tills bilden hunnit krympa på plats */
+/* Ankomst på projektsidan: kopian ligger där övergången slutade (platsen sätts i sidans <body>, annars täcker den
+   hela skärmen) tills den riktiga bilden tar över */
 .zoom--arriving { inset: auto; left: 0; top: 0; width: 100%; height: 100%; }
+
+/* Det som bleknar över startsidan när ett projekt öppnas: samma färg som projektsidans bakgrund */
+.leave-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: #eef2f9;
+  opacity: 0;
+}
+
+/* Projektsidans bakgrund (se reference/project.png) */
+.page-project { background: #eef2f9; }
+.page-project .project__next { background: #fff; }
+.page-project .footer--page { background: #fff; }
 html.is-arriving .project__media { visibility: hidden; }
 html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på plats */
 
