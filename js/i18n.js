@@ -134,6 +134,7 @@
     "alkov.explore.l3": "Jag var inlåst i Framer, kunde inte exportera någon kod, och restaurangen måste fortsätta betala för att sidan ska finnas.",
     "alkov.explore.l4": "Bordsbokning skedde via mejl. Mejlen försvann bland andra mejl och följde ingen struktur.",
     "alkov.explore3": "Därför byggde jag om sidan från grunden i kod med Claude: nya färger, nya typsnitt och roligare animationer, som vinflaskan. Bordsbokningen är nu ett formulär där gästen väljer antal personer, datum och tid. Det skickas automatiskt till restaurangens mejl, alltid med samma upplägg, så att bokningarna sticker ut i inkorgen. Restaurangen slipper betala för en separat bokningstjänst.",
+    "alkov.explore4": "Att göra om sidan blev ett extra steg, eftersom jag redan hade den i Framer. Men Framer-versionen var inte förgäves: den gav mig goda insikter om var problemen fanns och vad som kunde utvecklas.",
     "alkov.bookingAlt": "Det nya bokningsformuläret på Bar Alkovs hemsida, steg 1 av 3: antal gäster och datum",
     "alkov.bookingCaption": "Det nya bokningsformuläret i tre steg: sällskap och datum, tid, uppgifter.",
     "alkov.brandLabel": "Bar Alkovs identitet",
