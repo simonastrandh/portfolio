@@ -2212,3 +2212,4 @@ html.nav-persist .nav__links li,
 html.nav-persist .nav__lang { opacity: 1; transform: none; }
 
 .case__text + .case__text { margin-top: 14px; }
+.case__list { margin-top: 16px; }
