@@ -960,6 +960,10 @@
     // Startbredden mäts före bytet, eftersom CSS direkt sätter slutbredden
     const before = expand.getBoundingClientRect().width;
     nav.dataset.state = state;
+    // Kom ihåg att baren visats, så att nästa sida kan börja med den på plats
+    if (state === "big") {
+      try { sessionStorage.setItem("navShown", "1"); } catch (e) {}
+    }
     if (state === "big") animateWidth(true, before);
     else if (before > 0) animateWidth(false, before);
   }
@@ -1002,8 +1006,21 @@
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  if (ALWAYS_VISIBLE) setTimeout(function () { goTo("big"); }, INTRO_DELAY);
-  else onScroll();
+
+  // Kommer man från en annan sida där baren redan visats ligger den kvar på plats i stället för att falla in igen
+  const persisted = ALWAYS_VISIBLE && document.documentElement.classList.contains("nav-persist");
+  if (persisted) {
+    nav.dataset.state = "big";
+    target = "big";
+    // Hjälp-klassen (som stänger av övergångarna) tas bort först när sidan hunnit målas
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { document.documentElement.classList.remove("nav-persist"); });
+    });
+  } else if (ALWAYS_VISIBLE) {
+    setTimeout(function () { goTo("big"); }, INTRO_DELAY);
+  } else {
+    onScroll();
+  }
 })();
 
 // Kontakt: tonar fram innehållet när man scrollar dit, och kopierar e-postadressen med ett klick

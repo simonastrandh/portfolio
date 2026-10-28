@@ -685,7 +685,7 @@ body {
   top: 16px;
   right: 0;
   left: 0;
-  z-index: 50;
+  z-index: 300; /* över helskärmsbilden vid övergången från ett projektkort (.zoom, 200), så att baren aldrig döljs */
   display: flex;
   justify-content: center; /* centrerar baren i flexboxen, så att den växer jämnt åt båda sidor utan procent-förflyttning */
   padding: 0 12px;
@@ -2051,3 +2051,15 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
 @media (prefers-reduced-motion: reduce) {
   .project.is-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
+
+
+/* Baren ligger kvar när man byter sida: har den redan visats startar den nya sidan med baren på plats, utan att
+   falla in igen. html.nav-persist sätts i <head> och tas bort av js/main.js efter första bilden. */
+html.nav-persist .nav,
+html.nav-persist .nav * { transition: none !important; }
+
+html.nav-persist .nav { transform: translateY(0); visibility: visible; }
+html.nav-persist .nav__expand { width: auto; }
+html.nav-persist .nav__divider,
+html.nav-persist .nav__links li,
+html.nav-persist .nav__lang { opacity: 1; transform: none; }

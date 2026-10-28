@@ -10,6 +10,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <script>
+    // Har baren redan visats i den här besökssessionen ska den ligga kvar på nästa sida, inte falla in igen
+    try { if (sessionStorage.getItem("navShown") === "1") document.documentElement.classList.add("nav-persist"); } catch (e) {}
+  </script>
+  <script>
     // Kommer man från ett projektkort (som zoomat upp till helskärm) ska sidan börja täckt av samma bild
     (function () {
       try {
