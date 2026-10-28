@@ -609,7 +609,16 @@ body {
   cursor: pointer;
 }
 
-.rail__scroller[data-dragging="true"] .card__link::after { cursor: grabbing; }
+
+
+/* Det aktiva kortet är en länk över hela ytan: pekaren är en hand överallt på kortet, inte bara på själva länken */
+@media (pointer: fine) {
+  .rail__scroller .card[data-active],
+  .rail__scroller .card[data-active] * { cursor: pointer; }
+  .rail__scroller[data-dragging="true"] .card[data-active],
+  .rail__scroller[data-dragging="true"] .card[data-active] *,
+  .rail__scroller[data-dragging="true"] .card__link::after { cursor: grabbing; }
+}
 
 .card__link:focus-visible::after {
   outline: 2px solid var(--color-accent);
