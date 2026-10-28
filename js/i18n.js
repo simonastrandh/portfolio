@@ -121,7 +121,7 @@
     "alkov.role": "UX/UI-designer & Art Director",
     "alkov.tools": "Figma, Claude",
     "alkov.challenge1": "Bar Alkov är en bar och bistro på Järntorget i Göteborg, som drivs av två vänner, Alvin och Moritz. Den öppnade våren 2026 med cocktails, goda viner och små rätter i en avslappnad miljö. Ett nytt ställe har inga stamgäster än, så hemsidan måste göra det som dörren gör senare: väcka nyfikenhet så att man kommer in.",
-    "alkov.challenge2": "Jag ville att sidan skulle kkännas som en kväll på Alkov, inte som en lista med öppettider. Jag designade den i Figma med en varm, mörk stämning, ett djupt vinrött, handritade illustrationer, bilder på riktiga gäster och en vänlig ton i texterna. Det praktiska, menyn, öppettiderna och bordsbokningen, ligger alltid ett klick bort.",
+    "alkov.challenge2": "Jag ville att sidan skulle kännas som en kväll på Alkov, inte som en lista med öppettider. Jag designade den i Figma med en varm, mörk stämning, ett djupt vinrött, handritade illustrationer, bilder på riktiga gäster och en vänlig ton i texterna. Det praktiska, menyn, öppettiderna och bordsbokningen, ligger alltid ett klick bort.",
     "alkov.team": "Själv",
     "hint.role": "Lägg till din roll",
     "hint.tools": "Lägg till verktygen du använde",
