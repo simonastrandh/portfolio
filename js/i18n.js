@@ -118,6 +118,7 @@
     "fact.time": "Tidsperiod",
     "fact.tools": "Verktyg",
     "fact.team": "Team",
+    "alkov.role": "UX/UI-designer & Art Director",
     "hint.role": "Lägg till din roll",
     "hint.tools": "Lägg till verktygen du använde",
     "hint.team": "Själv eller i grupp?",
