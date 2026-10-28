@@ -1932,6 +1932,9 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
 }
 
 .project__mockup {
+  /* Absolut placering: procenten räknas mot rutan även när max-height kapar den */
+  position: absolute;
+  inset: 8% 13.5%;
   display: block;
   width: 73%;
   height: 84%;
