@@ -248,6 +248,7 @@
     "vol.ch.l4": "Att ta reda på saker. Jag tog reda på saker själv, först och främst genom att fråga. När det inte fanns någon att fråga läste jag på om allt möjligt, bland annat interna dokumentationer.",
     "vol.le.l1": "Lita på dig själv. Det här var min första upplevelse av arbetslivet, och jag upptäckte snabbt att jag kunde mer än jag trodde. Kollegor och handledare bekräftade det tidigt.",
     "vol.le.l2": "Låt det ta tid. Man behöver inte kunna allt på en gång, och man lär sig med tiden.",
+    "vol.le.l5": "Att jobba internationellt. Att arbeta på ett så internationellt företag, och att nästan bara prata engelska på jobbet, var nytt för mig och jag lärde mig mycket av det.",
     "vol.le.l3": "Arbetet är cirkulärt. I UX har arbetet aldrig riktigt ett slut. Mina användare var andra UX-designers som behövde ett bra sätt att ändra sin design för att se den på olika enheter. Varje gång jag kände mig färdig och testade fick jag nya insikter från användare om hur man kan förbättra något.",
     "vol.le.l4": "Testa på användare. Bara för att jag själv tycker något är logiskt betyder det inte att användarna gör det. Det är okej att designa efter en egen tes, men om man märker att den inte fungerar är det viktigt att släppa idén och lyssna på vad användaren faktiskt söker.",
     "vol.pagetitle": "Volvo Group – Simon Strandh",
