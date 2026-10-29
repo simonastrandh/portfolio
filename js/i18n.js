@@ -184,6 +184,8 @@
     "tyt.explore2": "Därför prioriterade jag nästa hållplats och tog bort den totala restiden.",
     "tyt.explore3": "Det var lätt att följa Västtrafiks designspråk, eftersom de har designresurser online med färger, ikoner och regler för hur de får användas.",
     "tyt.explore4": "Med mer tid hade jag också designat hur en sparad eller pågående resa ser ut inne i appen, inte bara som en notis.",
+    "tyt.videoAlt": "Skärminspelning av konceptet Track Your Trip: en resa sparas och följs sedan på låsskärmen",
+    "tyt.videoCaption": "Konceptet i användning: en resa sparas och följs sedan på låsskärmen.",
     "tyt.pagetitle": "Track Your Trip – Simon Strandh",
     "tyt.metadesc": "Track Your Trip: ett appkoncept som visar hur många hållplatser som är kvar på bussen eller spårvagnen. Ett projekt av Simon Strandh, UX- / UI-designer i Göteborg.",
     "tyt.hint.challenge": "Skriv 2–3 meningar om bakgrunden: vem är appen till för och vilket problem ville du lösa?",
