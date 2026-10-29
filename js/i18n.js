@@ -201,7 +201,7 @@
     "eko.role": "UI- / UX-designer",
     "eko.wcag": "WCAG-anpassad",
     "eko.challenge1": "Ekopeak är en byrå som hjälper till med bokföring, lönehantering, bokslut och deklaration. De har 20 års erfarenhet och arbetar för svenska företag.",
-    "eko.challenge2": "Webbplatsen skulle göra det tydligt direkt, på både svenska och engelska, och göra det enkelt för en ny kund att ta kontakt.",
+    "eko.challenge2": "Webbplatsen skulle göra det tydligt direkt och göra det enkelt för en ny kund att ta kontakt. Den skulle också vara till för alla: finnas på flera språk och kunna användas av personer med nedsatt syn eller andra funktionsnedsättningar.",
     "eko.pagetitle": "Ekopeak AB – Simon Strandh",
     "eko.metadesc": "Ekopeak AB: en tvåspråkig webbplats för en redovisningsbyrå. Ett projekt av Simon Strandh, UX- / UI-designer i Göteborg.",
     "eko.hint.challenge": "Skriv 2–3 meningar om bakgrunden: vem är Ekopeak, vem är webbplatsen till för och vilket problem ville du lösa?",
