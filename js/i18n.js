@@ -189,7 +189,7 @@
     "tyt.design1": "En notis måste förstås direkt, så jag höll designen nära det resenärer redan känner till. Alla designval är tagna direkt från hur Västtrafiks app ser ut idag:",
     "tyt.design.l1": "Typsnitt, färger, linjemärke och symboler kommer från Västtrafiks app.",
     "tyt.design.l2": "Förloppsstrecket och dess prickar följer stilen på resans linje i appen.",
-    "tyt.design.l3": "Ljust och mörkt läge motsvarar appens egna två lägen.",
+    "tyt.design.l3": "Det finns en ljus och en mörk variant, beroende på vad din enhet använder.",
     "tyt.design.l4": "Det jag bestämde var vad som ska visas och i vilken ordning, utifrån A/B-testet.",
     "tyt.pairLabel": "Den slutliga notisen i ljust och mörkt läge",
     "tyt.finalLightAlt": "Den slutliga notisen i ljust läge: linje 61 Heden, nästa hållplats Chalmers Tvärgata, 4 hållplatser kvar",
