@@ -248,6 +248,7 @@
     "vol.ch.l4": "Att ta reda på saker. Jag tog reda på saker själv, först och främst genom att fråga. När det inte fanns någon att fråga läste jag på om allt möjligt, bland annat interna dokumentationer.",
     "vol.le.l1": "Lita på dig själv. Det här var min första upplevelse av arbetslivet, och jag upptäckte snabbt att jag kunde mer än jag trodde. Kollegor och handledare bekräftade det tidigt.",
     "vol.le.l2": "Låt det ta tid. Man behöver inte kunna allt på en gång, och man lär sig med tiden.",
+    "vol.le.l3": "Arbetet är cirkulärt. I UX har arbetet aldrig riktigt ett slut. Mina användare var andra UX-designers som behövde ett bra sätt att ändra sin design för att se den på olika enheter. Varje gång jag kände mig färdig och testade fick jag nya insikter från användare om hur man kan förbättra något.",
     "vol.pagetitle": "Volvo Group – Simon Strandh",
     "vol.metadesc": "Volvo Group: en praktik där jag byggde ett responsivt designsystem i Figma. Av Simon Strandh, UX- / UI-designer i Göteborg.",
     "vol.h.internship": "Praktiken",
