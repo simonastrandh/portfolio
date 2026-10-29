@@ -2352,3 +2352,9 @@ html.nav-persist .nav__lang { opacity: 1; transform: none; }
 .brand__tile--white { background: #fff; box-shadow: inset 0 0 0 1px #e2e8f0; }
 .brand__palette--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .brand--eko .brand__tile--logo { padding: 8% 12%; }
+
+/* Före och efter: två skärmbilder under varandra */
+.compare { display: grid; gap: 18px; max-width: 40rem; }
+.compare__item { display: grid; gap: 8px; }
+.compare__item span { font-size: 14px; font-weight: 600; color: #64748b; }
+.compare__item img { border-radius: 16px; box-shadow: 0 0 0 1px #e2e8f0, 0 10px 28px rgba(15, 23, 42, 0.08); }
