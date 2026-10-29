@@ -233,6 +233,8 @@
     "eko.result2": "En besökare kan se byråns tjänster, förstå hur det går till att bli kund och boka en fri rådgivning med ett kort formulär.",
     "eko.videoAlt": "Ekopeaks nya hemsida på en laptopskärm",
     "eko.videoCaption": "Ekopeaks nya hemsida på en laptop.",
+    "eko.learned1": "Jag lärde mig att se till att en sida går att tabba sig igenom, och att testa den med en skärmläsare. Jag använde den som är inbyggd i min Mac. Jag hade aldrig använt en skärmläsare tidigare och brukar sällan tabba mig igenom en sida, så det här var en god insikt.",
+    "eko.learned2": "I framtiden vill jag gärna sitta ner med någon som har ett synfel eller liknande och använder en skärmläsare varje dag. Jag vill se hur de faktiskt använder den och prata om de problem de ofta stöter på.",
     "eko.pagetitle": "Ekopeak AB – Simon Strandh",
     "eko.metadesc": "Ekopeak AB: en tvåspråkig webbplats för en redovisningsbyrå. Ett projekt av Simon Strandh, UX- / UI-designer i Göteborg.",
     "eko.hint.challenge": "Skriv 2–3 meningar om bakgrunden: vem är Ekopeak, vem är webbplatsen till för och vilket problem ville du lösa?",
