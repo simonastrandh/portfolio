@@ -251,6 +251,8 @@
     "vol.le.l5": "<strong>Att jobba internationellt.</strong> Att arbeta på ett så internationellt företag, och att nästan bara prata engelska på jobbet, var nytt för mig och jag lärde mig mycket av det.",
     "vol.le.l3": "<strong>Arbetet är cirkulärt.</strong> I UX har arbetet aldrig riktigt ett slut. Mina användare var andra UX-designers som behövde ett bra sätt att ändra sin design för att se den på olika enheter. Varje gång jag kände mig färdig och testade fick jag nya insikter från användare om hur man kan förbättra något.",
     "vol.le.l4": "<strong>Testa på användare.</strong> Bara för att jag själv tycker något är logiskt betyder det inte att användarna gör det. Det är okej att designa efter en egen tes, men om man märker att den inte fungerar är det viktigt att släppa idén och lyssna på vad användaren faktiskt söker.",
+    "vol.ccAlt": "En skärm och en Mac Studio som visar en Customer Connect-bild om fleet management, med logotyperna för Volvo, Renault, Mack och Prevost",
+    "vol.ccCaption": "Customer Connect, fleet management.",
     "vol.pagetitle": "Volvo Group – Simon Strandh",
     "vol.metadesc": "Volvo Group: en praktik där jag byggde ett responsivt designsystem i Figma. Av Simon Strandh, UX- / UI-designer i Göteborg.",
     "vol.h.internship": "Praktiken",
