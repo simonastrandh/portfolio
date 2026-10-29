@@ -241,6 +241,8 @@
     "vol.internship1": "Jag gjorde min praktik på Digital Services inom Volvo Group, där jag arbetade med Customer Connect som en del av designsystemteamet.",
     "vol.work1": "Min huvuduppgift var att göra det enkelt för en design att vara responsiv i Figma, utifrån de breakpoints som redan fanns.",
     "vol.work2": "Breakpoints ska inte bara synas på webben. Man ska också kunna växla mellan dem i sin egen Figma-design.",
+    "vol.work3": "Jag hjälpte också till att uppdatera komponenter i vårt komponentbibliotek, och jag skapade plugins för att fixa buggar i Figma eller göra andra delar av arbetet enklare.",
+    "vol.how1": "Jag satt med på alla teamets möten, och vi jobbade i sprintar.",
     "vol.pagetitle": "Volvo Group – Simon Strandh",
     "vol.metadesc": "Volvo Group: en praktik där jag byggde ett responsivt designsystem i Figma. Av Simon Strandh, UX- / UI-designer i Göteborg.",
     "vol.h.internship": "Praktiken",
