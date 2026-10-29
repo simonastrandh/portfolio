@@ -2010,6 +2010,7 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
 
 .fact {
   display: grid;
+  align-content: start; /* rubrik och värde högst upp även när en annan ruta i raden är högre */
   gap: 4px;
   padding: 16px 18px;
   border: 1px solid var(--color-border);
