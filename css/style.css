@@ -2366,7 +2366,3 @@ html.nav-persist .nav__lang { opacity: 1; transform: none; }
 
 /* Första meningen i en punkt är en kort rubrik som gör sidan skummbar */
 .step__list strong { font-weight: 800; color: #0f172a; }
-
-/* Produktbild i en ruta med samma bakgrund som projektkorten (Volvo) */
-.stage--device { height: clamp(300px, 56vw, 520px); }
-.stage--device img { height: 88%; width: auto; max-width: 92%; object-fit: contain; filter: drop-shadow(0 22px 22px rgba(15, 23, 42, 0.24)) drop-shadow(0 4px 6px rgba(15, 23, 42, 0.16)); }
