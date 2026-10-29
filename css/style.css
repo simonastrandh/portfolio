@@ -2363,3 +2363,6 @@ html.nav-persist .nav__lang { opacity: 1; transform: none; }
 /* Laptop i en ruta under Resultat (Ekopeak). Videon visas hel så att inget klipps. Fälten över och under har samma mörka färg som laptopens nedre kant (#242424). */
 .stage--laptop { container-type: size; height: clamp(300px, 56vw, 580px); }
 .stage--laptop .project__screen { object-fit: contain; background: #242424; }
+
+/* Första meningen i en punkt är en kort rubrik som gör sidan skummbar */
+.step__list strong { font-weight: 800; color: #0f172a; }
