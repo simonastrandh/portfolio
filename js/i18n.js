@@ -245,6 +245,8 @@
     "vol.how1": "Jag satt med på alla teamets möten, och vi jobbade i sprintar.",
     "vol.ch.l1": "Rädsla för att kunna för lite. Det här var min första upplevelse av arbetslivet, och jag var rädd att jag inte kunde tillräckligt.",
     "vol.ch.l2": "Ett stort bolag. Det fanns många interna system och termer jag inte kände till. Jag kom in i det relativt snabbt, och kollegor bekräftade att man får låta det ta tid och att man lär sig med tiden.",
+    "vol.ch.l3": "Nya verktyg. Jag hade inte jobbat med slots i Figma tidigare, och jag hade aldrig använt Adobe Customer Journey Analytics, ett verktyg för att läsa av kunddata.",
+    "vol.ch.l4": "Att ta reda på saker. Jag tog reda på saker själv, först och främst genom att fråga. När det inte fanns någon att fråga läste jag på om allt möjligt, bland annat interna dokumentationer.",
     "vol.le.l1": "Lita på dig själv. Jag upptäckte snabbt att jag kunde mer än jag trodde, och kollegor och handledare bekräftade det tidigt, vilket kändes skönt.",
     "vol.le.l2": "Låt det ta tid. Man behöver inte kunna allt på en gång, och man lär sig med tiden.",
     "vol.pagetitle": "Volvo Group – Simon Strandh",
