@@ -194,6 +194,8 @@
     "tyt.pairLabel": "Den slutliga notisen i ljust och mörkt läge",
     "tyt.finalLightAlt": "Den slutliga notisen i ljust läge: linje 61 Heden, nästa hållplats Chalmers Tvärgata, 4 hållplatser kvar",
     "tyt.finalDarkAlt": "Den slutliga notisen i mörkt läge: linje 61 Heden, nästa hållplats Chalmers Tvärgata, 4 hållplatser kvar",
+    "tyt.result1": "Konceptet löser problemet genom att du kan hålla koll på din pågående resa utan att behöva leta upp den på nytt i appen, eller komma ihåg vilken tid du klev på bussen för att hitta just din resa. Med den här designen kan du spara en resa och följa den i realtid.",
+    "tyt.result2": "Nästa steg är att designa hur en sparad eller pågående resa ser ut inne i appen, inte bara som en notis.",
     "tyt.pagetitle": "Track Your Trip – Simon Strandh",
     "tyt.metadesc": "Track Your Trip: ett appkoncept som visar hur många hållplatser som är kvar på bussen eller spårvagnen. Ett projekt av Simon Strandh, UX- / UI-designer i Göteborg.",
     "tyt.hint.challenge": "Skriv 2–3 meningar om bakgrunden: vem är appen till för och vilket problem ville du lösa?",
