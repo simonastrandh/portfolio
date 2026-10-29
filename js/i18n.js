@@ -200,7 +200,6 @@
     "tyt.learned.l2": "Att prioritera när utrymmet är litet. I en notis måste varje rad förtjäna sin plats. A/B-testet visade mig vad som är viktigast: var man ska av och hur många hållplatser som är kvar.",
     "eko.role": "UI- / UX-designer",
     "eko.wcag": "WCAG-anpassad",
-    "eko.wcagText": "Korrekt kontrast mellan text och bakgrund, lätt att tabba sig igenom och fungerar med skärmläsare.",
     "eko.pagetitle": "Ekopeak AB – Simon Strandh",
     "eko.metadesc": "Ekopeak AB: en tvåspråkig webbplats för en redovisningsbyrå. Ett projekt av Simon Strandh, UX- / UI-designer i Göteborg.",
     "eko.hint.challenge": "Skriv 2–3 meningar om bakgrunden: vem är Ekopeak, vem är webbplatsen till för och vilket problem ville du lösa?",
