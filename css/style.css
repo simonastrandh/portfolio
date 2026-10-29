@@ -2359,6 +2359,6 @@ html.nav-persist .nav__lang { opacity: 1; transform: none; }
 .compare__item span { font-size: 14px; font-weight: 600; color: #64748b; }
 .compare__item img { border-radius: 16px; box-shadow: 0 0 0 1px #e2e8f0, 0 10px 28px rgba(15, 23, 42, 0.08); }
 
-/* Laptop i en ruta under Resultat (Ekopeak). Videon visas hel så att inget klipps, med vitt bakom eftersom sidan är ljus. */
+/* Laptop i en ruta under Resultat (Ekopeak). Videon visas hel så att inget klipps. Fälten över och under har samma mörka färg som laptopens nedre kant (#242424). */
 .stage--laptop { container-type: size; height: clamp(300px, 56vw, 580px); }
-.stage--laptop .project__screen { object-fit: contain; background: #fff; }
+.stage--laptop .project__screen { object-fit: contain; background: #242424; }
