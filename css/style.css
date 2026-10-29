@@ -2348,5 +2348,7 @@ html.nav-persist .nav__lang { opacity: 1; transform: none; }
 .pair__tile { display: grid; place-items: center; padding: 18px; border-radius: 20px; background: #eef2f9; }
 .pair__tile img { width: 100%; border-radius: 0; filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.1)) drop-shadow(0 10px 22px rgba(15, 23, 42, 0.14)); }
 
-/* Färgprov i ett steg (Ekopeak) */
-.swatches { max-width: 16rem; }
+/* Ekopeak: logga på vit ruta och tre färger */
+.brand__tile--white { background: #fff; box-shadow: inset 0 0 0 1px #e2e8f0; }
+.brand__palette--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.brand--eko .brand__tile--logo { padding: 8% 12%; }
