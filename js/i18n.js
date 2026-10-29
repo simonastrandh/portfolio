@@ -171,7 +171,7 @@
     "tyt.understand4": "Jag följde Västtrafiks befintliga designspråk och färger, så att konceptet känns som en naturlig del av appen. Det här är färgerna jag använde:",
     "tyt.role": "UX-designer",
     "tyt.tools": "Figma",
-    "tyt.explore1": "En notis är liten, så varje rad måste förtjäna sin plats. Jag gjorde ett enkelt A/B-test med vänner och klasskamrater: de fick se två versioner bredvid varandra, rösta på sin favorit och berätta varför om de ville.",
+    "tyt.explore1": "En notis är liten, så varje rad måste förtjäna sin plats. Jag gjorde ett enkelt A/B-test med vänner och klasskamrater. De fick se två versioner bredvid varandra, rösta på sin favorit och berätta varför om de ville.",
     "tyt.abLabel": "De två notisvarianterna",
     "tyt.abAltA": "Variant A: 17 min, 9 hållplatser, 4 kvar, med ett förloppsstreck från 19:05 till 19:22",
     "tyt.abAltB": "Variant B: nästa hållplats Chalmers Tvärgata, 4 hållplatser kvar, med ett förloppsstreck från 19:05 till 19:22",
