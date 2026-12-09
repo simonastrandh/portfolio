@@ -391,7 +391,7 @@
     if (metaDescription && !metaDescription.hasAttribute("data-i18n-attr")) metaDescription.setAttribute("content", UI[next].description);
     if (langLabel) langLabel.textContent = next.toUpperCase();
     if (langToggle) langToggle.setAttribute("aria-label", UI[next].langLabel);
-    try { localStorage.setItem("lang", next); } catch (e) {}
+    try { sessionStorage.setItem("lang", next); } catch (e) {}
 
     document.dispatchEvent(new CustomEvent("i18n:change", { detail: { lang: next } }));
 
@@ -422,8 +422,10 @@
     });
   }
 
-  // Valet från förra besöket. Utan ett sparat val används engelska, originalspråket.
+  // Engelska är standard varje gång man kommer in på sidan. Ett val av svenska gäller bara under det här besöket
+  // (sessionStorage), så att det följer med mellan sidorna men inte sparas till nästa gång. Ett gammalt sparat val rensas.
+  try { localStorage.removeItem("lang"); } catch (e) {}
   let saved = null;
-  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  try { saved = sessionStorage.getItem("lang"); } catch (e) {}
   if (saved === "sv") apply("sv", false);
 })();
