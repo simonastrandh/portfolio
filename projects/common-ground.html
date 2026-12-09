@@ -83,7 +83,9 @@
       <!-- Samma bild och bakgrund som på kortet. Kommer man från kortet ligger en kopia redan här och justeras på plats (js/main.js). -->
       <div class="project__media">
         <div class="card__tags"><span class="card__tag" data-i18n="tag.branding">Branding</span><span class="card__tag" data-i18n="tag.concept">Concept</span></div>
-        <img class="project__mockup project__mockup--free" src="../images/common-ground/hero.png" width="700" height="700" alt="A concrete cube with the Common Ground symbol cast as a relief, standing on the limestone plain of Gotland" data-i18n-attr="alt:card5.alt">
+        <div class="project__photo">
+          <img src="../images/common-ground/cube-alvar.jpg" width="1376" height="768" alt="A concrete cube with the Common Ground symbol cast as a relief, standing on the limestone plain of Gotland" data-i18n-attr="alt:card5.alt">
+        </div>
       </div>
 
       <h1 class="project__title" data-reveal>Common Ground</h1>
@@ -210,7 +212,7 @@
         <p class="case__text" data-reveal data-i18n="cg.r1">The result is Common Ground, a symbol and an identity that show what the studio stands for. The video shows the way from the first sketches to the finished logo.</p>
         <p class="case__text" data-reveal data-i18n="cg.r2">The identity is made to be used, not just to hang on a wall. The same symbol appears in concrete, glass, paper, metal and silicone.</p>
         <figure class="figure figure--video" data-reveal>
-          <video src="../videos/common-ground.mp4" poster="../images/common-ground/video-poster.jpg" controls playsinline preload="metadata" aria-label="The process video, from first sketch to finished logo" data-i18n-attr="aria-label:cg.videoLabel"></video>
+          <video class="cg-video" src="../videos/common-ground.mp4" poster="../images/common-ground/video-poster.jpg" controls playsinline preload="metadata" aria-label="The process video, from first sketch to finished logo" data-i18n-attr="aria-label:cg.videoLabel"></video>
           <figcaption data-i18n="cg.videoCaption">From first sketch to finished logo. Turn the sound on.</figcaption>
         </figure>
 
@@ -237,7 +239,7 @@
 
         <h3 class="case__sub" data-reveal data-i18n="cg.h.digital">Digital</h3>
         <figure class="figure figure--video" data-reveal>
-          <video src="../videos/common-ground-cursor.mp4" poster="../images/common-ground/cursor-poster.jpg" muted loop playsinline preload="none" data-lazy-play aria-label="The cube turns towards the cursor" data-i18n-attr="aria-label:cg.cursorLabel"></video>
+          <video class="cg-video cg-video--white" src="../videos/common-ground-cursor.mp4" poster="../images/common-ground/cursor-poster.jpg" muted loop playsinline preload="none" data-lazy-play aria-label="The cube turns towards the cursor" data-i18n-attr="aria-label:cg.cursorLabel"></video>
           <figcaption data-i18n="cg.cursorCaption">A digital concept where the cube follows the cursor and turns towards it, like a building you walk around. It could live on the studio’s homepage.</figcaption>
         </figure>
       </div>

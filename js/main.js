@@ -1523,3 +1523,27 @@
   }, { threshold: 0.35 });
   videos.forEach(function (video) { observer.observe(video); });
 })();
+
+// Foto i projektets topp som börjar kvadratiskt (som på kortet) och blir mjukt bredare när sidan har landat
+(function () {
+  const photo = document.querySelector(".project__photo");
+  if (!photo) return;
+  const root = document.documentElement;
+  let widened = false;
+  function widen() {
+    if (widened) return;
+    widened = true;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { photo.classList.add("is-wide"); }); });
+  }
+  if (!root.classList.contains("is-arriving")) {
+    // Direkt besök eller omladdning. Kort väntan så att det syns att den växer
+    setTimeout(widen, 450);
+    return;
+  }
+  // Kommer man från kortet väntar den tills kopian av kortbilden har lagt sig på plats
+  const observer = new MutationObserver(function () {
+    if (!root.classList.contains("is-arriving")) { observer.disconnect(); setTimeout(widen, 150); }
+  });
+  observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+  setTimeout(widen, 4000); // reserv
+})();
