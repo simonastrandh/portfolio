@@ -265,7 +265,7 @@
     "card5.text": "Common Ground ritar inte bara hus, de ritar möten. Hur ger man en arkitektbyrå en identitet som är lika tydlig och lika hållbar som husen den bygger?",
     "tag.branding": "Branding",
     "cg.role": "Varumärkesdesigner",
-    "cg.tools": "Illustrator, Figma Slides",
+    "cg.tools": "Illustrator",
     "cg.ch1": "Common Ground är en påhittad arkitektbyrå i Stockholm med 25 medarbetare. De ritar hållbara kontor och offentliga byggnader i ärliga, lokala material. Det här är ett konceptprojekt.",
     "cg.ch2": "Problemet är inte kvaliteten, det är synligheten. Med byråns egna ord, “våra byggnader sticker ut, inte vårt brand”. Alla säger “hållbar arkitektur”, så allt börjar se likadant ut.",
     "cg.ch3": "Uppdraget blev därför att ge Common Ground en identitet som är lika tydlig och lika hållbar som husen de bygger.",
