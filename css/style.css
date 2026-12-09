@@ -2054,7 +2054,7 @@ html.is-arriving { overflow: hidden; } /* ingen scroll medan bilden krymper på 
 .case__text { font-size: 17px; line-height: 1.6; color: #475569; }
 .case__text.hint { color: #94a3b8; }
 
-.steps { display: grid; gap: clamp(40px, 5vw, 64px); list-style: none; }
+.steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 5vw, 64px); list-style: none; }
 
 .step__head { display: flex; align-items: center; gap: 12px; }
 
@@ -2366,3 +2366,31 @@ html.nav-persist .nav__lang { opacity: 1; transform: none; }
 
 /* Första meningen i en punkt är en kort rubrik som gör sidan skummbar */
 .step__list strong { font-weight: 800; color: #0f172a; }
+
+/* Common Ground (varumärkesprojekt) */
+.case__sub { margin: 40px 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; color: #0f172a; }
+.cg-stills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cg-stills img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08); }
+.cg-logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 40rem; }
+.cg-logos img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+.cg-logos__primary { grid-column: 1 / -1; }
+.cg-logos img:nth-child(2) { grid-column: 1 / -1; }
+.cg-logos figcaption { grid-column: 1 / -1; margin-top: 2px; }
+.cg-swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; max-width: 40rem; }
+.cg-swatches li { display: grid; align-content: end; gap: 2px; min-height: 108px; padding: 12px; border-radius: 14px; background: var(--c); color: var(--t); box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.1); }
+.sw__name { font-size: 15px; font-weight: 800; }
+.sw__hex { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; }
+.sw__role { font-size: 12px; opacity: 0.9; }
+.cg-typo { max-width: 40rem; }
+.cg-typo img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.1); }
+.cg-use, .cg-keep { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 44rem; }
+.cg-use img, .cg-keep img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+.cg-use__wide, .cg-keep__wide { grid-column: 1 / -1; }
+.cg-use img { aspect-ratio: 16 / 9; }
+.cg-use img:nth-child(4), .cg-use img:nth-child(5) { aspect-ratio: 5 / 6; }
+.cg-keep img { aspect-ratio: 1; }
+.cg-keep__wide { aspect-ratio: 16 / 7 !important; }
+.cg-use figcaption, .cg-keep figcaption { grid-column: 1 / -1; margin-top: 0; }
+@media (max-width: 520px) {
+  .cg-stills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

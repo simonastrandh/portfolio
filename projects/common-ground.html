@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="cg.pagetitle">Common Ground – Simon Strandh</title>
+  <meta name="description" content="Common Ground: a concept branding project for an architecture studio. By Simon Strandh, UX / UI Designer in Gothenburg, Sweden." data-i18n-attr="content:cg.metadesc">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    // Har baren redan visats i den här besökssessionen ska den ligga kvar på nästa sida, inte falla in igen
+    try { if (sessionStorage.getItem("navShown") === "1") document.documentElement.classList.add("nav-persist"); } catch (e) {}
+  </script>
+  <script>
+    // Kommer man från ett projektkort (som zoomat upp till helskärm) ska sidan börja täckt av samma bild
+    (function () {
+      try {
+        var raw = sessionStorage.getItem("projectZoom");
+        if (!raw) return;
+        sessionStorage.removeItem("projectZoom"); // gäller bara en gång, så att omladdning och bakåt inte spelar upp det igen
+        var data = JSON.parse(raw);
+        if (!data || Date.now() - data.t > 8000) return;
+        window.__projectZoom = data;
+        document.documentElement.classList.add("is-arriving");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body id="top" class="page-project">
+  <script>
+    if (window.__projectZoom) {
+      var cover = document.createElement("div");
+      cover.className = "zoom zoom--arriving";
+      var rect = window.__projectZoom.rect;
+      if (rect) {
+        // Börjar exakt där övergången från startsidan slutade
+        cover.style.cssText =
+          "left:" + rect.left + "px;top:" + rect.top + "px;width:" + rect.width + "px;height:" + rect.height +
+          "px;border-radius:28px;box-shadow:0 2px 4px rgba(15,23,42,.06),0 20px 50px rgba(15,23,42,.1);";
+      }
+      cover.setAttribute("aria-hidden", "true");
+      var coverImage = document.createElement("img");
+      coverImage.src = window.__projectZoom.src;
+      coverImage.alt = "";
+      cover.appendChild(coverImage);
+      document.body.appendChild(cover);
+    }
+  </script>
+  <!-- Navigationsbar: samma som på startsidan, men länkarna går tillbaka dit -->
+  <nav class="nav" aria-label="Main" data-state="hidden" data-i18n-attr="aria-label:nav.label">
+    <div class="nav__bar">
+      <a class="nav__home" href="../index.html" aria-label="Home" data-i18n-attr="aria-label:nav.homepage">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 3 10.6V20a1.2 1.2 0 0 0 1.2 1.2H9.5v-6.4h5v6.4h5.3A1.2 1.2 0 0 0 21 20v-9.4Z"/></svg>
+      </a>
+      <div class="nav__expand">
+        <div class="nav__links">
+          <span class="nav__divider" aria-hidden="true"></span>
+          <ul>
+            <li><a href="../index.html#projects" aria-current="location" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="../index.html#about" data-i18n="nav.about">About</a></li>
+            <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+          <span class="nav__divider nav__divider--lang" aria-hidden="true"></span>
+          <button class="nav__lang" type="button" id="lang-toggle" aria-label="EN, switch language to Swedish">
+            <span id="lang-label" aria-hidden="true">EN</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.8 4 6 4 9.5s-1.4 6.7-4 9.5c-2.6-2.8-4-6-4-9.5s1.4-6.7 4-9.5z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="project">
+    <!-- ===== Toppen ===== -->
+    <header class="project__hero">
+      <a class="project__back" href="../index.html#projects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <span data-i18n="project.back">All projects</span>
+      </a>
+
+      <!-- Samma bild och bakgrund som på kortet. Kommer man från kortet ligger en kopia redan här och justeras på plats (js/main.js). -->
+      <div class="project__media">
+        <div class="card__tags"><span class="card__tag" data-i18n="tag.branding">Branding</span><span class="card__tag" data-i18n="tag.concept">Concept</span></div>
+        <img class="project__mockup project__mockup--free" src="../images/common-ground/hero.png" width="700" height="700" alt="A concrete cube with the Common Ground symbol cast as a relief, standing on the limestone plain of Gotland" data-i18n-attr="alt:card5.alt">
+      </div>
+
+      <h1 class="project__title" data-reveal>Common Ground</h1>
+      <div class="project__meta">
+        <p class="project__date" data-reveal data-i18n="card5.date">Nov 2026</p>
+      </div>
+    </header>
+
+    <!-- ===== Faktarad ===== -->
+    <section class="project__facts" aria-label="Project facts" data-i18n-attr="aria-label:project.factsLabel">
+      <dl class="facts">
+        <div class="fact" data-reveal><dt data-i18n="fact.role">Role</dt><dd data-i18n="cg.role">Brand Designer</dd></div>
+        <div class="fact" data-reveal><dt data-i18n="fact.time">Timeframe</dt><dd data-i18n="card5.date">Nov 2026</dd></div>
+        <div class="fact" data-reveal><dt data-i18n="fact.tools">Tools</dt><dd data-i18n="cg.tools">Illustrator, Figma Slides</dd></div>
+        <div class="fact" data-reveal><dt data-i18n="fact.team">Team</dt><dd data-i18n="alkov.team">Solo</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== Utmaningen ===== -->
+    <section class="case" aria-labelledby="case-challenge">
+      <h2 class="case__heading" id="case-challenge" data-reveal data-i18n="case.challenge">The challenge</h2>
+      <div class="case__body">
+        <p class="case__lead" data-reveal data-i18n="card5.text">Common Ground doesn't just draw houses, it draws meetings. How do you give an architecture studio an identity as clear and as lasting as the buildings it builds?</p>
+        <p class="case__text" data-reveal data-i18n="cg.ch1">Common Ground is a made-up architecture studio in Stockholm with 25 employees. It draws sustainable offices and public buildings in honest, local materials. This is a concept project.</p>
+        <p class="case__text" data-reveal data-i18n="cg.ch2">The problem is not the quality, it is the visibility. In the studio’s own words, “our buildings stand out, but not our brand”. Everyone says “sustainable architecture”, so everything starts to look the same.</p>
+        <p class="case__text" data-reveal data-i18n="cg.ch3">The assignment became to give Common Ground an identity as clear and as lasting as the buildings they draw.</p>
+      </div>
+    </section>
+
+    <!-- ===== Processen ===== -->
+    <section class="case" aria-labelledby="case-process">
+      <h2 class="case__heading" id="case-process" data-reveal data-i18n="case.process">The process</h2>
+      <div class="case__body">
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">1</span>
+              <h3 data-i18n="step1.title">Understand</h3>
+            </div>
+            <p data-i18n="cg.u1">I started with the brief and with who the studio competes with.</p>
+            <ul class="step__list">
+              <li data-i18n="cg.u.l1"><strong>The brief.</strong> I answered the ten brief questions about the studio, its audience and its goals.</li>
+              <li data-i18n="cg.u.l2"><strong>Three words.</strong> Bold, long-lived and together. They worked as a filter for every decision, and togetherness is the core, because it is what the slogan is about.</li>
+              <li data-i18n="cg.u.l3"><strong>The competitors.</strong> White, Skälsö, Tengbom, Kjellander Sjöberg and Snøhetta. Skälsö Arkitekter, a Gotland studio with raw, place-based architecture, is closest in expression. The hidden competitor is turnkey contracting, where the architect is chosen on price and nobody asks the users.</li>
+              <li data-i18n="cg.u.l4"><strong>The place.</strong> Bungenäs on Gotland, an old limestone quarry and military area that has become a place to live. It is raw, bare and timeless, and proof that you can build on what already exists.</li>
+            </ul>
+          </li>
+          <li class="step" data-reveal>
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">2</span>
+              <h3 data-i18n="step2.title">Explore</h3>
+            </div>
+            <p data-i18n="cg.e1">I began broad and ended up looking for one shape that says both architecture and meetings. The whole process is in the video further down.</p>
+            <ul class="step__list">
+              <li data-i18n="cg.e.l1"><strong>Mountains.</strong> Mountain shapes, mountain lines and torn paper. They felt like outdoor clothing brands.</li>
+              <li data-i18n="cg.e.l2"><strong>Letters, houses and windows.</strong> C and G as arrows and brush strokes, a house and a window in thin lines, and street markings.</li>
+              <li data-i18n="cg.e.l3"><strong>Too abstract, too generic or too hard.</strong> Some marks said nothing, some could be anyone, and others felt more like a construction company than an architecture studio.</li>
+              <li data-i18n="cg.e.l4"><strong>Perspective.</strong> The turning point was to put the C and G on a surface in perspective and ask if it becomes a cube. It did, turned 13 degrees.</li>
+            </ul>
+            <figure class="figure" role="group" aria-label="Six sketches from the process" data-i18n-attr="aria-label:cg.processLabel">
+              <ul class="cg-stills">
+                <li><img src="../images/common-ground/process-1.jpg" width="960" height="540" alt="A sketch with the note “too abstract?”" data-i18n-attr="alt:cg.p1" loading="lazy" decoding="async"></li>
+                <li><img src="../images/common-ground/process-2.jpg" width="960" height="540" alt="A mountain with the note “too generic?”" data-i18n-attr="alt:cg.p2" loading="lazy" decoding="async"></li>
+                <li><img src="../images/common-ground/process-3.jpg" width="960" height="540" alt="A mountain with a C and a G" data-i18n-attr="alt:cg.p3" loading="lazy" decoding="async"></li>
+                <li><img src="../images/common-ground/process-4.jpg" width="960" height="540" alt="A house with windows in thin lines" data-i18n-attr="alt:cg.p4" loading="lazy" decoding="async"></li>
+                <li><img src="../images/common-ground/process-5.jpg" width="960" height="540" alt="The C and G in perspective with the note “becomes a cube?”" data-i18n-attr="alt:cg.p5" loading="lazy" decoding="async"></li>
+                <li><img src="../images/common-ground/process-6.jpg" width="960" height="540" alt="The cube turned 13 degrees" data-i18n-attr="alt:cg.p6" loading="lazy" decoding="async"></li>
+              </ul>
+              <figcaption data-i18n="cg.processCaption">Stills from the process video, from first sketches to the cube.</figcaption>
+            </figure>
+          </li>
+          <li class="step" data-reveal>
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">3</span>
+              <h3 data-i18n="step3.title">Design</h3>
+            </div>
+            <p data-i18n="cg.d1">The cube with C and G became the symbol.</p>
+            <ul class="step__list">
+              <li data-i18n="cg.d.l1"><strong>The cube.</strong> A volume, a building and a base to stand on.</li>
+              <li data-i18n="cg.d.l2"><strong>The corner.</strong> Where two walls meet. The common ground, literally.</li>
+              <li data-i18n="cg.d.l3"><strong>C + G.</strong> The C continues around the corner and becomes a G. Two letters in one shape, two words in one name.</li>
+            </ul>
+            <p data-i18n="cg.d2">Two words become one shape and two walls become a meeting. It is the slogan “We don’t just draw houses, we draw meetings” in a symbol.</p>
+            <figure class="figure cg-logos" role="group" aria-label="The Common Ground logo in its versions" data-i18n-attr="aria-label:cg.logosLabel">
+              <img src="../images/common-ground/logo-primary.png" width="1400" height="490" alt="The primary logo, the cube symbol above the wordmark COMMON — GROUND, in dark brown on limestone" data-i18n-attr="alt:cg.logoPrimaryAlt" loading="lazy" decoding="async" class="cg-logos__primary">
+              <img src="../images/common-ground/logo-negative.png" width="1000" height="329" alt="The negative logo in limestone on dark brown" data-i18n-attr="alt:cg.logoNegativeAlt" loading="lazy" decoding="async">
+              <img src="../images/common-ground/logo-symbol-blue.png" width="600" height="400" alt="The symbol in limestone on Baltic Sea blue" data-i18n-attr="alt:cg.logoBlueAlt" loading="lazy" decoding="async">
+              <img src="../images/common-ground/logo-symbol-rust.png" width="600" height="400" alt="The symbol in dark brown on rust" data-i18n-attr="alt:cg.logoRustAlt" loading="lazy" decoding="async">
+              <figcaption data-i18n="cg.logosCaption">The primary logo, the negative version and the symbol on its own.</figcaption>
+            </figure>
+            <p data-i18n="cg.d3">The colours come from Bungenäs, from limestone and concrete to the Baltic Sea and pine. A calm base and a dark structure, with one accent at a time, in the proportions 60 % base, 30 % structure and 10 % accent.</p>
+            <figure class="figure" role="group" aria-label="The Common Ground colours" data-i18n-attr="aria-label:cg.coloursLabel">
+              <ul class="cg-swatches">
+                <li style="--c:#DDD7CA;--t:#2C2925"><span class="sw__name" data-i18n="cg.c1">Limestone</span><span class="sw__hex">#DDD7CA</span><span class="sw__role" data-i18n="cg.c1r">Background</span></li>
+                <li style="--c:#A6A39C;--t:#2C2925"><span class="sw__name" data-i18n="cg.c2">Concrete</span><span class="sw__hex">#A6A39C</span><span class="sw__role" data-i18n="cg.c2r">Main colour, surfaces</span></li>
+                <li style="--c:#2C2925;--t:#F3F0E9"><span class="sw__name" data-i18n="cg.c3">Tarred wood</span><span class="sw__hex">#2C2925</span><span class="sw__role" data-i18n="cg.c3r">Text and logo</span></li>
+                <li style="--c:#8E8476;--t:#1F1C19"><span class="sw__name" data-i18n="cg.c4">Silvered wood</span><span class="sw__hex">#8E8476</span><span class="sw__role" data-i18n="cg.c4r">Lines, support text</span></li>
+                <li style="--c:#93603F;--t:#FFFFFF"><span class="sw__name" data-i18n="cg.c5">Rust</span><span class="sw__hex">#93603F</span><span class="sw__role" data-i18n="cg.c5r">Accent, warmth</span></li>
+                <li style="--c:#3D5866;--t:#FFFFFF"><span class="sw__name" data-i18n="cg.c6">Baltic Sea</span><span class="sw__hex">#3D5866</span><span class="sw__role" data-i18n="cg.c6r">Accent, data</span></li>
+                <li style="--c:#AEBFC2;--t:#1F1C19"><span class="sw__name" data-i18n="cg.c7">Sea mist</span><span class="sw__hex">#AEBFC2</span><span class="sw__role" data-i18n="cg.c7r">Calm surfaces</span></li>
+                <li style="--c:#4E5A45;--t:#FFFFFF"><span class="sw__name" data-i18n="cg.c8">Pine</span><span class="sw__hex">#4E5A45</span><span class="sw__role" data-i18n="cg.c8r">Accent, nature</span></li>
+              </ul>
+            </figure>
+            <p data-i18n="cg.d4">The typography fits together in the same way, with one family in two widths and two supporting typefaces.</p>
+            <ul class="step__list">
+              <li data-i18n="cg.t.l1"><strong>Archivo Expanded.</strong> The logo and short headings in capitals. Wide and low, like a lying volume.</li>
+              <li data-i18n="cg.t.l2"><strong>Archivo.</strong> Headings. The same family as the logo, in normal width.</li>
+              <li data-i18n="cg.t.l3"><strong>IBM Plex Mono.</strong> Labels, measurements and open climate data, like notes on a drawing.</li>
+              <li data-i18n="cg.t.l4"><strong>Inter.</strong> Body text and longer texts.</li>
+            </ul>
+            <figure class="figure cg-typo">
+              <img src="../images/common-ground/typography.png" width="1130" height="738" alt="Type specimens for Archivo Expanded, Archivo, IBM Plex Mono and Inter" data-i18n-attr="alt:cg.typoAlt" loading="lazy" decoding="async">
+            </figure>
+            <p data-i18n="cg.d5">All three are Google Fonts and open source, so they are free to use and easy for the studio to take over.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Resultatet ===== -->
+    <section class="case" aria-labelledby="case-result">
+      <h2 class="case__heading" id="case-result" data-reveal data-i18n="case.result">The result</h2>
+      <div class="case__body">
+        <p class="case__text" data-reveal data-i18n="cg.r1">The result is Common Ground, a symbol and an identity that show what the studio stands for. The video shows the way from the first sketches to the finished logo.</p>
+        <p class="case__text" data-reveal data-i18n="cg.r2">The identity is made to be used, not just to hang on a wall. The same symbol appears in concrete, glass, paper, metal and silicone.</p>
+        <figure class="figure figure--video" data-reveal>
+          <video src="../videos/common-ground.mp4" poster="../images/common-ground/video-poster.jpg" controls playsinline preload="metadata" aria-label="The process video, from first sketch to finished logo" data-i18n-attr="aria-label:cg.videoLabel"></video>
+          <figcaption data-i18n="cg.videoCaption">From first sketch to finished logo. Turn the sound on.</figcaption>
+        </figure>
+
+        <h3 class="case__sub" data-reveal data-i18n="cg.h.use">In use</h3>
+        <figure class="figure cg-use" data-reveal>
+          <img src="../images/common-ground/cube-alvar.jpg" width="1376" height="768" alt="A concrete cube on the limestone plain of Gotland, with the symbol cast as a relief" data-i18n-attr="alt:cg.use.cube" loading="lazy" decoding="async" class="cg-use__wide">
+          <img src="../images/common-ground/entrance-glass.jpg" width="1600" height="900" alt="The studio’s entrance with the symbol frosted into the glass door" data-i18n-attr="alt:cg.use.glass" loading="lazy" decoding="async">
+          <img src="../images/common-ground/entrance-concrete.jpg" width="1600" height="900" alt="The entrance with the name on the glass and the symbol cast in concrete beside the door" data-i18n-attr="alt:cg.use.concrete" loading="lazy" decoding="async">
+          <img src="../images/common-ground/magazine-cover.jpg" width="940" height="1080" alt="The cover of the magazine “Platser vi delar”, with the logo on a photo of a bunker at Bungenäs" data-i18n-attr="alt:cg.use.cover" loading="lazy" decoding="async">
+          <img src="../images/common-ground/magazine-spread.jpg" width="980" height="1080" alt="A spread in the magazine, with the symbol as a large outline behind the text" data-i18n-attr="alt:cg.use.spread" loading="lazy" decoding="async">
+          <figcaption data-i18n="cg.useCaption">The symbol in its most literal form, cast in concrete, and in the magazine where every project gets its own voice but a shared signature.</figcaption>
+        </figure>
+
+        <h3 class="case__sub" data-reveal data-i18n="cg.h.keep">Things you keep</h3>
+        <figure class="figure cg-keep" data-reveal>
+          <img src="../images/common-ground/prop-pens.jpg" width="1024" height="1024" alt="Two pens where the logo crosses the edge" data-i18n-attr="alt:cg.keep.pens" loading="lazy" decoding="async">
+          <img src="../images/common-ground/prop-helmet.jpg" width="1024" height="1024" alt="A blue helmet for the building site with the symbol on the front" data-i18n-attr="alt:cg.keep.helmet" loading="lazy" decoding="async">
+          <img src="../images/common-ground/prop-pen-holder.jpg" width="1024" height="1024" alt="A concrete pen holder with the symbol cast into it" data-i18n-attr="alt:cg.keep.holder" loading="lazy" decoding="async">
+          <img src="../images/common-ground/prop-seed-cube.jpg" width="1024" height="1024" alt="A seed cube with wildflowers from Gotland, called “Plantera en plats”" data-i18n-attr="alt:cg.keep.seed" loading="lazy" decoding="async">
+          <img src="../images/common-ground/prop-ice-tray.jpg" width="1200" height="533" alt="An ice cube tray and ice cubes with the symbol" data-i18n-attr="alt:cg.keep.ice" loading="lazy" decoding="async" class="cg-keep__wide">
+          <img src="../images/common-ground/prop-tape-measure.jpg" width="1200" height="533" alt="A tape measure where the tape comes out of the logo" data-i18n-attr="alt:cg.keep.tape" loading="lazy" decoding="async" class="cg-keep__wide">
+          <figcaption data-i18n="cg.keepCaption">What you hand out instead of a business card. Same symbol in metal, concrete, paper and silicone, and things people actually keep.</figcaption>
+        </figure>
+
+        <h3 class="case__sub" data-reveal data-i18n="cg.h.digital">Digital</h3>
+        <figure class="figure figure--video" data-reveal>
+          <video src="../videos/common-ground-cursor.mp4" poster="../images/common-ground/cursor-poster.jpg" muted loop playsinline preload="none" data-lazy-play aria-label="The cube turns towards the cursor" data-i18n-attr="aria-label:cg.cursorLabel"></video>
+          <figcaption data-i18n="cg.cursorCaption">A digital concept where the cube follows the cursor and turns towards it, like a building you walk around. It could live on the studio’s homepage.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Lärdomar ===== -->
+    <section class="case" aria-labelledby="case-learned">
+      <h2 class="case__heading" id="case-learned" data-reveal data-i18n="case.learned">What I learned</h2>
+      <div class="case__body">
+        <ul class="step__list case__list" data-reveal>
+          <li data-i18n="cg.l.l1"><strong>Test everything.</strong> If you get an idea, it is important to get it out of your head and try it.</li>
+          <li data-i18n="cg.l.l2"><strong>Save every idea.</strong> Even if it is not 100 % good, a small part of it can often be something to build on.</li>
+          <li data-i18n="cg.l.l3"><strong>Let the brief steer.</strong> When every choice can be traced back to the brief, it is easier to explain and to defend.</li>
+          <li data-i18n="cg.l.l4"><strong>One symbol, many forms.</strong> A simple, strong shape works in concrete, glass, paper and on screen, so the identity gets used and not just shown.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Vidare ===== -->
+    <section class="project__next" aria-labelledby="next-title">
+      <div class="project__next-inner" data-reveal>
+        <h2 id="next-title" data-i18n="next.title">Want to see more?</h2>
+        <div class="project__next-buttons">
+          <a class="button button--primary" href="../index.html#projects" data-i18n="next.projects">More projects</a>
+          <a class="button button--secondary" href="../index.html#contact" data-i18n="talk">Let's talk</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer--page">
+    <p data-i18n="footer">© 2026 Simon Strandh · UX / UI designer in Gothenburg, Sweden</p>
+  </footer>
+
+  <p class="sr-only" role="status" data-lang-status></p>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
