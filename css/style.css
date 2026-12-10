@@ -1374,13 +1374,14 @@ html.modal-open { overflow: hidden; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 14px 20px;
   margin-top: 4px;
 }
 
 .form__note {
-  max-width: 15rem;
+  flex: 1 1 100%; /* texten tar hela bredden, knappen hamnar under */
+  max-width: none;
   font-size: 13px;
   line-height: 1.4;
   color: #64748b;
