@@ -2419,7 +2419,7 @@ html.nav-persist .nav__lang { opacity: 1; transform: none; }
 .figure--video video.cg-video--white { background: #fff; }
 
 /* Typsnitt som en liten tabell, som i presentationen. Under ca 34 rem hamnar informationen under provtexten. */
-.cg-type { container-type: inline-size; max-width: 44rem; margin: 0; padding: 0; list-style: none; border-top: 1px solid #d6d3cc; color: #2c2925; }
+.cg-type { container-type: inline-size; max-width: none; margin: 0; padding: 0; list-style: none; border-top: 1px solid #d6d3cc; color: #2c2925; }
 .cg-type .cg-type__row { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: 8px 28px; padding: 22px 0; border-bottom: 1px solid #d6d3cc; }
 .cg-type .cg-type__sample { margin: 0; color: #2c2925; text-wrap: balance; }
 .cg-type .cg-type__info { display: grid; gap: 6px; }
