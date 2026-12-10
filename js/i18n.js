@@ -275,7 +275,7 @@
     "cg.u.l3": "<strong>Konkurrenterna.</strong> White, Skälsö, Tengbom, Kjellander Sjöberg och Snøhetta. Skälsö Arkitekter, en gotländsk studio med rå och platsnära arkitektur, ligger närmast i uttryck. Det största problemet är inte en annan byrå utan ett vanligt sätt att bygga, totalentreprenader där arkitekten väljs på pris och ingen frågar dem som ska använda huset.",
     "cg.u.l4": "<strong>Platsen.</strong> Hela projektet är inspirerat av Bungenäs på Gotland, ett gammalt kalkbrott och militärområde som har blivit en plats att leva på. Det är rått, kargt och tidlöst, och ett bevis på att man kan bygga vidare på det som redan finns.",
     "cg.e1": "Jag började brett och slutade med att leta efter en enda form som säger både arkitektur och möten. Hela processen finns i videon längre ner.",
-    "cg.e.l1": "<strong>Berg.</strong> Bergsformer, bergslinjer och rivet papper. De kändes som friluftsklädesmärken.",
+    "cg.e.l1": "<strong>Berg.</strong> Bergsformer och bergslinjer. En idé jag hade svårt att släppa, med många fina former men som aldrig blev helt 100 %. Många skisser kändes mer som friluftsmärken än en arkitektbyrå.",
     "cg.e.l2": "<strong>Bokstäver, hus och fönster.</strong> C och G som pilar och penseldrag, ett hus och ett fönster i tunna linjer, och gatumarkeringar.",
     "cg.e.l3": "<strong>För abstrakt, för generiskt eller för hårt.</strong> Vissa märken sa ingenting, vissa kunde vara vem som helst, och andra kändes mer som en byggfirma än en arkitektbyrå.",
     "cg.e.l4": "<strong>Perspektiv.</strong> Vändpunkten var att lägga C och G på en yta i perspektiv och fråga om det blir en kub. Det blev det, vriden 13 grader.",
