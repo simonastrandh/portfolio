@@ -271,7 +271,7 @@
     "cg.ch3": "Uppdraget blev därför att ge Common Ground en identitet som är lika tydlig och lika hållbar som husen de bygger.",
     "cg.u1": "Jag började med briefen och med vem byrån konkurrerar med.",
     "cg.u.l1": "<strong>Briefen.</strong> Jag skrev tio frågor om byrån. Eftersom hela projektet är ett koncept och byrån inte finns på riktigt svarade jag själv på dem, för att få en tydlig bild av vilka de är och vart vi ska sikta.",
-    "cg.u.l2": "<strong>Tre ord.</strong> Modig, långlivad och gemenskap. De fungerade som ett filter för varje beslut, och gemenskap är kärnan, eftersom det är vad sloganen handlar om.",
+    "cg.u.l2": "<strong>Tre ord.</strong> Jag tog själv fram tre ord som beskriver bolaget, modig, långlivad och gemenskap. I branding-processen fungerade de som ett filter för varje beslut, så att jag hela tiden gick åt rätt håll.",
     "cg.u.l3": "<strong>Konkurrenterna.</strong> White, Skälsö, Tengbom, Kjellander Sjöberg och Snøhetta. Skälsö Arkitekter, en gotländsk studio med rå och platsnära arkitektur, ligger närmast i uttryck. Den dolda konkurrenten är totalentreprenader, där arkitekten väljs på pris och ingen frågar brukarna.",
     "cg.u.l4": "<strong>Platsen.</strong> Bungenäs på Gotland, ett gammalt kalkbrott och militärområde som har blivit en plats att leva på. Det är rått, kargt och tidlöst, och ett bevis på att man kan bygga vidare på det som redan finns.",
     "cg.e1": "Jag började brett och slutade med att leta efter en enda form som säger både arkitektur och möten. Hela processen finns i videon längre ner.",
