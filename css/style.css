@@ -2378,8 +2378,6 @@ html.nav-persist .nav__lang { opacity: 1; transform: none; }
 .sw__name { font-size: 15px; font-weight: 800; }
 .sw__hex { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; }
 .sw__role { font-size: 12px; opacity: 0.9; }
-.cg-typo { max-width: 40rem; }
-.cg-typo img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.1); }
 .cg-use, .cg-keep { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 44rem; }
 .cg-use img, .cg-keep img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
 .cg-use__wide, .cg-keep__wide { grid-column: 1 / -1; }
@@ -2407,10 +2405,30 @@ html.nav-persist .nav__lang { opacity: 1; transform: none; }
   filter: drop-shadow(0 24px 22px rgba(15, 23, 42, 0.24)) drop-shadow(0 4px 6px rgba(15, 23, 42, 0.16));
   transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.project__photo.is-wide { width: min(calc(var(--s) * 3 / 2), 92cqw); /* 3:2, det enda talet att ändra om den ska bli bredare eller smalare */ }
+/* Bara på bredare skärmar. På mobil förblir bilden en kvadrat. */
+@media (min-width: 801px) {
+  .project__photo.is-wide { width: min(calc(var(--s) * 3 / 2), 92cqw); /* 3:2, det enda talet att ändra om den ska bli bredare eller smalare */ }
+}
 .project__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (prefers-reduced-motion: reduce) { .project__photo { transition: none; } }
 
 /* Videorna är exakt 16:9 och har egen bakgrund, så att inga mörka remsor syns över och under */
 .figure--video video.cg-video { aspect-ratio: 16 / 9; background: #f4f3ee; }
 .figure--video video.cg-video--white { background: #fff; }
+
+/* Typsnitt som en liten tabell, som i presentationen. Under ca 34 rem hamnar informationen under provtexten. */
+.cg-type { container-type: inline-size; max-width: 44rem; margin: 0; padding: 0; list-style: none; border-top: 1px solid #d6d3cc; color: #2c2925; }
+.cg-type .cg-type__row { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: 8px 28px; padding: 22px 0; border-bottom: 1px solid #d6d3cc; }
+.cg-type .cg-type__sample { margin: 0; color: #2c2925; text-wrap: balance; }
+.cg-type .cg-type__info { display: grid; gap: 6px; }
+.cg-type .cg-type__name, .cg-type .cg-type__spec { margin: 0; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 12px; line-height: 1.5; letter-spacing: 0.04em; text-transform: uppercase; }
+.cg-type .cg-type__name { font-weight: 500; color: #93603f; }
+.cg-type .cg-type__desc { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.45; color: #55514b; }
+.cg-type .cg-type__spec { color: #8e8476; }
+.cg-type .cg-type__row--1 .cg-type__sample { font-family: Archivo, sans-serif; font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 700; font-size: clamp(24px, 8cqi, 52px); line-height: 1.05; letter-spacing: 0.05em; text-transform: uppercase; }
+.cg-type .cg-type__row--2 .cg-type__sample { font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(30px, 10cqi, 64px); line-height: 1.05; letter-spacing: -0.035em; }
+.cg-type .cg-type__row--3 .cg-type__sample { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-weight: 500; font-size: clamp(15px, 3.6cqi, 24px); line-height: 1.4; }
+.cg-type .cg-type__row--4 .cg-type__sample { font-family: Inter, system-ui, sans-serif; font-weight: 400; font-size: clamp(17px, 3.8cqi, 26px); line-height: 1.4; }
+@container (max-width: 34rem) {
+  .cg-type .cg-type__row { grid-template-columns: minmax(0, 1fr); }
+}
