@@ -355,6 +355,7 @@
     "cg.cursorCaption": "Ett digitalt koncept där kuben följer muspekaren och vrids mot den, som en byggnad man går runt. Den skulle kunna leva på byråns startsida.",
     "cg.l.l1": "<strong>Testa allt.</strong> Får man en idé är det viktigt att få ut den ur huvudet och prova den.",
     "cg.l.l2": "<strong>Spara varje idé.</strong> Även om den inte är 100 % bra kan en liten del av den ofta bli något att bygga vidare på.",
+    "cg.l.l5": "<strong>Våga släppa en idé.</strong> Gå vidare i stället för att köra fast på en idé bara för att man själv gillar den, särskilt om den inte passar varumärket.",
     "cg.l.l3": "<strong>Låt briefen styra.</strong> När varje val går att koppla tillbaka till briefen är det lättare att förklara och försvara.",
     "cg.l.l4": "<strong>En symbol, många former.</strong> En enkel, stark form fungerar i betong, glas, papper och på skärm, så identiteten blir använd och inte bara visad.",
     "eko.pagetitle": "Ekopeak AB – Simon Strandh",
