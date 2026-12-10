@@ -2419,14 +2419,14 @@ html.nav-persist .nav__lang { opacity: 1; transform: none; }
 .figure--video video.cg-video--white { background: #fff; }
 
 /* Typsnitt som en liten tabell, som i presentationen. Under ca 34 rem hamnar informationen under provtexten. */
-.cg-type { container-type: inline-size; max-width: none; margin: 0; padding: 0; list-style: none; border-top: 1px solid #d6d3cc; color: #2c2925; }
-.cg-type .cg-type__row { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: 8px 28px; padding: 22px 0; border-bottom: 1px solid #d6d3cc; }
-.cg-type .cg-type__sample { margin: 0; color: #2c2925; text-wrap: balance; }
-.cg-type .cg-type__info { display: grid; gap: 6px; }
-.cg-type .cg-type__name, .cg-type .cg-type__spec { margin: 0; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 12px; line-height: 1.5; letter-spacing: 0.04em; text-transform: uppercase; }
-.cg-type .cg-type__name { font-weight: 500; color: #93603f; }
-.cg-type .cg-type__desc { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.45; color: #55514b; }
-.cg-type .cg-type__spec { color: #8e8476; }
+.cg-type { container-type: inline-size; max-width: none; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-border); color: var(--color-text); }
+.cg-type .cg-type__row { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: 8px 28px; padding: 22px 0; border-bottom: 1px solid var(--color-border); }
+.cg-type .cg-type__sample { margin: 0; color: var(--color-text); text-wrap: balance; }
+.cg-type .cg-type__info { display: grid; gap: 4px; }
+/* Informationen har samma typsnitt och färger som resten av sidan. Bara provtexterna visar de riktiga typsnitten. */
+.cg-type .cg-type__name { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.4; color: var(--color-text); }
+.cg-type .cg-type__desc { margin: 0; font-size: 16px; line-height: 1.5; color: #475569; }
+.cg-type .cg-type__spec { margin: 0; font-size: 14px; line-height: 1.5; color: #64748b; }
 .cg-type .cg-type__row--1 .cg-type__sample { font-family: Archivo, sans-serif; font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 700; font-size: clamp(24px, 8cqi, 52px); line-height: 1.05; letter-spacing: 0.05em; text-transform: uppercase; }
 .cg-type .cg-type__row--2 .cg-type__sample { font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(30px, 10cqi, 64px); line-height: 1.05; letter-spacing: -0.035em; }
 .cg-type .cg-type__row--3 .cg-type__sample { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-weight: 500; font-size: clamp(15px, 3.6cqi, 24px); line-height: 1.4; }
