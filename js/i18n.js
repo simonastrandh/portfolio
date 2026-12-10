@@ -278,7 +278,6 @@
     "cg.e.l1": "<strong>Berg.</strong> Bergsformer och bergslinjer. En idé jag hade svårt att släppa, med många fina former men som aldrig blev helt 100 %. Många skisser kändes mer som friluftsmärken än en arkitektbyrå.",
     "cg.e.l2": "<strong>Bokstäver.</strong> Jag försökte lägga in C:et och G:et i bland annat bergsformer och runt varandra. Många kändes som byggfirmor, men jag började komma närmare rätt riktning. Till slut hittade jag en logga byggd av bokstäverna, mer om den längre ner.",
     "cg.e.l3": "<strong>För abstrakt eller för generiskt.</strong> Vissa märken sa ingenting och vissa kunde vara vem som helst. Jag behövde en logotyp som sa både arkitektbyrå och vad för sorts byrå de är.",
-    "cg.e.l4": "<strong>Perspektiv.</strong> Vändpunkten var att lägga C och G på en yta i perspektiv och fråga om det blir en kub. Det blev det, vriden 13 grader.",
     "cg.processLabel": "Sex skisser från processen",
     "cg.p1": "En skiss med anteckningen “för abstrakt?”",
     "cg.p2": "Ett berg med anteckningen “för generiskt?”",
