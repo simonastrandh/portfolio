@@ -270,7 +270,7 @@
     "cg.ch2": "Problemet är inte kvaliteten, det är synligheten. Med byråns egna ord, “våra byggnader sticker ut, inte vårt brand”.",
     "cg.ch3": "Uppdraget blev därför att ge Common Ground en identitet som är lika tydlig och lika hållbar som husen de bygger.",
     "cg.u1": "Jag började med briefen och med vem byrån konkurrerar med.",
-    "cg.u.l1": "<strong>Briefen.</strong> Jag svarade på briefens tio frågor om byrån, dess målgrupper och dess mål.",
+    "cg.u.l1": "<strong>Briefen.</strong> Jag skrev tio frågor om byrån. Eftersom hela projektet är ett koncept och byrån inte finns på riktigt svarade jag själv på dem, för att få en tydlig bild av vilka de är och vart vi ska sikta.",
     "cg.u.l2": "<strong>Tre ord.</strong> Modig, långlivad och gemenskap. De fungerade som ett filter för varje beslut, och gemenskap är kärnan, eftersom det är vad sloganen handlar om.",
     "cg.u.l3": "<strong>Konkurrenterna.</strong> White, Skälsö, Tengbom, Kjellander Sjöberg och Snøhetta. Skälsö Arkitekter, en gotländsk studio med rå och platsnära arkitektur, ligger närmast i uttryck. Den dolda konkurrenten är totalentreprenader, där arkitekten väljs på pris och ingen frågar brukarna.",
     "cg.u.l4": "<strong>Platsen.</strong> Bungenäs på Gotland, ett gammalt kalkbrott och militärområde som har blivit en plats att leva på. Det är rått, kargt och tidlöst, och ett bevis på att man kan bygga vidare på det som redan finns.",
