@@ -939,8 +939,17 @@
     rail.style.setProperty("--body-height", tallest + "px");
   }
 
-  showIndex(0);
+  // Mittenkortet är i fokus från början, så att det finns kort på båda sidor
+  const startIndex = Math.floor((total - 1) / 2);
+  showIndex(startIndex);
   measureText();
+  function scrollToStart() {
+    if (s.mode !== "idle") return;
+    apply(snapPoints()[startIndex]);
+    showIndex(startIndex);
+  }
+  scrollToStart();
+  window.addEventListener("load", scrollToStart, { once: true });
   // Svenska och engelska texter är olika långa, så den längsta panelen mäts om när språket byts
   document.addEventListener("i18n:change", function () { measureText(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureText);
