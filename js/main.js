@@ -788,14 +788,35 @@
       "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;border-radius:16px 16px 0 0;";
 
     const zoomImage = document.createElement("img");
-    zoomImage.src = image.currentSrc || image.src;
     zoomImage.alt = "";
-    zoom.appendChild(zoomImage);
+    // Projekt med ett foto som blir bredare (Common Ground): fotot breddas i samma rörelse som bakgrunden växer
+    const widePhoto = image.dataset.widePhoto ? new URL(image.dataset.widePhoto, location.href).href : "";
+    let photo = null;
+    let photoFrames = null;
+    if (widePhoto) {
+      photo = document.createElement("div");
+      photo.className = "zoom__photo";
+      zoomImage.src = widePhoto;
+      photo.appendChild(zoomImage);
+      zoom.appendChild(photo);
+      // Samma mått som .project__photo i CSS: en kvadrat på min(84 % av höjden, 73 % av bredden), som på bredare skärmar blir 3:2
+      const s0 = Math.min(r.height * 0.84, r.width * 0.73);
+      const s1 = Math.min(target.height * 0.84, target.width * 0.73);
+      const w1 = window.matchMedia("(min-width: 801px)").matches ? Math.min(s1 * 1.5, target.width * 0.92) : s1;
+      photo.style.cssText = "width:" + s0 + "px;height:" + s0 + "px;border-radius:" + s0 * 0.063 + "px;";
+      photoFrames = [
+        { width: s0 + "px", height: s0 + "px", borderRadius: s0 * 0.063 + "px" },
+        { width: w1 + "px", height: s1 + "px", borderRadius: s1 * 0.063 + "px" },
+      ];
+    } else {
+      zoomImage.src = image.currentSrc || image.src;
+      zoom.appendChild(zoomImage);
+    }
 
     // Hovrar man kortet är bilden lite förstorad. Kopian börjar på samma storlek så att inget hoppar.
     const hoverTransform = getComputedStyle(image).transform;
     if (hoverTransform && hoverTransform !== "none") {
-      zoomImage.animate([{ transform: hoverTransform }, { transform: "none" }], { duration: 350, easing: "ease-out", fill: "forwards" });
+      (photo || zoomImage).animate([{ transform: hoverTransform }, { transform: "none" }], { duration: 350, easing: "ease-out", fill: "forwards" });
     }
 
     // Taggarna på bilden följer med in och tonas bort tidigt
@@ -817,6 +838,7 @@
       ],
       { duration: ZOOM_MS, easing: "cubic-bezier(0.65, 0, 0.25, 1)", fill: "forwards" }
     );
+    if (photo) photo.animate(photoFrames, { duration: ZOOM_MS, easing: "cubic-bezier(0.65, 0, 0.25, 1)", fill: "forwards" });
 
     let gone = false;
     function go() {
@@ -825,7 +847,7 @@
       try {
         sessionStorage.setItem(
           "projectZoom",
-          JSON.stringify({ src: zoomImage.src, t: Date.now(), rect: { left: target.left, top: target.top, width: target.width, height: target.height } })
+          JSON.stringify({ src: zoomImage.src, wide: !!photo, t: Date.now(), rect: { left: target.left, top: target.top, width: target.width, height: target.height } })
         );
       } catch (e) {}
       window.location.href = url;
@@ -1537,15 +1559,15 @@
     widened = true;
     requestAnimationFrame(function () { requestAnimationFrame(function () { photo.classList.add("is-wide"); }); });
   }
-  if (!root.classList.contains("is-arriving")) {
-    // Direkt besök eller omladdning. Kort väntan så att det syns att den växer
-    setTimeout(widen, 450);
+  if (root.classList.contains("is-arriving")) {
+    // Kommer man från kortet breddades fotot redan under övergången, så här är det brett direkt utan animation
+    widened = true;
+    photo.style.transition = "none";
+    photo.classList.add("is-wide");
+    photo.offsetWidth; // sätt bredden innan övergången slås på igen
+    photo.style.transition = "";
     return;
   }
-  // Kommer man från kortet väntar den tills kopian av kortbilden har lagt sig på plats
-  const observer = new MutationObserver(function () {
-    if (!root.classList.contains("is-arriving")) { observer.disconnect(); setTimeout(widen, 150); }
-  });
-  observer.observe(root, { attributes: true, attributeFilter: ["class"] });
-  setTimeout(widen, 4000); // reserv
+  // Direkt besök eller omladdning. Kort väntan så att det syns att den växer
+  setTimeout(widen, 450);
 })();

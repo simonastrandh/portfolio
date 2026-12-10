@@ -2403,7 +2403,8 @@ html.nav-persist .nav__lang { opacity: 1; transform: none; }
   border-radius: calc(var(--s) * 0.063);
   overflow: hidden;
   background: #cfd6dd;
-  filter: drop-shadow(0 24px 22px rgba(15, 23, 42, 0.24)) drop-shadow(0 4px 6px rgba(15, 23, 42, 0.16));
+  /* box-shadow i stället för filter: drop-shadow, som måste räknas om varje bildruta medan fotot breddas och gör det ryckigt */
+  box-shadow: 0 24px 40px -8px rgba(15, 23, 42, 0.28), 0 4px 10px rgba(15, 23, 42, 0.14);
   transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 /* Bara på bredare skärmar. På mobil förblir bilden en kvadrat. */
@@ -2432,4 +2433,21 @@ html.nav-persist .nav__lang { opacity: 1; transform: none; }
 .cg-type .cg-type__row--4 .cg-type__sample { font-family: Inter, system-ui, sans-serif; font-weight: 400; font-size: clamp(17px, 3.8cqi, 26px); line-height: 1.4; }
 @container (max-width: 34rem) {
   .cg-type .cg-type__row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Fotot i kopian under övergången från kortet (Common Ground). Samma utseende som .project__photo. */
+.zoom .zoom__photo {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  overflow: hidden;
+  background: #cfd6dd;
+  box-shadow: 0 24px 40px -8px rgba(15, 23, 42, 0.28), 0 4px 10px rgba(15, 23, 42, 0.14);
+}
+.zoom .zoom__photo img { position: static; width: 100%; height: 100%; object-fit: cover; filter: none; }
+/* På projektsidan ligger kopian redan i sin slutstorlek, mätt mot kopians egen storlek */
+.zoom--arriving { container-type: size; }
+.zoom .zoom__photo--arrived { --s: min(84cqh, 73cqw); width: var(--s); height: var(--s); border-radius: calc(var(--s) * 0.063); }
+@media (min-width: 801px) {
+  .zoom .zoom__photo--arrived { width: min(calc(var(--s) * 3 / 2), 92cqw); }
 }

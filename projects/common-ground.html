@@ -45,7 +45,14 @@
       var coverImage = document.createElement("img");
       coverImage.src = window.__projectZoom.src;
       coverImage.alt = "";
-      cover.appendChild(coverImage);
+      if (window.__projectZoom.wide) {
+        var coverPhoto = document.createElement("div");
+        coverPhoto.className = "zoom__photo zoom__photo--arrived";
+        coverPhoto.appendChild(coverImage);
+        cover.appendChild(coverPhoto);
+      } else {
+        cover.appendChild(coverImage);
+      }
       document.body.appendChild(cover);
     }
   </script>
