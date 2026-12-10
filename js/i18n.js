@@ -294,7 +294,7 @@
     "cg.logosLabel": "Common Grounds logotyp i sina versioner",
     "cg.logosAlt": "Common Grounds logotyp i sina versioner. Den primära logotypen i mörkbrunt på kalksten, den negativa logotypen i kalksten på mörkbrunt, och symbolen på Östersjöblått och på rost.",
     "cg.logosCaption": "Den primära logotypen, den negativa versionen och symbolen ensam.",
-    "cg.d3": "Färgerna kommer från Bungenäs, från kalksten och betong till Östersjön och tall. En lugn grund och en mörk struktur, med en accent i taget, i proportionerna 60 % grund, 30 % struktur och 10 % accent.",
+    "cg.d3": "Färgerna kommer från Bungenäs. De är inspirerade av materialet i området. Bland annat kalksten, betong, Östersjön och tall. Det ger en lugn grund med en mörk struktur och intressanta accentfärger.",
     "cg.c1": "Kalksten",
     "cg.c1r": "Bakgrund",
     "cg.c2": "Betong",
