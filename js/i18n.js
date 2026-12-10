@@ -267,7 +267,7 @@
     "cg.role": "Varumärkesdesigner",
     "cg.tools": "Illustrator",
     "cg.ch1": "Common Ground är en påhittad arkitektbyrå i Stockholm med 25 medarbetare. De ritar hållbara kontor och offentliga byggnader i ärliga, lokala material. Det här är ett konceptprojekt.",
-    "cg.ch2": "Problemet är inte kvaliteten, det är synligheten. Med byråns egna ord, “våra byggnader sticker ut, inte vårt brand”. Alla säger “hållbar arkitektur”, så allt börjar se likadant ut.",
+    "cg.ch2": "Problemet är inte kvaliteten, det är synligheten. Med byråns egna ord, “våra byggnader sticker ut, inte vårt brand”.",
     "cg.ch3": "Uppdraget blev därför att ge Common Ground en identitet som är lika tydlig och lika hållbar som husen de bygger.",
     "cg.u1": "Jag började med briefen och med vem byrån konkurrerar med.",
     "cg.u.l1": "<strong>Briefen.</strong> Jag svarade på briefens tio frågor om byrån, dess målgrupper och dess mål.",
