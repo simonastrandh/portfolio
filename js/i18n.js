@@ -289,7 +289,7 @@
     "cg.d1": "Kuben med C och G blev symbolen.",
     "cg.d.l1": "<strong>Kuben.</strong> En volym, en byggnad och en grund att stå på.",
     "cg.d.l2": "<strong>Hörnet.</strong> Där två väggar möts. Den gemensamma marken, bokstavligen.",
-    "cg.d.l3": "<strong>C + G.</strong> C:et fortsätter runt hörnet och blir ett G. Två bokstäver i en form, två ord i ett namn.",
+    "cg.d.l3": "<strong>C + G.</strong> C:et möter spetsen av G:et runt hörnet, så att två bokstäver blir en form.",
     "cg.d2": "Två ord blir en form och två väggar blir ett möte. Det är sloganen “Vi ritar inte bara hus, vi ritar möten” i en symbol.",
     "cg.logosLabel": "Common Grounds logotyp i sina versioner",
     "cg.logoPrimaryAlt": "Den primära logotypen, kubsymbolen ovanför ordmärket COMMON — GROUND, i mörkbrunt på kalksten",
