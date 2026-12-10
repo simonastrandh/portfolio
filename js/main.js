@@ -1514,8 +1514,10 @@
   const observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
-        const playing = entry.target.play();
-        if (playing && playing.catch) playing.catch(function () {});
+        const video = entry.target;
+        const playing = video.play();
+        // Blockeras uppspelningen (till exempel i strömsparläge) syns uppspelningsknappar, så att man kan starta den själv
+        if (playing && playing.catch) playing.catch(function () { video.controls = true; });
       } else {
         entry.target.pause();
       }
