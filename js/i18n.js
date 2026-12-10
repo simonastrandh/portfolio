@@ -292,7 +292,7 @@
     "cg.d.l3": "<strong>C + G.</strong> På framsidan har vi ett C, för Common. Som i rätt vinkel fortsätter runt hörnet och sluter sig till spetsen av ett G, för Ground.",
     "cg.d2": "Två ord blir en form och två väggar blir ett möte. Det är sloganen “Vi ritar inte bara hus, vi ritar möten” i en symbol.",
     "cg.logosLabel": "Common Grounds logotyp i sina versioner",
-    "cg.logosAlt": "Common Grounds logotyp i sina versioner. Den primära logotypen i mörkbrunt på kalksten, den negativa logotypen i kalksten på mörkbrunt, och symbolen på Östersjöblått och på rost.",
+    "cg.logosAlt": "Common Grounds logotyp i sina versioner. Den primära logotypen i mörkbrunt på kalksten, den negativa logotypen i kalksten på mörkbrunt, och symbolen på Östersjöblått och på betonggrått.",
     "cg.logosCaption": "Den primära logotypen, den negativa versionen och symbolen ensam.",
     "cg.d3": "Färgerna kommer från Bungenäs. De är inspirerade av materialet i området. Bland annat kalksten, betong, Östersjön och tall. Det ger en lugn grund med en mörk struktur och intressanta accentfärger.",
     "cg.c1": "Kalksten",
