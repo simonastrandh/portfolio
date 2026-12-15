@@ -290,8 +290,9 @@ body {
 }
 
 /* Kortbredden följer sektionens bredd (en container query kan bara styra barn) */
-.rail__scroller { --rail-card: 19rem; }
-@container (min-width: 28rem) { .rail__scroller { --rail-card: 21rem; } }
+/* På smala skärmar är korten högst 74 % av bredden, så att nästa och förra kortet syns i kanterna och visar att man kan scrolla */
+.rail__scroller { --rail-card: min(19rem, 74cqw); }
+@container (min-width: 28rem) { .rail__scroller { --rail-card: min(21rem, 74cqw); } }
 @container (min-width: 48rem) { .rail__scroller { --rail-card: 24rem; } }
 
 .rail__header {
