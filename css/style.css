@@ -447,6 +447,7 @@ body {
 
 .card__tags {
   position: absolute;
+  z-index: 3; /* etiketterna ligger alltid framför bilden, både på korten och i projektens topp */
   top: 12px;
   left: 12px;
   display: flex;
@@ -1437,9 +1438,23 @@ html.modal-open { overflow: hidden; }
 
 @media (max-width: 520px) {
   .form__row { grid-template-columns: 1fr; }
-  .form__footer { flex-direction: column-reverse; align-items: stretch; }
-  .form__note { max-width: none; text-align: center; }
+  /* nowrap och flex: none, annars lägger sig knappen i en egen kolumn utanför skärmen */
+  .form__footer { flex-flow: column nowrap; align-items: stretch; }
+  .form__note { flex: none; text-align: center; }
   .form__footer .button { justify-content: center; }
+
+  /* Rutan fyller hela skärmen på mobil */
+  .modal { width: 100%; max-width: none; height: 100dvh; max-height: none; border-radius: 0; }
+  .modal__panel {
+    height: 100%;
+    max-height: none;
+    padding: 24px 20px max(24px, env(safe-area-inset-bottom));
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .modal__close { position: fixed; z-index: 2; width: 44px; height: 44px; } /* följer med när man scrollar */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1825,7 +1840,7 @@ html.modal-open { overflow: hidden; }
   filter: drop-shadow(0 24px 22px rgba(15, 23, 42, 0.24)) drop-shadow(0 4px 6px rgba(15, 23, 42, 0.16));
 }
 
-.zoom__tags { top: 12px; left: 12px; display: flex; gap: 6px; }
+.zoom__tags { z-index: 3; top: 12px; left: 12px; display: flex; gap: 6px; }
 
 /* Ankomst på projektsidan: kopian ligger där övergången slutade (platsen sätts i sidans <body>, annars täcker den
    hela skärmen) tills den riktiga bilden tar över */
