@@ -1161,12 +1161,12 @@
   }
 })();
 
-// Meddelandeformuläret: öppnas av "Send me a message" och skickas via Web3Forms (web3forms.com), som
-// vidarebefordrar meddelandet till din e-post. Lägg in din access key i WEB3FORMS_ACCESS_KEY nedan.
-// Nyckeln är avsedd att ligga öppet i sidans kod. Tills den finns skickas ingenting.
+// Meddelandeformuläret: öppnas av "Send me a message" och skickas via FormSubmit (formsubmit.co), som
+// vidarebefordrar meddelandet till mottagaren nedan. Inget konto behövs, men mottagaren måste bekräfta
+// sin adress en gång via länken i FormSubmits första mejl.
 (function () {
-  const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-  const WEB3FORMS_ACCESS_KEY = ""; // <-- din access key från web3forms.com
+  // Adressen kan bytas mot den slumpade sträng som FormSubmit skickar efter bekräftelsen
+  const FORM_ENDPOINT = "https://formsubmit.co/ajax/simon.a.strandh@gmail.com";
   const FALLBACK_EMAIL = "simon.a.strandh@gmail.com"; // visas om något går fel
   const TIMEOUT_MS = 15000;
 
@@ -1313,33 +1313,27 @@
       return;
     }
 
-    if (!WEB3FORMS_ACCESS_KEY) {
-      showError(I18N.t("notConnected"));
-      return;
-    }
-
     const name = form.elements.name.value.trim();
     const email = form.elements.email.value.trim();
     const company = form.elements.company.value.trim();
     const topic = form.elements.topic.value;
 
     const payload = {
-      access_key: WEB3FORMS_ACCESS_KEY,
-      subject: topic + " - message from " + name + (company ? " (" + company + ")" : ""),
-      from_name: "Portfolio contact form",
+      _subject: topic + " - message from " + name + (company ? " (" + company + ")" : ""),
+      _template: "table",
+      _captcha: "false",
       name: name,
-      email: email, // Web3Forms använder den som svarsadress
+      email: email, // FormSubmit använder den som svarsadress
       company: company || "-",
       topic: topic,
       message: form.elements.message.value.trim(),
-      botcheck: "",
     };
 
     setSending(true);
     const controller = new AbortController();
     const timeout = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
 
-    fetch(WEB3FORMS_ENDPOINT, {
+    fetch(FORM_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload),
@@ -1349,7 +1343,8 @@
         return response.json().then(function (json) { return { ok: response.ok, json: json }; });
       })
       .then(function (result) {
-        if (result.ok && result.json && result.json.success) {
+        // FormSubmit svarar med texten "true" eller "false"
+        if (result.ok && result.json && String(result.json.success) === "true") {
           showSuccess(name, email);
         } else {
           showError(I18N.t("failed"));
