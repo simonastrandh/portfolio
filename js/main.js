@@ -1168,7 +1168,7 @@
   // Adressen kan bytas mot den slumpade sträng som FormSubmit skickar efter bekräftelsen
   const FORM_ENDPOINT = "https://formsubmit.co/ajax/simon.a.strandh@gmail.com";
   const FALLBACK_EMAIL = "simon.a.strandh@gmail.com"; // visas om något går fel
-  const TIMEOUT_MS = 15000;
+  const TIMEOUT_MS = 60000; // FormSubmit kan svara långsamt
 
   const dialog = document.getElementById("message-dialog");
   const openers = document.querySelectorAll("[data-open-message]");
@@ -1329,14 +1329,18 @@
       message: form.elements.message.value.trim(),
     };
 
+    const data = new FormData();
+    Object.keys(payload).forEach(function (key) { data.append(key, payload[key]); });
+
     setSending(true);
     const controller = new AbortController();
     const timeout = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
 
     fetch(FORM_ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload),
+      // Som formulärdata i stället för JSON, då slipper webbläsaren göra ett extra kontrollanrop först
+      headers: { Accept: "application/json" },
+      body: data,
       signal: controller.signal,
     })
       .then(function (response) {
