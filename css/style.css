@@ -2477,3 +2477,11 @@ html.nav-persist .nav__lang { opacity: 1; transform: none; }
 .amz-nav img { border-radius: 16px; box-shadow: 0 0 0 1px #e2e8f0; }
 .amz-mobile { max-width: 48rem; }
 .amz-mobile img { border-radius: 20px; }
+
+/* Knapp till en livesida (Amazon-prototypen), med en mindre länk bredvid och en kort förklaring under */
+.project__cta { margin-top: 22px; }
+.case__body .project__cta { margin-top: 32px; }
+.project__cta-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.project__cta-link { font-size: 16px; font-weight: 600; color: var(--color-accent-dark); text-underline-offset: 3px; }
+.project__cta-link:hover { color: var(--color-text); }
+.project__cta-text { max-width: 36rem; margin-top: 10px; font-size: 15px; line-height: 1.5; color: #64748b; }
