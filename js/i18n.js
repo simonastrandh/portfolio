@@ -366,7 +366,7 @@
     "card6.alt": "En lugnare version av Amazons startsida på en laptopskärm, med en stor kampanj och en rad produkter",
     "tag.redesign": "Redesign",
     "amz.note": "Fristående koncept, inte kopplat till Amazon.",
-    "amz.tools": "Figma, HTML, CSS, JavaScript",
+    "amz.tools": "Figma",
     "amz.videoAlt": "Den lugnare Amazon-prototypen på en laptop, med startsida, sökresultat och kundvagn",
     "amz.c1": "Amazons webbplats visar så mycket som möjligt på samma gång. Allt tävlar om uppmärksamheten, vilket kan göra det tröttsamt att handla. Det här var de största problemen.",
     "amz.c.l1": "<strong>Startsidan.</strong> Ungefär 16 rutor i många starka färger visas samtidigt.",
