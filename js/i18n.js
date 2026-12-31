@@ -373,7 +373,7 @@
     "amz.c.l2": "<strong>Sökresultatet.</strong> Långa produktnamn, en bred gul knapp på varje vara, en lång filterlista och en panel för kundvagnen.",
     "amz.c.l3": "<strong>Kundvagnen.</strong> Köpet blandas med reklam för Prime och förslag på fler produkter.",
     "amz.c2": "Jag gissar att det här drabbar personer med ADHD, autism eller migrän mest, men det har jag inte testat. Målet var att göra Amazon lugnare och lättare att använda, med samma formspråk och utan att ta bort funktioner i onödan.",
-    "amz.u1": "Jag gick igenom skärmdumpar från amazon.se och tittade på vad som gjorde sidorna så röriga. Tre saker stack ut.",
+    "amz.u1": "Jag gick igenom Amazons webbplats, amazon.se, och tittade på vad som gjorde sidorna så röriga. Tre saker stack ut.",
     "amz.u.l1": "<strong>För mycket på en gång.</strong> Många saker tävlar om uppmärksamheten samtidigt.",
     "amz.u.l2": "<strong>Samma sak flera gånger.</strong> Samma funktion finns på flera ställen.",
     "amz.u.l3": "<strong>Reklam nära viktiga val.</strong> Sponsrade produkter och erbjudanden ligger nära knapparna man faktiskt behöver.",
