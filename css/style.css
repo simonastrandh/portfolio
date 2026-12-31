@@ -2477,5 +2477,3 @@ html.nav-persist .nav__lang { opacity: 1; transform: none; }
 .amz-nav img { border-radius: 16px; box-shadow: 0 0 0 1px #e2e8f0; }
 .amz-mobile { max-width: 48rem; }
 .amz-mobile img { border-radius: 20px; }
-.amz-phone { max-width: 17rem; margin-top: 28px; }
-.amz-phone video { display: block; width: 100%; height: auto; aspect-ratio: 780 / 1472; border-radius: 28px; background: #f4f4f4; box-shadow: 0 0 0 1px #e2e8f0, 0 20px 50px rgba(15, 23, 42, 0.12); }

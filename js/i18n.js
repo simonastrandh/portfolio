@@ -407,8 +407,6 @@
     "amz.ba3.afterAlt": "Den lugnare kundvagnen, grupperad efter säljare med en mätare för gratis leverans",
     "amz.mobileTitle": "På mobilen",
     "amz.mobileAlt": "Tre mobilskärmar med den lugnare startsidan, sökresultatet och kundvagnen",
-    "amz.mobileVideoAlt": "Den lugnare Amazon-prototypen på mobil, där man söker efter en mobilladdare och lägger den i kundvagnen",
-    "amz.mobileCaption": "Samma prototyp på mobilen.",
     "amz.l.l1": "<strong>Lugnare betyder inte färre funktioner.</strong> Det handlar om att visa dem vid rätt tillfälle.",
     "amz.l.l2": "<strong>Varje knapp måste förtjäna sin plats.</strong> Gör två knappar samma sak kan en av dem försvinna.",
     "amz.l.l3": "<strong>Nytt är inte automatiskt lugnare.</strong> En ny lösning måste jämföras med den gamla.",
