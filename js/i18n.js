@@ -362,7 +362,7 @@
     "amz.pagetitle": "Amazon, fast lugnare – Simon Strandh",
     "amz.metadesc": "Amazon, fast lugnare: ett designkoncept som gör Amazon mindre överstimulerande. Ett projekt av Simon Strandh, UX/UI-designer i Göteborg.",
     "card6.date": "Dec 2026",
-    "card6.text": "Hur många saker försöker sälja något till dig innan du ens har börjat söka?",
+    "card6.text": "Hur mycket försöker Amazon sälja till dig innan du ens hunnit söka?",
     "card6.alt": "En lugnare version av Amazons startsida på en laptopskärm, med en stor kampanj och en rad produkter",
     "tag.redesign": "Redesign",
     "amz.note": "Fristående koncept, inte kopplat till Amazon. Inget går att köpa.",
