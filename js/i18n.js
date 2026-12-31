@@ -367,7 +367,6 @@
     "tag.redesign": "Redesign",
     "amz.note": "Fristående koncept, inte kopplat till Amazon. Inget går att köpa.",
     "amz.try": "Testa prototypen<span class=\"sr-only\"> (öppnas i en ny flik)</span>",
-    "amz.code": "Se koden på GitHub<span class=\"sr-only\"> (öppnas i en ny flik)</span>",
     "amz.ctaText": "Klicka runt på startsidan, i sökresultatet och i kundvagnen. Prototypen fungerar på dator och mobil, på svenska och engelska.",
     "amz.tools": "Figma",
     "amz.videoAlt": "Den lugnare Amazon-prototypen på en laptop, som växlar mellan startsida, sökresultat och kundvagn",
