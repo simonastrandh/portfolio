@@ -2467,3 +2467,15 @@ html.nav-persist .nav__lang { opacity: 1; transform: none; }
 @media (min-width: 801px) {
   .zoom .zoom__photo--arrived { width: min(calc(var(--s) * 3 / 2), 92cqw); }
 }
+
+/* Amazon: före och efter bredvid varandra på bredare skärmar, under varandra på mobil */
+.compare.compare--pair { max-width: none; margin-top: 24px; }
+@media (min-width: 721px) { .compare.compare--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.compare--pair figcaption { grid-column: 1 / -1; order: -1; margin: 0; font-size: 16px; font-weight: 700; color: #0f172a; } /* namnet på vyn står ovanför paret */
+.project__note { margin-top: 4px; font-size: 14px; color: #64748b; }
+.amz-nav { max-width: 48rem; }
+.amz-nav img { border-radius: 16px; box-shadow: 0 0 0 1px #e2e8f0; }
+.amz-mobile { max-width: 48rem; }
+.amz-mobile img { border-radius: 20px; }
+.amz-phone { max-width: 17rem; margin-top: 28px; }
+.amz-phone video { display: block; width: 100%; height: auto; aspect-ratio: 780 / 1472; border-radius: 28px; background: #f4f4f4; box-shadow: 0 0 0 1px #e2e8f0, 0 20px 50px rgba(15, 23, 42, 0.12); }

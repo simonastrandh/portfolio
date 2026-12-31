@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="amz.pagetitle">Amazon, but calmer – Simon Strandh</title>
+  <meta name="description" content="Amazon, but calmer: a design concept that makes Amazon less overstimulating. A project by Simon Strandh, UX / UI Designer in Gothenburg, Sweden." data-i18n-attr="content:amz.metadesc">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    // Har baren redan visats i den här besökssessionen ska den ligga kvar på nästa sida, inte falla in igen
+    try { if (sessionStorage.getItem("navShown") === "1") document.documentElement.classList.add("nav-persist"); } catch (e) {}
+  </script>
+  <script>
+    // Kommer man från ett projektkort (som zoomat upp till helskärm) ska sidan börja täckt av samma bild
+    (function () {
+      try {
+        var raw = sessionStorage.getItem("projectZoom");
+        if (!raw) return;
+        sessionStorage.removeItem("projectZoom"); // gäller bara en gång, så att omladdning och bakåt inte spelar upp det igen
+        var data = JSON.parse(raw);
+        if (!data || Date.now() - data.t > 8000) return;
+        window.__projectZoom = data;
+        document.documentElement.classList.add("is-arriving");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body id="top" class="page-project">
+  <script>
+    if (window.__projectZoom) {
+      var cover = document.createElement("div");
+      cover.className = "zoom zoom--arriving";
+      var rect = window.__projectZoom.rect;
+      if (rect) {
+        // Börjar exakt där övergången från startsidan slutade
+        cover.style.cssText =
+          "left:" + rect.left + "px;top:" + rect.top + "px;width:" + rect.width + "px;height:" + rect.height +
+          "px;border-radius:28px;box-shadow:0 2px 4px rgba(15,23,42,.06),0 20px 50px rgba(15,23,42,.1);";
+      }
+      cover.setAttribute("aria-hidden", "true");
+      var coverImage = document.createElement("img");
+      coverImage.src = window.__projectZoom.src;
+      coverImage.alt = "";
+      cover.appendChild(coverImage);
+      document.body.appendChild(cover);
+    }
+  </script>
+  <!-- Navigationsbar: samma som på startsidan, men länkarna går tillbaka dit -->
+  <nav class="nav" aria-label="Main" data-state="hidden" data-i18n-attr="aria-label:nav.label">
+    <div class="nav__bar">
+      <a class="nav__home" href="../index.html" aria-label="Home" data-i18n-attr="aria-label:nav.homepage">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 3 10.6V20a1.2 1.2 0 0 0 1.2 1.2H9.5v-6.4h5v6.4h5.3A1.2 1.2 0 0 0 21 20v-9.4Z"/></svg>
+      </a>
+      <div class="nav__expand">
+        <div class="nav__links">
+          <span class="nav__divider" aria-hidden="true"></span>
+          <ul>
+            <li><a href="../index.html#projects" aria-current="location" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="../index.html#about" data-i18n="nav.about">About</a></li>
+            <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+          <span class="nav__divider nav__divider--lang" aria-hidden="true"></span>
+          <button class="nav__lang" type="button" id="lang-toggle" aria-label="EN, switch language to Swedish">
+            <span id="lang-label" aria-hidden="true">EN</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.8 4 6 4 9.5s-1.4 6.7-4 9.5c-2.6-2.8-4-6-4-9.5s1.4-6.7 4-9.5z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="project">
+    <!-- ===== Toppen ===== -->
+    <header class="project__hero">
+      <a class="project__back" href="../index.html#projects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <span data-i18n="project.back">All projects</span>
+      </a>
+
+      <!-- Samma bild och bakgrund som på kortet. Kommer man från kortet ligger en kopia redan här och justeras på plats (js/main.js). -->
+      <div class="project__media">
+        <div class="card__tags"><span class="card__tag" data-i18n="tag.redesign">Redesign</span><span class="card__tag" data-i18n="tag.concept">Concept</span><span class="card__tag" data-i18n="tag.website">Website</span></div>
+        <div class="project__device">
+          <img class="project__mockup" src="../images/mackbook_mockup_blank.png" width="1216" height="735" alt="" aria-hidden="true">
+          <video class="project__screen" src="../videos/amazon.mp4" poster="../images/amazon/video-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The calmer Amazon prototype on a laptop, moving between the home page, search results and cart" data-i18n-attr="aria-label:amz.videoAlt"></video>
+        </div>
+      </div>
+
+      <h1 class="project__title" data-reveal data-i18n="amz.title">Amazon, but calmer</h1>
+      <div class="project__meta">
+        <p class="project__date" data-reveal data-i18n="card6.date">Dec 2026</p>
+        <p class="project__note" data-reveal data-i18n="amz.note">Independent concept, not affiliated with Amazon.</p>
+      </div>
+    </header>
+
+    <!-- ===== Faktarad ===== -->
+    <section class="project__facts" aria-label="Project facts" data-i18n-attr="aria-label:project.factsLabel">
+      <dl class="facts">
+        <div class="fact" data-reveal><dt data-i18n="fact.role">Role</dt><dd data-i18n="eko.role">UI / UX Designer</dd></div>
+        <div class="fact" data-reveal><dt data-i18n="fact.time">Timeframe</dt><dd data-i18n="card6.date">Dec 2026</dd></div>
+        <div class="fact" data-reveal><dt data-i18n="fact.tools">Tools</dt><dd data-i18n="amz.tools">Figma, HTML, CSS, JavaScript</dd></div>
+        <div class="fact" data-reveal><dt data-i18n="fact.team">Team</dt><dd data-i18n="alkov.team">Solo</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== Utmaningen ===== -->
+    <section class="case" aria-labelledby="case-challenge">
+      <h2 class="case__heading" id="case-challenge" data-reveal data-i18n="case.challenge">The challenge</h2>
+      <div class="case__body">
+        <p class="case__lead" data-reveal data-i18n="card6.text">How many things try to sell you something before you've even started searching?</p>
+        <p class="case__text" data-reveal data-i18n="amz.c1">Amazon's website shows as much as possible at the same time. Everything competes for attention, which can make shopping tiring. These were the biggest problems.</p>
+        <ul class="step__list case__list" data-reveal>
+          <li data-i18n="amz.c.l1"><strong>The home page.</strong> About 16 boxes in many strong colours are shown at the same time.</li>
+          <li data-i18n="amz.c.l2"><strong>The search results.</strong> Long product names, a wide yellow button on every product, a long filter list and a cart panel.</li>
+          <li data-i18n="amz.c.l3"><strong>The cart.</strong> The purchase is mixed with Prime ads and product suggestions.</li>
+        </ul>
+        <p class="case__text" data-reveal data-i18n="amz.c2">My guess is that this affects people with ADHD, autism or migraine the most, but I have not tested that. The goal was to make Amazon calmer and easier to use, with the same visual language and without removing features unnecessarily.</p>
+      </div>
+    </section>
+
+    <!-- ===== Processen ===== -->
+    <section class="case" aria-labelledby="case-process">
+      <h2 class="case__heading" id="case-process" data-reveal data-i18n="case.process">The process</h2>
+      <div class="case__body">
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">1</span>
+              <h3 data-i18n="step1.title">Understand</h3>
+            </div>
+            <p data-i18n="amz.u1">I went through screenshots of amazon.se and looked at what made the pages feel busy. Three things stood out.</p>
+            <ul class="step__list">
+              <li data-i18n="amz.u.l1"><strong>Too much at once.</strong> Many things compete for attention at the same time.</li>
+              <li data-i18n="amz.u.l2"><strong>The same thing twice.</strong> The same feature can be found in several places.</li>
+              <li data-i18n="amz.u.l3"><strong>Ads next to important choices.</strong> Sponsored products and offers sit close to the buttons you actually need.</li>
+            </ul>
+          </li>
+          <li class="step" data-reveal>
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">2</span>
+              <h3 data-i18n="step2.title">Explore</h3>
+            </div>
+            <p data-i18n="amz.e1">I tried several solutions before I chose one.</p>
+            <ul class="step__list">
+              <li data-i18n="amz.e.l1"><strong>Navigation.</strong> The first version had more buttons. In the end, address, returns and categories were built into other parts of the menu.</li>
+              <li data-i18n="amz.e.l2"><strong>Icons.</strong> I drew my own calmer theme icons for the home page, but chose Amazon's own so that it still feels like Amazon.</li>
+              <li data-i18n="amz.e.l3"><strong>Filters.</strong> I drew the filter list both open and hidden, so that it only takes up space when you need it.</li>
+              <li data-i18n="amz.e.l4"><strong>The cart.</strong> At first a bin took the place of the minus button. I changed it back to a minus and moved the bin to the top right corner.</li>
+            </ul>
+            <figure class="figure amz-nav">
+              <img src="../images/amazon/nav-first.jpg" width="1600" height="692" alt="The first version of the navigation, a dark menu bar with delivery address, search, language, account, returns and cart" data-i18n-attr="alt:amz.navAlt" loading="lazy" decoding="async">
+              <figcaption data-i18n="amz.navCaption">The first version of the navigation, with more buttons than the final one.</figcaption>
+            </figure>
+          </li>
+          <li class="step" data-reveal>
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">3</span>
+              <h3 data-i18n="step3.title">Design</h3>
+            </div>
+            <p data-i18n="amz.d1">I kept Amazon's features but changed how much is shown at once.</p>
+            <ul class="step__list">
+              <li data-i18n="amz.d.l1"><strong>One campaign at a time.</strong> One large campaign instead of about 16 boxes, and four products per row. The carousel can be paused.</li>
+              <li data-i18n="amz.d.l2"><strong>Calm colours.</strong> Neutral backgrounds, with yellow saved for the buy buttons.</li>
+              <li data-i18n="amz.d.l3"><strong>One typeface.</strong> Inter, with clear levels.</li>
+              <li data-i18n="amz.d.l4"><strong>Simpler product cards.</strong> Shorter names, with image, rating, price and delivery.</li>
+              <li data-i18n="amz.d.l5"><strong>A smaller menu.</strong> Only the search bar follows along when you scroll down.</li>
+              <li data-i18n="amz.d.l6"><strong>A clearer cart.</strong> Items are grouped by seller, with a bar that shows how far you are from free delivery.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Resultatet ===== -->
+    <section class="case" aria-labelledby="case-result">
+      <h2 class="case__heading" id="case-result" data-reveal data-i18n="case.result">The result</h2>
+      <div class="case__body">
+        <p class="case__text" data-reveal data-i18n="amz.r1">The result is a clickable prototype of the home page, search results and cart, for desktop and mobile, in Swedish and English. It still feels like Amazon but shows fewer things at once. The product page and checkout are not included.</p>
+        <h3 class="case__sub" data-reveal data-i18n="amz.baTitle">Before and after</h3>
+        <p class="case__text" data-reveal data-i18n="amz.r2">On the home page, the first view went from about 16 boxes to one campaign and a row of four products.</p>
+        <figure class="figure compare compare--pair" role="group" aria-label="Home page" data-i18n-attr="aria-label:amz.ba1" data-reveal>
+          <div class="compare__item">
+            <span data-i18n="amz.before">Amazon today</span>
+            <img src="../images/amazon/fore-startsida.jpg" width="1600" height="909" alt="The Amazon home page today, with many colourful campaign boxes side by side" data-i18n-attr="alt:amz.ba1.beforeAlt" loading="lazy" decoding="async">
+          </div>
+          <div class="compare__item">
+            <span data-i18n="amz.after">My version</span>
+            <img src="../images/amazon/efter-startsida.jpg" width="1600" height="909" alt="The calmer home page, with one large campaign and a row of products" data-i18n-attr="alt:amz.ba1.afterAlt" loading="lazy" decoding="async">
+          </div>
+          <figcaption data-i18n="amz.ba1">Home page</figcaption>
+        </figure>
+        <figure class="figure compare compare--pair" role="group" aria-label="Search results" data-i18n-attr="aria-label:amz.ba2" data-reveal>
+          <div class="compare__item">
+            <span data-i18n="amz.before">Amazon today</span>
+            <img src="../images/amazon/fore-sokresultat.jpg" width="1600" height="909" alt="Search results on Amazon today, with long product names, yellow buttons and a long filter list" data-i18n-attr="alt:amz.ba2.beforeAlt" loading="lazy" decoding="async">
+          </div>
+          <div class="compare__item">
+            <span data-i18n="amz.after">My version</span>
+            <img src="../images/amazon/efter-sokresultat.jpg" width="1600" height="909" alt="The calmer search results, with short product cards and a filter list that can be hidden" data-i18n-attr="alt:amz.ba2.afterAlt" loading="lazy" decoding="async">
+          </div>
+          <figcaption data-i18n="amz.ba2">Search results</figcaption>
+        </figure>
+        <figure class="figure compare compare--pair" role="group" aria-label="Cart" data-i18n-attr="aria-label:amz.ba3" data-reveal>
+          <div class="compare__item">
+            <span data-i18n="amz.before">Amazon today</span>
+            <img src="../images/amazon/fore-kundvagn.jpg" width="1600" height="909" alt="The Amazon cart today, with Prime ads and product suggestions next to the purchase" data-i18n-attr="alt:amz.ba3.beforeAlt" loading="lazy" decoding="async">
+          </div>
+          <div class="compare__item">
+            <span data-i18n="amz.after">My version</span>
+            <img src="../images/amazon/efter-kundvagn.jpg" width="1600" height="909" alt="The calmer cart, grouped by seller with a bar for free delivery" data-i18n-attr="alt:amz.ba3.afterAlt" loading="lazy" decoding="async">
+          </div>
+          <figcaption data-i18n="amz.ba3">Cart</figcaption>
+        </figure>
+
+        <h3 class="case__sub" data-reveal data-i18n="amz.mobileTitle">On mobile</h3>
+        <figure class="figure amz-mobile" data-reveal>
+          <img src="../images/amazon/mobile-screens.jpg" width="1600" height="1028" alt="Three mobile screens with the calmer home page, search results and cart" data-i18n-attr="alt:amz.mobileAlt" loading="lazy" decoding="async">
+        </figure>
+        <figure class="figure amz-phone" data-reveal>
+          <video src="../videos/amazon-mobile.mp4" poster="../images/amazon/mobile-poster.jpg" width="780" height="1472" muted loop playsinline preload="none" data-lazy-play aria-label="The calmer Amazon prototype on a mobile, searching for a phone charger and adding it to the cart" data-i18n-attr="aria-label:amz.mobileVideoAlt"></video>
+          <figcaption data-i18n="amz.mobileCaption">The same prototype on a mobile.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Lärdomar ===== -->
+    <section class="case" aria-labelledby="case-learned">
+      <h2 class="case__heading" id="case-learned" data-reveal data-i18n="case.learned">What I learned</h2>
+      <div class="case__body">
+        <ul class="step__list case__list" data-reveal>
+          <li data-i18n="amz.l.l1"><strong>Calmer is not the same as fewer features.</strong> It is about showing them at the right moment.</li>
+          <li data-i18n="amz.l.l2"><strong>Every button has to earn its place.</strong> If two buttons do the same thing, one of them can go.</li>
+          <li data-i18n="amz.l.l3"><strong>New is not automatically calmer.</strong> A new solution has to be compared with the old one.</li>
+          <li data-i18n="amz.l.l4"><strong>Test with real users.</strong> I have not tested the design on users yet, and that is the next step.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Vidare ===== -->
+    <section class="project__next" aria-labelledby="next-title">
+      <div class="project__next-inner" data-reveal>
+        <h2 id="next-title" data-i18n="next.title">Want to see more?</h2>
+        <div class="project__next-buttons">
+          <a class="button button--primary" href="../index.html#projects" data-i18n="next.projects">More projects</a>
+          <a class="button button--secondary" href="../index.html#contact" data-i18n="talk">Let's talk</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer--page">
+    <p data-i18n="footer">© 2026 Simon Strandh · UX / UI designer in Gothenburg, Sweden</p>
+  </footer>
+
+  <p class="sr-only" role="status" data-lang-status></p>
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
